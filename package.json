@@ -4,10 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+    "dev": "node scripts/run-tool.js vite",
+    "build": "node scripts/run-tool.js vite build",
+    "lint": "node scripts/run-tool.js oxlint",
+    "preview": "node scripts/run-tool.js vite preview"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

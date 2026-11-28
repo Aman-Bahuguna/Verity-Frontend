@@ -1,11 +1,13 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
+import { useSelector } from "react-redux"
 import { motion, AnimatePresence } from "motion/react"
 import { Asterisk, ArrowUpRight, Menu, X } from "lucide-react"
 import { navigation } from "../constants"
 
 export default function Navbar({ active, navigate }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const user = useSelector((state) => state.auth?.user)
 
   const handleNav = (id) => {
     setMenuOpen(false)
@@ -58,22 +60,37 @@ export default function Navbar({ active, navigate }) {
         </nav>
 
         <div className="flex items-center gap-4">
-          <Link
-            to="/sign-in"
-            className="hidden py-2.5 text-xs font-medium text-foreground transition-colors hover:text-primary hover:underline hover:underline-offset-4 sm:block"
-          >
-            Sign in
-          </Link>
-          <Link
-            to="/sign-up"
-            className="group hidden items-center gap-4 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-foreground sm:flex"
-          >
-            Sign up
-            <ArrowUpRight
-              size={15}
-              className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
-          </Link>
+          {user ? (
+            <Link
+              to="/dashboard"
+              className="group hidden items-center gap-3 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-foreground sm:flex"
+            >
+              Open Study Desk
+              <ArrowUpRight
+                size={15}
+                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </Link>
+          ) : (
+            <>
+              <Link
+                to="/sign-in"
+                className="hidden py-2.5 text-xs font-medium text-foreground transition-colors hover:text-primary hover:underline hover:underline-offset-4 sm:block"
+              >
+                Sign in
+              </Link>
+              <Link
+                to="/sign-up"
+                className="group hidden items-center gap-4 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-foreground sm:flex"
+              >
+                Sign up
+                <ArrowUpRight
+                  size={15}
+                  className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </Link>
+            </>
+          )}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
