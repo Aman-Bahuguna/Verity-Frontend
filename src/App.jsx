@@ -7,7 +7,7 @@ import Landing from "./pages/Landing";
 import { AuthLayout, SignIn, SignUp } from "./pages/Auth";
 import { ProtectedRoute } from "./guards/ProtectedRoute";
 import { AdminRoute } from "./guards/AdminRoute";
-import { ToastProvider } from "./components";
+import { BackToTop, CommandPalette, CookieBanner, ToastProvider } from "./components";
 import { bootstrapAuth } from "./store/slices/authSlice";
 
 const DashboardPage = lazy(() => import("./pages/Dashboard"));
@@ -60,6 +60,9 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
+        <CommandPalette />
+        <BackToTop />
+        <CookieBanner />
       </ToastProvider>
     </MotionConfig>
   );

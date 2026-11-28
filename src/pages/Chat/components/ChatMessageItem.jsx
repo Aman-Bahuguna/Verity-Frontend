@@ -1,4 +1,5 @@
 import { Asterisk, ShieldAlert, ShieldCheck } from "lucide-react";
+import { CopyButton } from "../../../components";
 import { ProofSourceCard } from "./ProofSourceCard";
 
 // Safe fenced-code-block renderer using pure React JSX escaping
@@ -10,12 +11,14 @@ function FormattedAcademicText({ text }) {
         if (seg.startsWith("```") && seg.endsWith("```")) {
           const code = seg.replace(/^```[a-zA-Z0-9_-]*\n?/, "").replace(/```$/, "");
           return (
-            <pre
-              key={idx}
-              className="overflow-x-auto rounded-sm border border-border bg-background p-3.5 font-mono text-xs leading-5 text-foreground"
-            >
-              <code>{code}</code>
-            </pre>
+            <div key={idx} className="relative">
+              <div className="absolute right-2.5 top-2.5 z-10">
+                <CopyButton value={code.trim()} label="Copy code" compact />
+              </div>
+              <pre className="overflow-x-auto rounded-sm border border-border bg-background p-3.5 pr-14 font-mono text-xs leading-5 text-foreground">
+                <code>{code}</code>
+              </pre>
+            </div>
           );
         }
         const trimmed = seg.trim();
@@ -56,12 +59,19 @@ export function ChatMessageItem({ message }) {
         <div className="rounded-sm border border-border bg-card p-5">
           <FormattedAcademicText text={message.text} />
 
-          {isNoMatch && (
-            <div className="mt-4 inline-flex items-center gap-2 rounded-sm border border-amber-700/35 bg-amber-50 px-3 py-1.5 text-[11px] font-medium text-amber-950">
-              <ShieldAlert size={13} />
-              Unverified claim prevented — no reliable source matched this query
-            </div>
-          )}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3">
+            {isNoMatch ? (
+              <div className="inline-flex items-center gap-2 rounded-sm border border-amber-700/35 bg-amber-50 px-3 py-1.5 text-[11px] font-medium text-amber-950 dark:border-amber-400/35 dark:bg-amber-950/55 dark:text-amber-200">
+                <ShieldAlert size={13} />
+                Unverified claim prevented — no reliable source matched this query
+              </div>
+            ) : (
+              <span className="text-[10px] tracking-[0.08em] uppercase text-muted-foreground">
+                Grounded response
+              </span>
+            )}
+            <CopyButton value={message.text} label="Copy answer" />
+          </div>
         </div>
 
         {citations.length > 0 && (

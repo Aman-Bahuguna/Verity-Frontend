@@ -1,23 +1,27 @@
 import { useState } from "react"
 import { Link, useOutletContext } from "react-router-dom"
 import { ArrowUpRight, Eye, EyeOff } from "lucide-react"
-import { Alert } from "../../components"
+import { Alert, InlineError } from "../../components"
 
 export function AuthField({
   label,
   number,
+  error,
   inputRef,
   id,
   className = "",
   ...props
 }) {
+  const errorId = error ? `${id}-error` : undefined
+  const describedBy = [errorId, props["aria-describedby"]].filter(Boolean).join(" ") || undefined
+
   return (
     <div className={`auth-field group ${className}`}>
       <div className="mb-1 flex items-center gap-3">
         {number && (
           <span
             aria-hidden="true"
-            className="text-[9px] font-normal text-muted-foreground"
+            className="text-[9px] font-normal tabular-nums text-muted-foreground"
           >
             {number}
           </span>
@@ -31,13 +35,28 @@ export function AuthField({
           {...props}
           id={id}
           ref={inputRef}
-          className="w-full border-0 border-b border-border bg-transparent py-3 text-[14px] transition-colors placeholder:text-muted-foreground/65 focus:border-primary focus:outline-none"
+          aria-invalid={Boolean(error) || props["aria-invalid"] || undefined}
+          aria-describedby={describedBy}
+          className={`w-full border-0 border-b bg-transparent py-3 text-[14px] transition-colors placeholder:text-muted-foreground/65 focus:outline-none ${
+            error
+              ? "border-rose-700 focus:border-rose-700 dark:border-rose-400"
+              : "border-border focus:border-primary"
+          }`}
         />
         <span
           aria-hidden="true"
-          className="auth-field-line pointer-events-none absolute bottom-0 left-0 h-px w-full origin-left bg-primary opacity-30 transition-opacity group-focus-within:opacity-100"
+          className={`auth-field-line pointer-events-none absolute bottom-0 left-0 h-px w-full origin-left transition-opacity ${
+            error
+              ? "bg-rose-700 opacity-100 dark:bg-rose-400"
+              : "bg-primary opacity-30 group-focus-within:opacity-100"
+          }`}
         />
       </div>
+      {error && (
+        <InlineError id={errorId} className="mt-2">
+          {error}
+        </InlineError>
+      )}
     </div>
   )
 }
@@ -46,19 +65,26 @@ export function PasswordField({
   label = "Password",
   number,
   hint,
+  error,
   inputRef,
   id,
   className = "",
   ...props
 }) {
   const [visible, setVisible] = useState(false)
+  const errorId = error ? `${id}-error` : undefined
+  const describedBy =
+    [hint ? `${id}-hint` : undefined, errorId, props["aria-describedby"]]
+      .filter(Boolean)
+      .join(" ") || undefined
+
   return (
     <div className={`auth-field group ${className}`}>
       <div className="mb-1 flex items-center gap-3">
         {number && (
           <span
             aria-hidden="true"
-            className="text-[9px] font-normal text-muted-foreground"
+            className="text-[9px] font-normal tabular-nums text-muted-foreground"
           >
             {number}
           </span>
@@ -73,12 +99,13 @@ export function PasswordField({
           id={id}
           ref={inputRef}
           type={visible ? "text" : "password"}
-          aria-describedby={
-            [hint ? `${id}-hint` : undefined, props["aria-describedby"]]
-              .filter(Boolean)
-              .join(" ") || undefined
-          }
-          className="w-full border-0 border-b border-border bg-transparent py-3 pr-12 text-[14px] transition-colors placeholder:text-muted-foreground/65 focus:border-primary focus:outline-none"
+          aria-invalid={Boolean(error) || props["aria-invalid"] || undefined}
+          aria-describedby={describedBy}
+          className={`w-full border-0 border-b bg-transparent py-3 pr-12 text-[14px] transition-colors placeholder:text-muted-foreground/65 focus:outline-none ${
+            error
+              ? "border-rose-700 focus:border-rose-700 dark:border-rose-400"
+              : "border-border focus:border-primary"
+          }`}
         />
         <button
           type="button"
@@ -91,16 +118,26 @@ export function PasswordField({
         </button>
         <span
           aria-hidden="true"
-          className="auth-field-line pointer-events-none absolute bottom-0 left-0 h-px w-full origin-left bg-primary opacity-30 transition-opacity group-focus-within:opacity-100"
+          className={`auth-field-line pointer-events-none absolute bottom-0 left-0 h-px w-full origin-left transition-opacity ${
+            error
+              ? "bg-rose-700 opacity-100 dark:bg-rose-400"
+              : "bg-primary opacity-30 group-focus-within:opacity-100"
+          }`}
         />
       </div>
-      {hint && (
-        <p
-          id={`${id}-hint`}
-          className="mt-2 text-[10px] text-muted-foreground"
-        >
-          {hint}
-        </p>
+      {error ? (
+        <InlineError id={errorId} className="mt-2">
+          {error}
+        </InlineError>
+      ) : (
+        hint && (
+          <p
+            id={`${id}-hint`}
+            className="mt-2 text-[10px] text-muted-foreground"
+          >
+            {hint}
+          </p>
+        )
       )}
     </div>
   )
@@ -116,7 +153,7 @@ export function AuthSubmit({ children }) {
       className="auth-submit group flex w-full items-center justify-between border-b border-border py-3 text-[14px] font-medium text-primary transition-colors hover:border-primary disabled:cursor-wait disabled:opacity-70"
     >
       {children}
-      <span className="flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors group-hover:bg-foreground">
+      <span className="flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground transition-[background-color,transform] duration-150 group-hover:bg-foreground group-active:scale-[0.96]">
         <ArrowUpRight
           size={17}
           className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { Alert, InlineError, SocialSignIn } from "../../components";
+import { Alert, SocialSignIn, useToast } from "../../components";
 import { clearAuthError, signUpUser } from "../../store/slices/authSlice";
 import {
   AuthField,
@@ -10,31 +10,59 @@ import {
   AuthSwitch,
 } from "./AuthFields";
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function SignUp() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { toast } = useToast();
   const { pending, error } = useSelector((state) => state.auth);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
-  const confirmationInput = useRef(null);
-  const mismatch = confirmation.length > 0 && confirmation !== password;
+  const [touched, setTouched] = useState({});
 
   useEffect(() => {
     dispatch(clearAuthError());
   }, [dispatch]);
 
-  useEffect(() => {
-    confirmationInput.current?.setCustomValidity(
-      mismatch ? "Your passwords do not match." : ""
-    );
-  }, [mismatch]);
+  const nameError =
+    touched.name && name.trim().length < 2
+      ? "Enter your full name (at least 2 characters)."
+      : "";
+  const emailError =
+    touched.email && !EMAIL_PATTERN.test(email.trim())
+      ? "Enter a valid email address, such as name@university.edu."
+      : "";
+  const passwordError =
+    touched.password && password.length < 8
+      ? "Choose a password that is at least 8 characters long."
+      : "";
+  const mismatch =
+    (touched.confirmation || confirmation.length > 0) &&
+    confirmation !== password;
+  const confirmationError = mismatch
+    ? "Passwords don't match—re-enter the exact password above."
+    : "";
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (mismatch) return;
+    setTouched({
+      name: true,
+      email: true,
+      password: true,
+      confirmation: true,
+    });
+    if (
+      name.trim().length < 2 ||
+      !EMAIL_PATTERN.test(email.trim()) ||
+      password.length < 8 ||
+      confirmation !== password
+    ) {
+      return;
+    }
 
     const action = await dispatch(
       signUpUser({
@@ -44,6 +72,11 @@ export default function SignUp() {
       })
     );
     if (signUpUser.fulfilled.match(action)) {
+      toast({
+        variant: "success",
+        title: "Account created",
+        message: "Welcome to Verity. Your private study library is ready.",
+      });
       navigate("/dashboard", { replace: true });
     }
   }
@@ -64,7 +97,7 @@ export default function SignUp() {
         you can trust.
       </p>
       <SocialSignIn />
-      <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+      <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-4">
         <AuthField
           id="signup-name"
           name="name"
@@ -76,6 +109,8 @@ export default function SignUp() {
           minLength={2}
           maxLength={100}
           value={name}
+          error={nameError}
+          onBlur={() => setTouched((prev) => ({ ...prev, name: true }))}
           onChange={(e) => {
             setName(e.target.value);
             if (error) dispatch(clearAuthError());
@@ -92,6 +127,8 @@ export default function SignUp() {
           required
           maxLength={254}
           value={email}
+          error={emailError}
+          onBlur={() => setTouched((prev) => ({ ...prev, email: true }))}
           onChange={(e) => {
             setEmail(e.target.value);
             if (error) dispatch(clearAuthError());
@@ -107,6 +144,8 @@ export default function SignUp() {
           required
           minLength={8}
           value={password}
+          error={passwordError}
+          onBlur={() => setTouched((prev) => ({ ...prev, password: true }))}
           onChange={(event) => {
             setPassword(event.target.value);
             if (error) dispatch(clearAuthError());
@@ -122,16 +161,10 @@ export default function SignUp() {
           placeholder="Enter your password again"
           required
           value={confirmation}
+          error={confirmationError}
+          onBlur={() => setTouched((prev) => ({ ...prev, confirmation: true }))}
           onChange={(event) => setConfirmation(event.target.value)}
-          inputRef={confirmationInput}
-          aria-invalid={mismatch || undefined}
-          aria-describedby={mismatch ? "password-mismatch" : undefined}
         />
-        {mismatch && (
-          <InlineError id="password-mismatch">
-            Your passwords don't match yet.
-          </InlineError>
-        )}
 
         {error && (
           <Alert variant="error" onDismiss={() => dispatch(clearAuthError())}>

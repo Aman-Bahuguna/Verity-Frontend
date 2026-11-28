@@ -6,6 +6,8 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Libre+Caslon+Display&display=swap');
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ── Theme Tokens ─────────────────────────────────────────── */
 :root {
   --background: #f3f6fb;
@@ -65,13 +67,66 @@
 
 /* ── Base Layer ───────────────────────────────────────────── */
 @layer base {
-  html { scrollbar-width: none; }
+  html { scrollbar-width: none; color-scheme: light; }
+  html.dark { color-scheme: dark; }
   html::-webkit-scrollbar { display: none; }
-  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  h1, h2, h3 { text-wrap: balance; }
   button, a, input { -webkit-tap-highlight-color: transparent; }
   button:not(:disabled), a { cursor: pointer; }
   ::selection { background: var(--accent); color: var(--foreground); }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 5px; }
   dialog::backdrop { background: #152039cc; backdrop-filter: blur(7px); }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    body { transition: none; }
+  }
+}
+
+/* ── Clean Academic Print Stylesheet ──────────────────────── */
+@media print {
+  :root, .dark {
+    --background: #ffffff !important;
+    --foreground: #111827 !important;
+    --card: #ffffff !important;
+    --card-foreground: #111827 !important;
+    --primary: #1e2e49 !important;
+    --primary-foreground: #ffffff !important;
+    --secondary: #f3f4f6 !important;
+    --muted-foreground: #4b5563 !important;
+    --border: #d1d5db !important;
+  }
+  @page { margin: 1.5cm; }
+  html, body, #root, main {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  header, nav, aside, footer form, dialog, .no-print, .site-nav, .reading-progress {
+    display: none !important;
+  }
+  .h-svh, .min-h-svh, .overflow-hidden, .overflow-y-auto {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  article, blockquote, pre, section {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #4b5563;
+    word-break: break-all;
+  }
 }

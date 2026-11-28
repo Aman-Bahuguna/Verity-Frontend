@@ -11,7 +11,7 @@ export default function FooterSection({ onStartAsking, navigate }) {
     >
       <div className="mx-auto w-full max-w-[1472px]">
         <div className="flex items-center justify-between">
-          <Eyebrow number="05">YOUR NEXT CHAPTER</Eyebrow>
+          <Eyebrow number="06">YOUR NEXT CHAPTER</Eyebrow>
           <Asterisk
             data-reveal="true"
             size={42}

@@ -12,9 +12,9 @@ export function ChatComposer({ sending, sourceMode, onSend }) {
   }
 
   const placeholderByMode = {
-    web: "Ask an academic or coding question (resolved via Stack Overflow, Papers, arXiv & Wikipedia)…",
-    hybrid: "Ask across both your uploaded course notes and reliable academic internet sources…",
-    files: "Ask strictly within your selected uploaded document…",
+    web: "Ask any question in Medicine, Science, Economics, Law, Humanities, Math, or Engineering…",
+    hybrid: "Ask across both your uploaded course notes and peer-reviewed academic web sources…",
+    files: "Ask strictly within your selected uploaded textbook or handout…",
   };
 
   return (

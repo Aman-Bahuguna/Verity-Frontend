@@ -34,9 +34,9 @@ export default function HeroSection({ onStartAsking, navigate }) {
               </span>
             </span>
           </h1>
-          <p className="hero-detail mt-6 max-w-[340px] text-[14px] leading-[1.85] text-muted-foreground lg:mt-4">
-            Ask in your own words. Get clear answers from your actual course
-            material—with the exact page and section cited.
+          <p className="hero-detail mt-6 max-w-[370px] text-[14px] leading-[1.85] text-muted-foreground lg:mt-4">
+            For Medicine, Sciences, Commerce, Humanities, Law, and Engineering.
+            Get clear answers backed by peer-reviewed proofs and your own course pages.
           </p>
           <div className="hero-detail mt-8 flex flex-wrap items-center gap-7 lg:mt-6">
             <Action onClick={onStartAsking}>Start asking</Action>
@@ -93,16 +93,16 @@ export default function HeroSection({ onStartAsking, navigate }) {
               <ArrowUpRight size={14} />
             </div>
             <p className="mt-3 font-display text-[21px] leading-tight">
-              "What is the time complexity of merge sort?"
+              "How does the Frank-Starling law regulate cardiac output?"
             </p>
             <div className="mt-4 flex items-center justify-between border-t border-border pt-3 text-[9px]">
               <span className="flex items-center gap-1.5">
                 <BookOpen size={12} />
-                Data Structures · Ch. 3, p. 47
+                Human Physiology · Ch. 9, p. 114
               </span>
               <span className="flex items-center gap-1 text-primary">
                 <span className="size-1.5 rounded-full bg-primary" />
-                SOURCE VERIFIED
+                PROOF VERIFIED
               </span>
             </div>
           </motion.button>

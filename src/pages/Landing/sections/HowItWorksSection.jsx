@@ -186,22 +186,22 @@ export default function HowItWorksSection({ onOpenStudy }) {
                   ) : step === 1 ? (
                     <>
                       <p className="text-[10px] tracking-widest text-muted-foreground">
-                        START WITH WHAT YOU WONDER
+                        ACROSS MEDICINE, ECONOMICS, LAW, ARTS &amp; SCIENCES
                       </p>
-                      <p className="mt-7 font-display text-[31px] leading-[1.2]">
-                        What is the time complexity
+                      <p className="mt-7 font-display text-[30px] leading-[1.2]">
+                        How do central bank interest rates
                         <br />
-                        of merge sort?
+                        curb demand-pull inflation?
                       </p>
                       <div className="mt-8 flex items-center gap-2 text-[10px] text-primary">
                         <span className="size-1.5 rounded-full bg-primary" />
-                        Searching your course material
+                        Verifying peer-reviewed journals &amp; your course notes
                       </div>
                       <button
                         onClick={() => setStep(2)}
                         className="mt-6 flex w-full items-center justify-between border-t border-border pt-4 text-xs"
                       >
-                        See the grounded answer
+                        See the proof-backed answer
                         <CornerDownLeft size={17} />
                       </button>
                     </>
@@ -209,15 +209,15 @@ export default function HowItWorksSection({ onOpenStudy }) {
                     <>
                       <div className="mb-4 flex items-center gap-2 text-[9px] tracking-widest text-primary">
                         <ShieldCheck size={14} />
-                        GROUNDED IN YOUR MATERIAL
+                        PICKED FROM VERIFIED ACADEMIC SOURCES
                       </div>
-                      <p className="font-display text-[23px] leading-[1.4]">
-                        Merge sort takes{" "}
+                      <p className="font-display text-[22px] leading-[1.4]">
+                        Higher policy rates raise{" "}
                         <span className="bg-accent/60 px-1">
-                          O(n log n)
-                        </span>{" "}
-                        time in all cases. It divides the array in half
-                        recursively and merges at each level.
+                          borrowing costs
+                        </span>
+                        , moderating spending and investment so aggregate demand
+                        and price pressures cool down.
                       </p>
                       <button
                         onClick={onOpenStudy}
@@ -225,12 +225,12 @@ export default function HowItWorksSection({ onOpenStudy }) {
                       >
                         <span className="flex items-center gap-2">
                           <BookOpen size={14} />
-                          Data Structures · Ch. 3, p. 47
+                          Macroeconomics · Ch. 6, p. 88 + OpenAlex DOI
                         </span>
                         <ArrowUpRight size={15} />
                       </button>
                       <p className="mt-4 text-[9px] text-muted-foreground">
-                        Illustrative answer from sample material
+                        Every answer cites the exact source &amp; passage it was picked from
                       </p>
                     </>
                   )}

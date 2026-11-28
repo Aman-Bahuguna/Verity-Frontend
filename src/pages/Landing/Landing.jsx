@@ -9,6 +9,7 @@ import HeroSection from "./sections/HeroSection"
 import FeaturesSection from "./sections/FeaturesSection"
 import HowItWorksSection from "./sections/HowItWorksSection"
 import PhilosophySection from "./sections/PhilosophySection"
+import FaqSection from "./sections/FaqSection"
 import FooterSection from "./sections/FooterSection"
 import StudyDialog from "./components/StudyDialog"
 
@@ -158,6 +159,7 @@ export default function Landing() {
         <FeaturesSection />
         <HowItWorksSection onOpenStudy={() => setStudyOpen(true)} />
         <PhilosophySection />
+        <FaqSection />
       </main>
 
       <FooterSection

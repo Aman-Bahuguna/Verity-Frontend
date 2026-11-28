@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { Alert, SocialSignIn } from "../../components";
+import { Alert, SocialSignIn, useToast } from "../../components";
 import { clearAuthError, signInUser } from "../../store/slices/authSlice";
 import {
   AuthField,
@@ -10,23 +10,44 @@ import {
   AuthSwitch,
 } from "./AuthFields";
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function SignIn() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
+  const { toast } = useToast();
   const { pending, error } = useSelector((state) => state.auth);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [touched, setTouched] = useState({});
 
   useEffect(() => {
     dispatch(clearAuthError());
   }, [dispatch]);
 
+  const emailError =
+    touched.email && !EMAIL_PATTERN.test(email.trim())
+      ? "Enter a valid email address, such as name@university.edu."
+      : "";
+  const passwordError =
+    touched.password && password.length === 0
+      ? "Enter your password to continue."
+      : "";
+
   async function handleSubmit(event) {
     event.preventDefault();
+    setTouched({ email: true, password: true });
+    if (!EMAIL_PATTERN.test(email.trim()) || password.length === 0) return;
+
     const action = await dispatch(signInUser({ email: email.trim(), password }));
     if (signInUser.fulfilled.match(action)) {
+      toast({
+        variant: "success",
+        title: "Signed in",
+        message: "Welcome back to your Verity study workspace.",
+      });
       const target = location.state?.from || "/dashboard";
       navigate(target, { replace: true });
     }
@@ -49,7 +70,7 @@ export default function SignIn() {
         Pick up right where your curiosity left off.
       </p>
       <SocialSignIn />
-      <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+      <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
         <AuthField
           id="signin-email"
           name="email"
@@ -61,6 +82,8 @@ export default function SignIn() {
           required
           maxLength={254}
           value={email}
+          error={emailError}
+          onBlur={() => setTouched((prev) => ({ ...prev, email: true }))}
           onChange={(e) => {
             setEmail(e.target.value);
             if (error) dispatch(clearAuthError());
@@ -75,6 +98,8 @@ export default function SignIn() {
           placeholder="Enter your password"
           required
           value={password}
+          error={passwordError}
+          onBlur={() => setTouched((prev) => ({ ...prev, password: true }))}
           onChange={(e) => {
             setPassword(e.target.value);
             if (error) dispatch(clearAuthError());

@@ -4,10 +4,16 @@ const variants = {
   info: { icon: Info, color: "border-primary/40 text-primary" },
   success: {
     icon: CircleCheck,
-    color: "border-emerald-700/50 text-emerald-800",
+    color: "border-emerald-700/50 text-emerald-800 dark:border-emerald-400/50 dark:text-emerald-300",
   },
-  warning: { icon: TriangleAlert, color: "border-amber-700/50 text-amber-900" },
-  error: { icon: CircleAlert, color: "border-rose-700/50 text-rose-800" },
+  warning: {
+    icon: TriangleAlert,
+    color: "border-amber-700/50 text-amber-900 dark:border-amber-400/50 dark:text-amber-300",
+  },
+  error: {
+    icon: CircleAlert,
+    color: "border-rose-700/50 text-rose-800 dark:border-rose-400/50 dark:text-rose-300",
+  },
 }
 
 export function Alert({
@@ -48,7 +54,7 @@ export function InlineError({ id, children, className = "" }) {
     <p
       id={id}
       role="alert"
-      className={`flex items-start gap-2 text-[11px] leading-5 text-rose-800 ${className}`}
+      className={`flex items-start gap-2 text-[11px] leading-5 text-rose-800 dark:text-rose-300 ${className}`}
     >
       <CircleAlert size={14} aria-hidden="true" className="mt-0.5 shrink-0" />
       <span>{children}</span>

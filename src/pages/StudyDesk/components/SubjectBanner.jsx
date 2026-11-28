@@ -56,7 +56,7 @@ export function SubjectBanner({ file }) {
             </div>
             <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-secondary">
               <div
-                className="h-full bg-primary transition-all duration-300"
+                className="h-full bg-primary transition-[width] duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>

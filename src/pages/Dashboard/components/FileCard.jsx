@@ -14,7 +14,7 @@ export function FileCard({ file, onRetry, onRequestDelete }) {
   const savedPct = file.tokenStats?.savedPercent || 0;
 
   return (
-    <article className="flex flex-col justify-between rounded-sm border border-border bg-card p-6 transition-colors hover:border-primary/50">
+    <article className="flex flex-col justify-between rounded-sm border border-border bg-card p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/55 hover:shadow-[0_12px_30px_-16px_rgba(24,40,66,0.22)]">
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <StatusBadge status={file.status} />
@@ -43,7 +43,7 @@ export function FileCard({ file, onRetry, onRequestDelete }) {
         )}
 
         {isFailed && (
-          <p className="mt-3 rounded-sm border-l-2 border-rose-700 bg-rose-50/70 py-2 pl-3 text-xs text-rose-900">
+          <p className="mt-3 rounded-sm border-l-2 border-rose-700 bg-rose-50/70 py-2 pl-3 text-xs text-rose-900 dark:border-rose-400 dark:bg-rose-950/55 dark:text-rose-200">
             {file.errorMessage || "Processing failed. Retry to re-index this document."}
           </p>
         )}
@@ -58,7 +58,7 @@ export function FileCard({ file, onRetry, onRequestDelete }) {
       <div className="mt-6 border-t border-border pt-4">
         {isReady && (
           <div className="mb-4">
-            <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+            <div className="flex items-center justify-between text-[11px] tabular-nums text-muted-foreground">
               <span>
                 {file.topicCount || 0} topics · {file.learnedCards || 0}/{file.totalCards || 0} cards learned
               </span>
@@ -66,7 +66,7 @@ export function FileCard({ file, onRetry, onRequestDelete }) {
             </div>
             <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-secondary">
               <div
-                className="h-full bg-primary transition-all duration-300"
+                className="h-full bg-primary transition-[width] duration-300"
                 style={{ width: `${file.progressPercent || 0}%` }}
               />
             </div>
@@ -107,7 +107,7 @@ export function FileCard({ file, onRetry, onRequestDelete }) {
             type="button"
             onClick={() => onRequestDelete(file)}
             aria-label={`Delete ${file.originalName}`}
-            className="rounded-full p-2.5 text-muted-foreground transition-colors hover:bg-rose-50 hover:text-rose-800"
+            className="no-print rounded-full p-2.5 text-muted-foreground transition-colors hover:bg-rose-50 hover:text-rose-800 dark:hover:bg-rose-950/60 dark:hover:text-rose-300"
           >
             <Trash2 size={15} />
           </button>

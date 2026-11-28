@@ -11,7 +11,7 @@ export default function FeaturesSection() {
   return (
     <section
       id="features"
-      className="dark flex min-h-svh flex-col justify-center bg-background px-6 py-28 text-foreground md:px-12 lg:h-svh lg:min-h-0 lg:px-16 lg:pt-28 lg:pb-12"
+      className="dark flex min-h-svh flex-col justify-center border-y border-border/50 bg-background px-6 py-28 text-foreground md:px-12 lg:h-svh lg:min-h-0 lg:px-16 lg:pt-28 lg:pb-12"
     >
       <div className="mx-auto grid w-full max-w-[1472px] gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-24">
         <div>

@@ -3,8 +3,8 @@ import { BookOpen, Globe, Layers } from "lucide-react";
 const MODES = [
   {
     id: "web",
-    label: "Reliable Web Proofs",
-    hint: "Stack Overflow · Peer-Reviewed Papers · arXiv · Wikipedia",
+    label: "Reliable Academic Web",
+    hint: "Peer-Reviewed Journals · PubMed · Stack Exchange · Wikipedia · arXiv",
     icon: Globe,
   },
   {
@@ -63,7 +63,7 @@ export function SourceScopeBar({
             Coursework:
           </label>
           {readyFiles.length === 0 ? (
-            <span className="text-[11px] text-amber-900">
+            <span className="text-[11px] text-amber-900 dark:text-amber-300">
               No ready uploads yet (upload in Study Library)
             </span>
           ) : (

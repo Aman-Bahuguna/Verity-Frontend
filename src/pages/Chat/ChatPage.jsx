@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Loader2, PanelLeft } from "lucide-react";
-import { Alert, useToast } from "../../components";
+import { Alert, ConfirmDialog, useToast } from "../../components";
 import { WorkspaceHeader } from "../../components/layout/WorkspaceHeader";
 import { loadLibraryFiles } from "../../store/slices/librarySlice";
 import {
@@ -29,6 +29,8 @@ export default function ChatPage() {
   const [sourceMode, setSourceMode] = useState("web");
   const [selectedFileId, setSelectedFileId] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [deleteThreadId, setDeleteThreadId] = useState(null);
+  const [deletingThread, setDeletingThread] = useState(false);
 
   useEffect(() => {
     document.title = "Academic Query Assistant · Verity";
@@ -59,6 +61,21 @@ export default function ChatPage() {
     dispatch(resetActiveChat());
   }
 
+  async function handleConfirmDeleteThread() {
+    if (!deleteThreadId) return;
+    setDeletingThread(true);
+    const action = await dispatch(removeChatThread(deleteThreadId));
+    setDeletingThread(false);
+    setDeleteThreadId(null);
+    if (removeChatThread.fulfilled.match(action)) {
+      toast({
+        variant: "info",
+        title: "Inquiry deleted",
+        message: "The conversation thread and its messages were removed.",
+      });
+    }
+  }
+
   function handleSendQuestion(question) {
     if (sourceMode === "files" && !selectedFileId) {
       toast({
@@ -84,25 +101,25 @@ export default function ChatPage() {
       <WorkspaceHeader />
 
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
-        <div className="hidden w-[290px] shrink-0 lg:block">
+        <div className="no-print hidden w-[290px] shrink-0 lg:block">
           <ChatSidebar
             threads={threads}
             activeChatId={activeChat?._id}
             onNewInquiry={handleNewInquiry}
             onSelectThread={handleSelectThread}
-            onDeleteThread={(id) => dispatch(removeChatThread(id))}
+            onDeleteThread={(id) => setDeleteThreadId(id)}
           />
         </div>
 
         {sidebarOpen && (
-          <div className="fixed inset-0 z-40 flex lg:hidden">
+          <div className="no-print fixed inset-0 z-40 flex lg:hidden">
             <div className="w-[290px] max-w-[85vw]">
               <ChatSidebar
                 threads={threads}
                 activeChatId={activeChat?._id}
                 onNewInquiry={handleNewInquiry}
                 onSelectThread={handleSelectThread}
-                onDeleteThread={(id) => dispatch(removeChatThread(id))}
+                onDeleteThread={(id) => setDeleteThreadId(id)}
               />
             </div>
             <button
@@ -114,8 +131,12 @@ export default function ChatPage() {
           </div>
         )}
 
-        <div className="flex min-w-0 flex-1 flex-col">
-          <div className="flex items-center gap-2 border-b border-border bg-card px-4 py-2 lg:hidden">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex min-w-0 flex-1 flex-col focus:outline-none"
+        >
+          <div className="no-print flex items-center gap-2 border-b border-border bg-card px-4 py-2 lg:hidden">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
@@ -147,7 +168,7 @@ export default function ChatPage() {
               {sending && (
                 <div className="flex items-center gap-2.5 rounded-sm border border-border bg-card px-4 py-3 text-xs text-muted-foreground">
                   <Loader2 size={15} className="animate-spin text-primary" />
-                  Querying Stack Overflow, peer-reviewed papers, and academic references for verified proofs…
+                  Searching peer-reviewed journals, PubMed, Stack Exchange, and encyclopedic references for verified proofs…
                 </div>
               )}
 
@@ -161,8 +182,19 @@ export default function ChatPage() {
             sourceMode={sourceMode}
             onSend={handleSendQuestion}
           />
-        </div>
+        </main>
       </div>
+
+      <ConfirmDialog
+        open={Boolean(deleteThreadId)}
+        onClose={() => setDeleteThreadId(null)}
+        onConfirm={handleConfirmDeleteThread}
+        pending={deletingThread}
+        destructive
+        confirmLabel="Delete inquiry"
+        title="Delete saved inquiry?"
+        description="This permanently removes this academic inquiry thread and its cited responses from your history."
+      />
     </div>
   );
 }

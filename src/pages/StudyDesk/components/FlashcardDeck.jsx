@@ -7,6 +7,7 @@ import {
   Loader2,
   Sparkles,
 } from "lucide-react";
+import { CopyButton } from "../../../components";
 
 export function FlashcardDeck({
   activeTopic,
@@ -73,16 +74,22 @@ export function FlashcardDeck({
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
           <div>
-            <p className="text-[10px] font-medium tracking-[0.14em] uppercase text-muted-foreground">
+            <p className="text-[10px] font-medium tracking-[0.14em] tabular-nums uppercase text-muted-foreground">
               ACTIVE TOPIC · CARD {index + 1} OF {cards.length}
             </p>
             <h3 className="mt-1 text-sm font-medium text-primary">{activeTopic.name}</h3>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 text-[11px] font-medium text-foreground">
-            <BookOpen size={12} className="text-primary" />
-            Source: p. {card.sourcePage}
-          </span>
+          <div className="flex items-center gap-2">
+            <CopyButton
+              value={`Q: ${card.question}\n\nA: ${card.answer} (Source: p. ${card.sourcePage})`}
+              label="Copy card"
+            />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 text-[11px] font-medium text-foreground">
+              <BookOpen size={12} className="text-primary" />
+              Source: p. {card.sourcePage}
+            </span>
+          </div>
         </div>
 
         <div className="mt-6">
@@ -145,9 +152,9 @@ export function FlashcardDeck({
         <button
           type="button"
           onClick={() => onToggleLearned(card._id, !card.learned)}
-          className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium transition-colors ${
+          className={`no-print inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] ${
             card.learned
-              ? "border border-emerald-700/40 bg-emerald-50 text-emerald-900 hover:bg-emerald-100"
+              ? "border border-emerald-700/40 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 dark:border-emerald-400/40 dark:bg-emerald-950/55 dark:text-emerald-200 dark:hover:bg-emerald-900/60"
               : "bg-primary text-primary-foreground hover:bg-foreground"
           }`}
         >

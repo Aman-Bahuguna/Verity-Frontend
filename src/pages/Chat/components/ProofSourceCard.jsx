@@ -8,23 +8,40 @@ import {
   FileText,
   Globe,
   GraduationCap,
+  HeartPulse,
+  MessagesSquare,
 } from "lucide-react";
+import { CopyButton } from "../../../components";
 
 const SOURCE_META = {
+  pubmed: {
+    label: "PubMed · NIH Biomedical",
+    icon: HeartPulse,
+    pillClasses:
+      "border-teal-700/35 bg-teal-50 text-teal-950 dark:border-teal-400/35 dark:bg-teal-950/55 dark:text-teal-200",
+  },
+  openalex: {
+    label: "Peer-Reviewed Journal",
+    icon: GraduationCap,
+    pillClasses: "border-primary/35 bg-accent/55 text-primary dark:bg-primary/20",
+  },
+  stackexchange: {
+    label: "Stack Exchange Academic",
+    icon: MessagesSquare,
+    pillClasses:
+      "border-indigo-700/35 bg-indigo-50 text-indigo-950 dark:border-indigo-400/35 dark:bg-indigo-950/55 dark:text-indigo-200",
+  },
   stackoverflow: {
     label: "Stack Overflow",
     icon: Code2,
-    pillClasses: "border-amber-700/35 bg-amber-50 text-amber-950",
-  },
-  openalex: {
-    label: "Peer-Reviewed Paper",
-    icon: GraduationCap,
-    pillClasses: "border-primary/35 bg-accent/55 text-primary",
+    pillClasses:
+      "border-amber-700/35 bg-amber-50 text-amber-950 dark:border-amber-400/35 dark:bg-amber-950/55 dark:text-amber-200",
   },
   arxiv: {
     label: "arXiv Research",
     icon: Award,
-    pillClasses: "border-rose-800/30 bg-rose-50 text-rose-950",
+    pillClasses:
+      "border-rose-800/30 bg-rose-50 text-rose-950 dark:border-rose-400/35 dark:bg-rose-950/55 dark:text-rose-200",
   },
   wikipedia: {
     label: "Wikipedia Reference",
@@ -34,7 +51,8 @@ const SOURCE_META = {
   uploaded_file: {
     label: "Uploaded Coursework",
     icon: FileText,
-    pillClasses: "border-emerald-700/35 bg-emerald-50 text-emerald-950",
+    pillClasses:
+      "border-emerald-700/35 bg-emerald-50 text-emerald-950 dark:border-emerald-400/35 dark:bg-emerald-950/55 dark:text-emerald-200",
   },
 };
 
@@ -67,7 +85,7 @@ export function ProofSourceCard({ citation, index, defaultExpanded = false }) {
     (citation.page ? `Syllabus Page ${citation.page}` : "Verified Reference");
 
   return (
-    <article className="rounded-sm border border-border bg-card p-3.5 transition-colors hover:border-primary/45">
+    <article className="rounded-sm border border-border bg-card p-3.5 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary/45">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground">
@@ -128,6 +146,13 @@ export function ProofSourceCard({ citation, index, defaultExpanded = false }) {
           {expanded && (
             <blockquote className="mt-2 rounded-sm border-l-2 border-primary bg-background p-3 text-[11px] leading-5 text-muted-foreground">
               <p className="whitespace-pre-wrap">{citation.quote}</p>
+              <div className="mt-2 flex justify-end">
+                <CopyButton
+                  value={`"${citation.quote}" — ${displayTitle}${safeHref ? ` (${safeHref})` : ""}`}
+                  label="Copy citation"
+                  compact
+                />
+              </div>
             </blockquote>
           )}
         </div>
