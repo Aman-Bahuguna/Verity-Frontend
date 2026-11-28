@@ -10,8 +10,8 @@ gsap.registerPlugin(ScrollToPlugin)
 
 export const navigation = [
   { id: "features", label: "Why Verity" },
-  { id: "how-it-works", label: "How it works" },
-  { id: "philosophy", label: "Our philosophy" },
+  { id: "how-it-works", label: "Method" },
+  { id: "philosophy", label: "Principles" },
   { id: "faq", label: "FAQ" },
 ]
 
@@ -153,7 +153,7 @@ export function goTo(id) {
   } else {
     gsap.to(window, {
       duration: 1.3,
-      scrollTo: { y: `#${id}`, offsetY: 0, autoKill: true },
+      scrollTo: { y: `#${id}`, offsetY: id === "home" ? 0 : 68, autoKill: true },
       ease: "power3.inOut",
     })
   }

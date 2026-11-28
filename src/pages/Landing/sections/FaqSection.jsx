@@ -11,24 +11,23 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="flex flex-col justify-center border-b border-border bg-secondary/45 px-6 py-24 md:px-12 lg:px-16 lg:py-28"
+      className="border-b border-border bg-background px-6 py-24 font-plex md:px-10 lg:py-28"
     >
-      <div className="mx-auto grid w-full max-w-[1472px] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+      <div className="mx-auto grid w-full max-w-[1280px] gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div>
-          <Eyebrow number="05">FREQUENTLY ASKED</Eyebrow>
+          <Eyebrow>Frequently asked</Eyebrow>
           <h2
             data-reveal="true"
-            className="mt-7 font-display text-[clamp(2.5rem,9vw,4.2rem)] leading-[1.04]"
+            className="mt-6 font-serif text-[clamp(2.1rem,4.2vw,3.2rem)] font-semibold leading-[1.1] tracking-[-0.01em]"
           >
-            Clear rules for{" "}
-            <span className="italic text-primary">grounded study.</span>
+            Clear rules for grounded study.
           </h2>
           <p
             data-reveal="true"
-            className="mt-5 max-w-[350px] text-[13px] leading-7 text-muted-foreground"
+            className="mt-5 max-w-[380px] text-[15.5px] leading-[1.75] text-muted-foreground"
           >
-            Everything you need to know about how Verity handles citations,
-            uploaded coursework, privacy, and strict academic grounding.
+            How Verity handles citations, uploaded coursework, privacy, and
+            strict academic grounding.
           </p>
         </div>
 
@@ -45,22 +44,19 @@ export default function FaqSection() {
                   className="group flex w-full items-start justify-between gap-5 py-5 text-left"
                 >
                   <div className="flex items-baseline gap-4">
-                    <span className="text-[10px] font-medium tabular-nums text-muted-foreground">
-                      0{idx + 1}
-                    </span>
                     <span
-                      className={`font-display text-2xl leading-snug transition-colors sm:text-[26px] ${
+                      className={`font-serif text-[20px] font-semibold leading-snug transition-colors sm:text-[21px] ${
                         isOpen ? "text-primary" : "text-foreground group-hover:text-primary"
                       }`}
                     >
                       {item.question}
                     </span>
                   </div>
-                  <span className="mt-1.5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary">
+                  <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-sm border border-border text-muted-foreground transition-colors group-hover:border-primary group-hover:text-primary">
                     {isOpen ? (
-                      <Minus size={16} strokeWidth={1.4} aria-hidden="true" />
+                      <Minus size={14} strokeWidth={1.6} aria-hidden="true" />
                     ) : (
-                      <Plus size={16} strokeWidth={1.4} aria-hidden="true" />
+                      <Plus size={14} strokeWidth={1.6} aria-hidden="true" />
                     )}
                   </span>
                 </button>
@@ -75,7 +71,7 @@ export default function FaqSection() {
                       transition={{ duration: reduce ? 0 : 0.28 }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-6 pl-8 pr-4 text-[13px] leading-7 text-muted-foreground">
+                      <p className="max-w-[640px] pb-6 pr-10 text-[15px] leading-[1.75] text-muted-foreground">
                         {item.answer}
                       </p>
                     </motion.div>

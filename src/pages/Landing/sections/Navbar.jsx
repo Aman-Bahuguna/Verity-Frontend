@@ -1,14 +1,36 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
 import { useSelector } from "react-redux"
-import { motion, AnimatePresence } from "motion/react"
-import { Asterisk, ArrowUpRight, Menu, Search, X } from "lucide-react"
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useSpring,
+  useMotionValueEvent,
+} from "motion/react"
+import { ArrowRight, BookOpen, Menu, Search, X } from "lucide-react"
 import { ThemeToggle, openCommandPalette } from "../../../components"
 import { navigation } from "../constants"
 
+const ease = [0.22, 1, 0.36, 1]
+
+const menuList = {
+  open: { transition: { staggerChildren: 0.05, delayChildren: 0.08 } },
+  closed: { transition: { staggerChildren: 0.03, staggerDirection: -1 } },
+}
+const menuItem = {
+  open: { opacity: 1, y: 0, transition: { duration: 0.3, ease } },
+  closed: { opacity: 0, y: -8, transition: { duration: 0.15 } },
+}
+
 export default function Navbar({ active, navigate }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const user = useSelector((state) => state.auth?.user)
+
+  const { scrollY, scrollYProgress } = useScroll()
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 })
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24))
 
   const handleNav = (id) => {
     setMenuOpen(false)
@@ -16,8 +38,30 @@ export default function Navbar({ active, navigate }) {
   }
 
   return (
-    <header className="site-nav fixed inset-x-0 top-0 z-40 border-b border-border/80 bg-background/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[88px] max-w-[1600px] items-center justify-between gap-4 px-6 md:px-12 lg:px-16">
+    <motion.header
+      initial={{ y: -16, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease }}
+      className={`site-nav fixed inset-x-0 top-0 z-40 border-b bg-background/90 font-plex backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${
+        scrolled
+          ? "border-border shadow-[0_6px_24px_-18px_rgba(24,40,66,0.45)]"
+          : "border-transparent"
+      }`}
+    >
+      {/* Utility strip — collapses smoothly once the reader starts scrolling */}
+      <motion.div
+        initial={false}
+        animate={{ height: scrolled ? 0 : 32, opacity: scrolled ? 0 : 1 }}
+        transition={{ duration: 0.3, ease }}
+        className="hidden overflow-hidden border-b border-border/70 bg-secondary/60 md:block"
+      >
+        <div className="mx-auto flex h-8 max-w-[1280px] items-center justify-between px-6 font-mono text-[11px] text-muted-foreground md:px-10">
+          <span>Academic study space · Answers cited to page &amp; passage</span>
+          <span>PDF · DOCX · PPTX · TXT</span>
+        </div>
+      </motion.div>
+
+      <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-4 px-6 md:px-10">
         <a
           href="#home"
           onClick={(event) => {
@@ -25,50 +69,63 @@ export default function Navbar({ active, navigate }) {
             handleNav("home")
           }}
           aria-label="Verity home"
-          className="flex items-center gap-2.5"
+          className="group flex items-center gap-3"
         >
-          <Asterisk size={31} strokeWidth={1.6} />
-          <span className="font-display text-[37px] leading-none tracking-[-0.025em]">
-            verity<span className="text-primary">.</span>
+          <motion.span
+            whileHover={{ rotate: -6 }}
+            transition={{ type: "spring", stiffness: 300, damping: 18 }}
+            className="flex size-9 items-center justify-center rounded-sm border border-primary/40 text-primary"
+          >
+            <BookOpen size={18} strokeWidth={1.6} />
+          </motion.span>
+          <span className="flex flex-col leading-none">
+            <span className="font-serif text-[22px] font-semibold tracking-[-0.01em]">
+              Verity
+            </span>
+            <span className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted-foreground">
+              Grounded study
+            </span>
           </span>
         </a>
 
-        <nav
-          aria-label="Main navigation"
-          className="hidden items-center gap-8 lg:flex lg:gap-10"
-        >
-          {navigation.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={(event) => {
-                event.preventDefault()
-                handleNav(item.id)
-              }}
-              aria-current={active === item.id ? "location" : undefined}
-              className="group relative py-3 text-[12px] font-medium"
-            >
-              {item.label}
-              <span
-                className={`absolute inset-x-0 bottom-1 h-px origin-left bg-primary transition-transform duration-300 ${
-                  active === item.id
-                    ? "scale-x-100"
-                    : "scale-x-0 group-hover:scale-x-100"
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
+          {navigation.map((item) => {
+            const isActive = active === item.id
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(event) => {
+                  event.preventDefault()
+                  handleNav(item.id)
+                }}
+                aria-current={isActive ? "location" : undefined}
+                className={`relative isolate rounded-sm px-3.5 py-2 text-[13.5px] transition-colors duration-200 ${
+                  isActive ? "text-primary" : "text-foreground/75 hover:text-foreground"
                 }`}
-              />
-            </a>
-          ))}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active"
+                    transition={{ type: "spring", stiffness: 380, damping: 34 }}
+                    className="absolute inset-0 -z-10 rounded-sm bg-secondary"
+                  />
+                )}
+                {item.label}
+              </a>
+            )
+          })}
         </nav>
 
-        <div className="flex items-center gap-2.5 sm:gap-3.5">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={openCommandPalette}
             aria-label="Quick search (Command+K)"
-            className="hidden items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-xs text-muted-foreground transition-[background-color,border-color,color] duration-150 hover:border-primary/60 hover:bg-secondary hover:text-foreground md:inline-flex"
+            className="hidden items-center gap-2 rounded-sm border border-border bg-card px-3 py-2 text-xs text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground md:inline-flex"
           >
             <Search size={13} aria-hidden="true" />
-            <span>Quick find</span>
+            <span>Search</span>
             <kbd className="rounded-sm border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">
               ⌘K
             </kbd>
@@ -79,31 +136,25 @@ export default function Navbar({ active, navigate }) {
           {user ? (
             <Link
               to="/dashboard"
-              className="group hidden items-center gap-3 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition-[background-color,transform] duration-150 hover:bg-foreground active:scale-[0.97] sm:flex"
+              className="group hidden items-center gap-2 rounded-sm bg-primary px-4 py-2.5 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-foreground sm:flex"
             >
-              Open Study Desk
-              <ArrowUpRight
-                size={15}
-                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
+              Open study desk
+              <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
             </Link>
           ) : (
             <>
               <Link
                 to="/sign-in"
-                className="hidden py-2.5 text-xs font-medium text-foreground transition-colors hover:text-primary hover:underline hover:underline-offset-4 sm:block"
+                className="hidden px-2 py-2.5 text-[13px] font-medium text-foreground transition-colors hover:text-primary sm:block"
               >
                 Sign in
               </Link>
               <Link
                 to="/sign-up"
-                className="group hidden items-center gap-3 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition-[background-color,transform] duration-150 hover:bg-foreground active:scale-[0.97] sm:flex"
+                className="group hidden items-center gap-2 rounded-sm bg-primary px-4 py-2.5 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-foreground sm:flex"
               >
-                Sign up
-                <ArrowUpRight
-                  size={15}
-                  className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
+                Create account
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
               </Link>
             </>
           )}
@@ -113,14 +164,27 @@ export default function Navbar({ active, navigate }) {
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-card lg:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-sm border border-border bg-card lg:hidden"
           >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={menuOpen ? "close" : "open"}
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.15 }}
+              >
+                {menuOpen ? <X size={20} /> : <Menu size={20} />}
+              </motion.span>
+            </AnimatePresence>
           </button>
         </div>
       </div>
 
-      <div className="reading-progress absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-primary" />
+      <motion.div
+        style={{ scaleX: progress }}
+        className="reading-progress absolute bottom-0 left-0 h-[2px] w-full origin-left bg-primary"
+      />
 
       <AnimatePresence initial={false}>
         {menuOpen && (
@@ -130,10 +194,18 @@ export default function Navbar({ active, navigate }) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease }}
             className="overflow-hidden border-t border-border bg-background lg:hidden"
           >
-            <div className="flex flex-col px-6 py-6">
-              <button
+            <motion.div
+              variants={menuList}
+              initial="closed"
+              animate="open"
+              exit="closed"
+              className="flex flex-col px-6 py-6"
+            >
+              <motion.button
+                variants={menuItem}
                 type="button"
                 onClick={() => {
                   setMenuOpen(false)
@@ -146,66 +218,44 @@ export default function Navbar({ active, navigate }) {
                   Search sections, files &amp; inquiries…
                 </span>
                 <kbd className="font-mono text-[10px]">⌘K</kbd>
-              </button>
+              </motion.button>
 
               {navigation.map((item) => (
-                <a
+                <motion.a
+                  variants={menuItem}
                   href={`#${item.id}`}
                   key={item.id}
                   onClick={(event) => {
                     event.preventDefault()
                     handleNav(item.id)
                   }}
-                  className="flex items-center justify-between border-b border-border py-4 font-display text-3xl"
+                  className="flex items-baseline gap-3 border-b border-border py-4 font-serif text-2xl"
                 >
                   {item.label}
-                  <ArrowUpRight size={19} />
-                </a>
+                </motion.a>
               ))}
 
-              <div className="mt-6 flex items-center gap-3">
-                {user ? (
-                  <>
-                    <Link
-                      to="/chat"
-                      onClick={() => setMenuOpen(false)}
-                      className="flex-1 rounded-full border border-primary/40 px-5 py-3 text-center text-sm font-medium transition-colors hover:bg-secondary"
-                    >
-                      Academic Chat
-                    </Link>
-                    <Link
-                      to="/dashboard"
-                      onClick={() => setMenuOpen(false)}
-                      className="flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-foreground"
-                    >
-                      Study Library
-                      <ArrowUpRight size={16} />
-                    </Link>
-                  </>
-                ) : (
-                  <>
-                    <Link
-                      to="/sign-in"
-                      onClick={() => setMenuOpen(false)}
-                      className="flex-1 rounded-full border border-primary/40 px-5 py-3 text-center text-sm font-medium transition-colors hover:bg-secondary"
-                    >
-                      Sign in
-                    </Link>
-                    <Link
-                      to="/sign-up"
-                      onClick={() => setMenuOpen(false)}
-                      className="flex flex-1 items-center justify-center gap-3 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-foreground"
-                    >
-                      Sign up
-                      <ArrowUpRight size={16} />
-                    </Link>
-                  </>
-                )}
-              </div>
-            </div>
+              <motion.div variants={menuItem} className="mt-6 flex items-center gap-3">
+                <Link
+                  to={user ? "/chat" : "/sign-in"}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex-1 rounded-sm border border-primary/40 px-5 py-3 text-center text-sm font-medium transition-colors hover:bg-secondary"
+                >
+                  {user ? "Academic chat" : "Sign in"}
+                </Link>
+                <Link
+                  to={user ? "/dashboard" : "/sign-up"}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex flex-1 items-center justify-center gap-2 rounded-sm bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-foreground"
+                >
+                  {user ? "Study library" : "Create account"}
+                  <ArrowRight size={15} />
+                </Link>
+              </motion.div>
+            </motion.div>
           </motion.nav>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   )
 }
