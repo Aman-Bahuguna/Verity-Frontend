@@ -1,25 +1,52 @@
-import { useEffect, useRef, useState } from "react"
-import { InlineError, SocialSignIn } from "../../components"
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { Alert, InlineError, SocialSignIn } from "../../components";
+import { clearAuthError, signUpUser } from "../../store/slices/authSlice";
 import {
   AuthField,
   PasswordField,
   AuthSubmit,
   AuthSwitch,
-  AuthNotice,
-} from "./AuthFields"
+} from "./AuthFields";
 
 export default function SignUp() {
-  const [password, setPassword] = useState("")
-  const [confirmation, setConfirmation] = useState("")
-  const [submitted, setSubmitted] = useState(false)
-  const confirmationInput = useRef(null)
-  const mismatch = confirmation.length > 0 && confirmation !== password
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { pending, error } = useSelector((state) => state.auth);
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
+  const confirmationInput = useRef(null);
+  const mismatch = confirmation.length > 0 && confirmation !== password;
+
+  useEffect(() => {
+    dispatch(clearAuthError());
+  }, [dispatch]);
 
   useEffect(() => {
     confirmationInput.current?.setCustomValidity(
-      mismatch ? "Your passwords do not match." : "",
-    )
-  }, [mismatch])
+      mismatch ? "Your passwords do not match." : ""
+    );
+  }, [mismatch]);
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (mismatch) return;
+
+    const action = await dispatch(
+      signUpUser({
+        name: name.trim(),
+        email: email.trim(),
+        password,
+      })
+    );
+    if (signUpUser.fulfilled.match(action)) {
+      navigate("/dashboard", { replace: true });
+    }
+  }
 
   return (
     <div>
@@ -37,14 +64,7 @@ export default function SignUp() {
         you can trust.
       </p>
       <SocialSignIn />
-      <form
-        onSubmit={(event) => {
-          event.preventDefault()
-          setSubmitted(true)
-        }}
-        onChange={() => setSubmitted(false)}
-        className="mt-7 space-y-4"
-      >
+      <form onSubmit={handleSubmit} className="mt-7 space-y-4">
         <AuthField
           id="signup-name"
           name="name"
@@ -53,7 +73,13 @@ export default function SignUp() {
           autoComplete="name"
           placeholder="Your full name"
           required
+          minLength={2}
           maxLength={100}
+          value={name}
+          onChange={(e) => {
+            setName(e.target.value);
+            if (error) dispatch(clearAuthError());
+          }}
         />
         <AuthField
           id="signup-email"
@@ -65,6 +91,11 @@ export default function SignUp() {
           placeholder="you@university.edu"
           required
           maxLength={254}
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (error) dispatch(clearAuthError());
+          }}
         />
         <PasswordField
           id="signup-password"
@@ -76,7 +107,10 @@ export default function SignUp() {
           required
           minLength={8}
           value={password}
-          onChange={(event) => setPassword(event.target.value)}
+          onChange={(event) => {
+            setPassword(event.target.value);
+            if (error) dispatch(clearAuthError());
+          }}
           hint="At least 8 characters. A longer password is even better."
         />
         <PasswordField
@@ -98,18 +132,18 @@ export default function SignUp() {
             Your passwords don't match yet.
           </InlineError>
         )}
-        <div className="pt-1">
-          <AuthSubmit>Create account</AuthSubmit>
-        </div>
-        {submitted && (
-          <AuthNotice>
-            Your form is ready. Account creation needs a connected
-            authentication service, so no account has been created. Your details
-            have not been sent or stored.
-          </AuthNotice>
+
+        {error && (
+          <Alert variant="error" onDismiss={() => dispatch(clearAuthError())}>
+            {error}
+          </Alert>
         )}
+
+        <div className="pt-1">
+          <AuthSubmit>{pending ? "Creating account…" : "Create account"}</AuthSubmit>
+        </div>
       </form>
       <AuthSwitch signUp />
     </div>
-  )
+  );
 }

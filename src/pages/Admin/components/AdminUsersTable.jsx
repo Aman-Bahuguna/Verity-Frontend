@@ -1,0 +1,88 @@
+const QUOTA_PRESETS = [25, 50, 100, 250, 500];
+
+export function AdminUsersTable({ users, currentAdminId, onUpdateUser }) {
+  return (
+    <section className="overflow-hidden rounded-sm border border-border bg-card">
+      <div className="border-b border-border px-6 py-4">
+        <h2 className="font-display text-2xl">Accounts &amp; Spend Quotas</h2>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Server-enforced role privileges, per-user daily AI query caps, and account status.
+        </p>
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-left text-xs">
+          <thead>
+            <tr className="border-b border-border bg-background/70 text-[10px] tracking-[0.12em] uppercase text-muted-foreground">
+              <th className="px-6 py-3.5">Scholar</th>
+              <th className="px-4 py-3.5">Role</th>
+              <th className="px-4 py-3.5">Files</th>
+              <th className="px-4 py-3.5">Today's Queries</th>
+              <th className="px-4 py-3.5">Daily Cap</th>
+              <th className="px-6 py-3.5 text-right">Status</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border">
+            {users.map((u) => {
+              const isSelf = u.id === currentAdminId;
+              return (
+                <tr key={u.id} className="hover:bg-secondary/35">
+                  <td className="px-6 py-4">
+                    <p className="font-medium text-foreground">{u.name}</p>
+                    <p className="text-[11px] text-muted-foreground">{u.email}</p>
+                  </td>
+                  <td className="px-4 py-4">
+                    <select
+                      aria-label={`Role for ${u.email}`}
+                      disabled={isSelf}
+                      value={u.role}
+                      onChange={(e) => onUpdateUser(u.id, { role: e.target.value })}
+                      className="rounded-sm border border-border bg-background px-2.5 py-1 text-xs disabled:opacity-50"
+                    >
+                      <option value="learner">learner</option>
+                      <option value="admin">admin</option>
+                    </select>
+                  </td>
+                  <td className="px-4 py-4 text-muted-foreground">{u.filesCount}</td>
+                  <td className="px-4 py-4 text-muted-foreground">
+                    {u.queriesToday} / {u.dailyQueryLimit}
+                  </td>
+                  <td className="px-4 py-4">
+                    <select
+                      aria-label={`Daily query cap for ${u.email}`}
+                      value={u.dailyQueryLimit}
+                      onChange={(e) =>
+                        onUpdateUser(u.id, { dailyQueryLimit: Number(e.target.value) })
+                      }
+                      className="rounded-sm border border-border bg-background px-2.5 py-1 text-xs"
+                    >
+                      {QUOTA_PRESETS.map((cap) => (
+                        <option key={cap} value={cap}>
+                          {cap} / day
+                        </option>
+                      ))}
+                    </select>
+                  </td>
+                  <td className="px-6 py-4 text-right">
+                    <button
+                      type="button"
+                      disabled={isSelf}
+                      onClick={() => onUpdateUser(u.id, { isActive: !u.isActive })}
+                      className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors disabled:opacity-40 ${
+                        u.isActive
+                          ? "border border-emerald-700/35 bg-emerald-50 text-emerald-900 hover:bg-rose-50 hover:text-rose-900"
+                          : "border border-rose-700/35 bg-rose-50 text-rose-900 hover:bg-emerald-50 hover:text-emerald-900"
+                      }`}
+                    >
+                      {u.isActive ? "Active" : "Suspended"}
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}

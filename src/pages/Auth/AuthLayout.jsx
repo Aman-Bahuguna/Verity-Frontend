@@ -1,9 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
-import { Link, Outlet, useLocation } from "react-router-dom"
+import { Link, Navigate, Outlet, useLocation } from "react-router-dom"
+import { useSelector } from "react-redux"
 import { gsap } from "gsap"
 import { ArrowLeft, Asterisk, ArrowUpRight, BookOpen } from "lucide-react"
 
 export default function AuthLayout() {
+  const { user, initialized } = useSelector((state) => state.auth)
   const root = useRef(null)
   const animation = useRef(null)
   const previousPath = useRef(null)
@@ -140,6 +142,10 @@ export default function AuthLayout() {
     },
     [],
   )
+
+  if (initialized && user) {
+    return <Navigate to="/dashboard" replace />
+  }
 
   return (
     <div
@@ -317,8 +323,8 @@ export default function AuthLayout() {
           <ArrowUpRight size={12} />
         </span>
         <p className="max-w-[430px] sm:text-right">
-          Authentication preview. Use sample details.
-          <br className="sm:hidden" /> No details are sent or stored.
+          Protected with HttpOnly encrypted sessions.
+          <br className="sm:hidden" /> Your material remains strictly private to your account.
         </p>
       </footer>
     </div>
