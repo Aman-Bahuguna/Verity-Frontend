@@ -88,7 +88,11 @@ export default function DashboardPage() {
     <div className="min-h-svh bg-background text-foreground">
       <WorkspaceHeader />
 
-      <main className="mx-auto max-w-[1440px] space-y-9 px-5 py-9 sm:px-10 lg:px-14">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto max-w-[1440px] space-y-9 px-5 py-9 focus:outline-none sm:px-10 lg:px-14"
+      >
         <section className="flex flex-col justify-between gap-4 border-b border-border pb-7 md:flex-row md:items-end">
           <div>
             <p className="text-[10px] font-medium tracking-[0.16em] uppercase text-muted-foreground">
@@ -111,8 +115,8 @@ export default function DashboardPage() {
               />
             </Link>
             <p className="max-w-md text-xs leading-6 text-muted-foreground md:text-right">
-              Resolve doubts from Stack Overflow, peer-reviewed papers, Wikipedia, and your uploaded
-              notes—with full source proof on every answer.
+              Built for every field of study—resolve doubts across Medicine, Sciences, Commerce,
+              Humanities, Law, and Engineering with full source proof.
             </p>
           </div>
         </section>

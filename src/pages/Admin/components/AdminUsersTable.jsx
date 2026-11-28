@@ -17,7 +17,7 @@ export function AdminUsersTable({ users, currentAdminId, onUpdateUser }) {
               <th className="px-6 py-3.5">Scholar</th>
               <th className="px-4 py-3.5">Role</th>
               <th className="px-4 py-3.5">Files</th>
-              <th className="px-4 py-3.5">Today's Queries</th>
+              <th className="px-4 py-3.5">Today&apos;s Queries</th>
               <th className="px-4 py-3.5">Daily Cap</th>
               <th className="px-6 py-3.5 text-right">Status</th>
             </tr>
@@ -26,7 +26,7 @@ export function AdminUsersTable({ users, currentAdminId, onUpdateUser }) {
             {users.map((u) => {
               const isSelf = u.id === currentAdminId;
               return (
-                <tr key={u.id} className="hover:bg-secondary/35">
+                <tr key={u.id} className="transition-colors hover:bg-secondary/35">
                   <td className="px-6 py-4">
                     <p className="font-medium text-foreground">{u.name}</p>
                     <p className="text-[11px] text-muted-foreground">{u.email}</p>
@@ -36,15 +36,15 @@ export function AdminUsersTable({ users, currentAdminId, onUpdateUser }) {
                       aria-label={`Role for ${u.email}`}
                       disabled={isSelf}
                       value={u.role}
-                      onChange={(e) => onUpdateUser(u.id, { role: e.target.value })}
+                      onChange={(e) => onUpdateUser(u, { role: e.target.value })}
                       className="rounded-sm border border-border bg-background px-2.5 py-1 text-xs disabled:opacity-50"
                     >
                       <option value="learner">learner</option>
                       <option value="admin">admin</option>
                     </select>
                   </td>
-                  <td className="px-4 py-4 text-muted-foreground">{u.filesCount}</td>
-                  <td className="px-4 py-4 text-muted-foreground">
+                  <td className="px-4 py-4 tabular-nums text-muted-foreground">{u.filesCount}</td>
+                  <td className="px-4 py-4 tabular-nums text-muted-foreground">
                     {u.queriesToday} / {u.dailyQueryLimit}
                   </td>
                   <td className="px-4 py-4">
@@ -52,9 +52,9 @@ export function AdminUsersTable({ users, currentAdminId, onUpdateUser }) {
                       aria-label={`Daily query cap for ${u.email}`}
                       value={u.dailyQueryLimit}
                       onChange={(e) =>
-                        onUpdateUser(u.id, { dailyQueryLimit: Number(e.target.value) })
+                        onUpdateUser(u, { dailyQueryLimit: Number(e.target.value) })
                       }
-                      className="rounded-sm border border-border bg-background px-2.5 py-1 text-xs"
+                      className="rounded-sm border border-border bg-background px-2.5 py-1 text-xs tabular-nums"
                     >
                       {QUOTA_PRESETS.map((cap) => (
                         <option key={cap} value={cap}>
@@ -67,11 +67,11 @@ export function AdminUsersTable({ users, currentAdminId, onUpdateUser }) {
                     <button
                       type="button"
                       disabled={isSelf}
-                      onClick={() => onUpdateUser(u.id, { isActive: !u.isActive })}
+                      onClick={() => onUpdateUser(u, { isActive: !u.isActive })}
                       className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors disabled:opacity-40 ${
                         u.isActive
-                          ? "border border-emerald-700/35 bg-emerald-50 text-emerald-900 hover:bg-rose-50 hover:text-rose-900"
-                          : "border border-rose-700/35 bg-rose-50 text-rose-900 hover:bg-emerald-50 hover:text-emerald-900"
+                          ? "border border-emerald-700/35 bg-emerald-50 text-emerald-900 hover:bg-rose-50 hover:text-rose-900 dark:border-emerald-400/35 dark:bg-emerald-950/55 dark:text-emerald-200 dark:hover:bg-rose-950/60 dark:hover:text-rose-200"
+                          : "border border-rose-700/35 bg-rose-50 text-rose-900 hover:bg-emerald-50 hover:text-emerald-900 dark:border-rose-400/35 dark:bg-rose-950/55 dark:text-rose-200 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-200"
                       }`}
                     >
                       {u.isActive ? "Active" : "Suspended"}

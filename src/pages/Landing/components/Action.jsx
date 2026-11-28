@@ -1,41 +1,37 @@
-import { useState } from "react"
-import { motion, useReducedMotion } from "motion/react"
-import { ArrowUpRight } from "lucide-react"
+import { motion } from "motion/react"
+import { ArrowRight } from "lucide-react"
 
 export default function Action({
   children,
   onClick,
-  light = false,
+  variant = "primary",
   className = "",
 }) {
-  const [position, setPosition] = useState({ x: 0, y: 0 })
-  const reduce = useReducedMotion()
+  const styles =
+    variant === "outline"
+      ? "border border-foreground/25 bg-transparent text-foreground hover:border-primary hover:text-primary"
+      : variant === "light"
+        ? "border border-accent bg-accent text-accent-foreground hover:bg-background"
+        : "border border-primary bg-primary text-primary-foreground hover:bg-foreground hover:border-foreground"
 
   return (
     <motion.button
+      type="button"
       onClick={onClick}
-      animate={position}
-      transition={{ type: "spring", stiffness: 220, damping: 18 }}
-      onMouseMove={(event) => {
-        if (reduce) return
-        const box = event.currentTarget.getBoundingClientRect()
-        setPosition({
-          x: (event.clientX - box.left - box.width / 2) * 0.08,
-          y: (event.clientY - box.top - box.height / 2) * 0.1,
-        })
-      }}
-      onMouseLeave={() => setPosition({ x: 0, y: 0 })}
-      className={`group inline-flex items-center justify-between gap-8 rounded-full py-4 pl-7 pr-5 text-[13px] font-medium transition-colors ${
-        light
-          ? "bg-accent text-foreground hover:bg-background"
-          : "bg-primary text-primary-foreground hover:bg-foreground"
-      } ${className}`}
+      initial="rest"
+      whileHover="hover"
+      whileTap={{ scale: 0.97 }}
+      transition={{ type: "spring", stiffness: 400, damping: 25 }}
+      className={`inline-flex items-center gap-3 rounded-sm px-5 py-3 text-sm font-medium transition-colors duration-150 ${styles} ${className}`}
     >
       {children}
-      <ArrowUpRight
-        size={18}
-        className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-      />
+      <motion.span
+        variants={{ rest: { x: 0 }, hover: { x: 3 } }}
+        transition={{ type: "spring", stiffness: 400, damping: 20 }}
+        className="inline-flex"
+      >
+        <ArrowRight size={16} />
+      </motion.span>
     </motion.button>
   )
 }

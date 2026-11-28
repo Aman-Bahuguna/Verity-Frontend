@@ -3,6 +3,7 @@ import { Link, Navigate, Outlet, useLocation } from "react-router-dom"
 import { useSelector } from "react-redux"
 import { gsap } from "gsap"
 import { ArrowLeft, Asterisk, ArrowUpRight, BookOpen } from "lucide-react"
+import { ThemeToggle } from "../../components"
 
 export default function AuthLayout() {
   const { user, initialized } = useSelector((state) => state.auth)
@@ -213,6 +214,7 @@ export default function AuthLayout() {
               )
             })}
           </nav>
+          <ThemeToggle />
         </div>
       </header>
 

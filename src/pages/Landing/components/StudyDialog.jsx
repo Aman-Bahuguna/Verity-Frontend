@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react"
+import { Link } from "react-router-dom"
+import { useSelector } from "react-redux"
 import { motion } from "motion/react"
 import {
   X,
@@ -7,22 +9,21 @@ import {
   ArrowUpRight,
   BookOpen,
   ChevronDown,
-  Upload,
   Send,
 } from "lucide-react"
 import Eyebrow from "./Eyebrow"
-import { sampleAnswer } from "../constants"
+import { disciplineSamples } from "../constants"
 
 export default function StudyDialog({ onClose }) {
   const dialog = useRef(null)
-  const input = useRef(null)
+  const user = useSelector((state) => state.auth?.user)
+
+  const [selectedSample, setSelectedSample] = useState(disciplineSamples[0])
   const [question, setQuestion] = useState("")
-  const [answer, setAnswer] = useState(null)
-  const [asked, setAsked] = useState("")
-  const [files, setFiles] = useState([])
-  const [citation, setCitation] = useState(false)
-  const [error, setError] = useState("")
-  const isExample = /merge|complexity|sort/i.test(asked)
+  const [answer, setAnswer] = useState(disciplineSamples[0].answer)
+  const [asked, setAsked] = useState(disciplineSamples[0].question)
+  const [matchedSample, setMatchedSample] = useState(disciplineSamples[0])
+  const [citation, setCitation] = useState(true)
 
   useEffect(() => {
     dialog.current?.showModal()
@@ -33,16 +34,32 @@ export default function StudyDialog({ onClose }) {
     }
   }, [])
 
+  function selectDiscipline(sample) {
+    setSelectedSample(sample)
+    setAsked(sample.question)
+    setAnswer(sample.answer)
+    setMatchedSample(sample)
+    setCitation(true)
+  }
+
   function ask(value) {
     if (!value.trim()) return
-    setAsked(value.trim())
-    setAnswer(
-      /merge|complexity|sort/i.test(value)
-        ? sampleAnswer
-        : "This interactive preview only contains a sample passage about merge sort. Try asking about its time complexity. Answers from your own uploaded material need a connected document-indexing service.",
-    )
+    const trimmed = value.trim()
+    setAsked(trimmed)
+    const hit = disciplineSamples.find((s) => s.keywords.test(trimmed))
+    if (hit) {
+      setSelectedSample(hit)
+      setMatchedSample(hit)
+      setAnswer(hit.answer)
+      setCitation(true)
+    } else {
+      setMatchedSample(null)
+      setAnswer(
+        "This landing preview holds 4 sample passages (Medicine, Economics, Law, and Physics). Sign in to ask live questions across 250M+ peer-reviewed papers, PubMed, Stack Exchange, Wikipedia, or your own uploaded textbooks.",
+      )
+      setCitation(false)
+    }
     setQuestion("")
-    setCitation(false)
   }
 
   return (
@@ -64,9 +81,9 @@ export default function StudyDialog({ onClose }) {
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <Eyebrow>THE VERITY STUDY DESK</Eyebrow>
-            <h2 id="study-title" className="mt-4 font-display text-5xl">
-              A good question starts here.
+            <Eyebrow>FOR ALL ACADEMIC STREAMS</Eyebrow>
+            <h2 id="study-title" className="mt-4 font-display text-4xl sm:text-5xl">
+              Every field. Backed by proof.
             </h2>
           </div>
           <button
@@ -77,61 +94,77 @@ export default function StudyDialog({ onClose }) {
             <X size={20} />
           </button>
         </div>
+
         <p
           id="study-description"
-          className="mt-4 text-sm leading-relaxed text-muted-foreground"
+          className="mt-3 text-xs leading-relaxed text-muted-foreground sm:text-sm"
         >
-          Explore a grounded answer using our sample course material. This is an
-          interactive preview, not a live AI service.
+          Switch across academic streams below to see how Verity pairs plain-language answers with
+          the exact source passage they were picked from.
         </p>
-        <div className="mt-7 flex items-center gap-3 border border-border bg-card p-4">
-          <FileText size={23} strokeWidth={1.4} />
-          <div className="flex-1">
-            <p className="text-sm font-medium">Data Structures & Algorithms</p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Sample course material · Chapter 3 · Page 47
-            </p>
-          </div>
-          <Check size={17} />
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          {disciplineSamples.map((s) => {
+            const active = selectedSample.id === s.id
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => selectDiscipline(s)}
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  active
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-card text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {s.stream}
+              </button>
+            )
+          })}
         </div>
-        <button
-          onClick={() => ask("What is the time complexity of merge sort?")}
-          className="mt-4 flex w-full items-center justify-between gap-3 rounded-sm border border-border px-4 py-3 text-left text-xs transition-colors hover:bg-secondary"
-        >
-          Try: What is the time complexity of merge sort?
-          <ArrowUpRight size={16} />
-        </button>
+
+        <div className="mt-5 flex items-center gap-3 border border-border bg-card p-4">
+          <FileText size={22} strokeWidth={1.4} className="text-primary" />
+          <div className="flex-1">
+            <p className="text-sm font-medium">{selectedSample.stream}</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">{selectedSample.course}</p>
+          </div>
+          <Check size={17} className="text-primary" />
+        </div>
+
         <div aria-live="polite">
           {answer && (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               key={asked}
-              className="mt-6"
+              className="mt-5"
             >
-              <p className="ml-8 rounded-sm bg-secondary p-4 text-sm">
+              <p className="ml-6 rounded-sm bg-secondary p-3.5 text-xs sm:text-sm">
                 {asked}
               </p>
               <div className="mt-3 border-l-2 border-primary py-2 pl-4">
-                <p className="text-sm leading-7">{answer}</p>
-                {isExample && (
+                <p className="text-xs leading-6 sm:text-sm sm:leading-7">{answer}</p>
+                {matchedSample && (
                   <button
+                    type="button"
                     onClick={() => setCitation(!citation)}
                     aria-expanded={citation}
-                    className="mt-3 flex items-center gap-2 text-xs font-medium underline underline-offset-4"
+                    className="mt-3 flex items-center gap-2 text-xs font-medium text-primary underline underline-offset-4"
                   >
                     <BookOpen size={14} />
-                    Ch. 3, p. 47 · View source
-                    <ChevronDown size={13} />
+                    Picked from: {matchedSample.citationLabel}
+                    <ChevronDown
+                      size={13}
+                      className={`transition-transform ${citation ? "rotate-180" : ""}`}
+                    />
                   </button>
                 )}
-                {citation && (
-                  <div className="mt-4 bg-card p-4">
-                    <Eyebrow>Sample source excerpt</Eyebrow>
-                    <p className="mt-3 font-display text-xl leading-relaxed">
-                      "At each level of recursion, merging takes O(n) time. The
-                      array can be divided log n times, giving a total running
-                      time of O(n log n)."
+                {citation && matchedSample && (
+                  <div className="mt-3 border border-border bg-card p-4">
+                    <Eyebrow>Exact Source Excerpt</Eyebrow>
+                    <p className="mt-2 font-display text-lg leading-relaxed">
+                      "{matchedSample.excerpt}"
                     </p>
                   </div>
                 )}
@@ -139,95 +172,43 @@ export default function StudyDialog({ onClose }) {
             </motion.div>
           )}
         </div>
+
         <form
           onSubmit={(event) => {
             event.preventDefault()
             ask(question)
           }}
-          className="mt-6 flex items-center gap-2 border-b border-primary py-3"
+          className="mt-6 flex items-center gap-2 border-b border-primary py-2.5"
         >
           <input
             value={question}
             onChange={(event) => setQuestion(event.target.value)}
-            autoFocus
-            aria-label="Ask a study question"
-            placeholder="What would you like to understand?"
-            className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none"
+            aria-label="Try a sample academic question"
+            placeholder="Try asking about cardiac output, inflation, stare decisis, or entropy…"
+            className="min-w-0 flex-1 bg-transparent py-2 text-xs sm:text-sm outline-none"
           />
           <button
             disabled={!question.trim()}
             aria-label="Send question"
-            className="rounded-full bg-primary p-3 text-primary-foreground disabled:opacity-40"
+            className="rounded-full bg-primary p-2.5 text-primary-foreground disabled:opacity-40"
           >
-            <Send size={16} />
+            <Send size={15} />
           </button>
         </form>
-        <div className="mt-6 flex items-center justify-between gap-4">
-          <button
-            onClick={() => input.current?.click()}
-            className="flex items-center gap-2 text-xs hover:underline"
-          >
-            <Upload size={14} />
-            Add your material
-          </button>
-          <span className="text-[10px] tracking-widest text-muted-foreground">
-            PDF / PPTX / DOCX
-          </span>
-        </div>
-        <input
-          ref={input}
-          type="file"
-          multiple
-          accept=".pdf,.pptx,.docx"
-          className="hidden"
-          onChange={(event) => {
-            const selected = Array.from(event.target.files || [])
-            const valid = selected.filter(
-              (file) =>
-                /\.(pdf|pptx|docx)$/i.test(file.name) &&
-                file.size <= 20 * 1024 * 1024,
-            )
-            setFiles((previous) => [
-              ...new Set([...previous, ...valid.map((file) => file.name)]),
-            ])
-            setError(
-              valid.length !== selected.length
-                ? "Use PDF, PPTX, or DOCX files up to 20 MB each."
-                : "",
-            )
-          }}
-        />
-        {error && (
-          <p role="alert" className="mt-3 text-xs text-terracotta">
-            {error}
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
+          <p className="text-xs text-muted-foreground">
+            Ready to ask real questions across any subject with live source proofs?
           </p>
-        )}
-        {files.length > 0 && (
-          <div className="mt-4 border-t border-border pt-4">
-            <div className="flex flex-wrap gap-2">
-              {files.map((file) => (
-                <span
-                  key={file}
-                  className="inline-flex max-w-full items-center gap-2 bg-secondary px-3 py-2 text-xs"
-                >
-                  <span className="truncate">{file}</span>
-                  <button
-                    aria-label={`Remove ${file}`}
-                    onClick={() =>
-                      setFiles(files.filter((name) => name !== file))
-                    }
-                  >
-                    <X size={12} />
-                  </button>
-                </span>
-              ))}
-            </div>
-            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              Selected locally only. Files are not uploaded or indexed in this
-              preview. The answer above uses the sample material.
-            </p>
-          </div>
-        )}
+          <Link
+            to={user ? "/chat" : "/sign-up"}
+            onClick={onClose}
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-foreground"
+          >
+            {user ? "Open Live Academic Chat" : "Start Free with Live Proofs"}
+            <ArrowUpRight size={14} />
+          </Link>
+        </div>
       </motion.div>
     </dialog>
   )

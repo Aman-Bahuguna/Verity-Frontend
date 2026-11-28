@@ -1,58 +1,79 @@
-import { ScrollTrigger } from "gsap/ScrollTrigger"
 import Eyebrow from "../components/Eyebrow"
+
+const principles = [
+  {
+    title: "Cite, or abstain.",
+    text: "Every claim links to a page, slide, or published passage. When the evidence isn't there, Verity says so instead of guessing.",
+  },
+  {
+    title: "Your material stays yours.",
+    text: "Uploaded files, study cards, and embeddings are isolated to your account and never shared across users.",
+  },
+  {
+    title: "Plain language, rigorous sources.",
+    text: "Explanations are written to be understood; the sources behind them are held to scholarly standards.",
+  },
+  {
+    title: "The thinking stays with you.",
+    text: "Verity points you to the evidence. Reading it, weighing it, and forming a view remain your work.",
+  },
+]
+
+const numerals = ["i", "ii", "iii", "iv"]
 
 export default function PhilosophySection() {
   return (
     <section
       id="philosophy"
-      className="relative grid min-h-svh overflow-hidden bg-terracotta text-background lg:h-svh lg:min-h-0 lg:grid-cols-[1.3fr_0.7fr]"
+      className="bg-terracotta px-6 py-24 font-plex text-[#f3f6fb] md:px-10 lg:py-28"
     >
-      <div className="relative z-10 flex flex-col justify-center px-6 py-28 md:px-12 lg:pt-28 lg:pb-12 lg:pl-16 lg:pr-20">
-        <Eyebrow number="04" className="text-background/80">
-          OUR PHILOSOPHY
-        </Eyebrow>
-        <div
-          data-reveal="true"
-          className="mt-8 font-display text-[100px] leading-[0.6] text-accent"
-        >
-          "
-        </div>
-        <blockquote
-          data-reveal="true"
-          className="mt-5 max-w-[750px] font-display text-[clamp(2.5rem,4.1vw,4.8rem)] leading-[1.15] lg:text-[clamp(2.4rem,min(4.1vw,5.8svh),4.8rem)]"
-        >
-          The answer in front of you is backed by a{" "}
-          <span className="italic text-accent">real page</span> in a real
-          document. And you should always be able to see that at a glance.
-        </blockquote>
-        <div data-reveal="true" className="mt-10 flex items-center gap-4 lg:mt-8">
-          <span className="h-px w-8 bg-background/50" />
-          <p className="text-[9px] tracking-[0.17em]">
-            THE VERITY DESIGN VISION
-          </p>
-        </div>
-        <p
-          data-reveal="true"
-          className="mt-12 max-w-[365px] text-[13px] leading-7 text-background/85 lg:mt-8"
-        >
-          Because the best kind of technology doesn't do the thinking for
-          you. It gives your curiosity somewhere trustworthy to go.
-        </p>
-      </div>
+      <div className="mx-auto grid w-full max-w-[1280px] gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
+        <div>
+          <Eyebrow className="text-[#f3f6fb]/80">
+            Our principles
+          </Eyebrow>
+          <h2
+            data-reveal="true"
+            className="mt-6 font-serif text-[clamp(2.1rem,4.2vw,3.4rem)] font-semibold leading-[1.1] tracking-[-0.01em]"
+          >
+            An answer is only as good as its{" "}
+            <span className="font-medium italic text-[#c7d8f1]">source.</span>
+          </h2>
 
-      <div className="relative hidden h-full overflow-hidden lg:block">
-        <img
-          src="/images/annotated-course-notes.jpg"
-          alt="Handwritten mathematics course notes with highlighted equations and a student annotating the page"
-          loading="lazy"
-          data-parallax="true"
-          onLoad={() => ScrollTrigger.refresh()}
-          className="h-[116%] w-full object-cover object-[40%_center] brightness-90"
-        />
-        <div className="absolute inset-0 bg-terracotta/10 mix-blend-multiply" />
-        <p className="absolute bottom-9 right-9 text-[9px] tracking-[0.15em] text-white">
-          KNOWLEDGE, IN GOOD HANDS.
-        </p>
+          <div
+            data-reveal="true"
+            className="relative mt-10 max-w-[520px] pl-6"
+          >
+            <span
+              aria-hidden="true"
+              className="abstract-rule absolute inset-y-0 left-0 w-[2px] origin-top bg-[#c7d8f1]/60"
+            />
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#c7d8f1]">
+              Abstract
+            </p>
+            <p className="mt-3 font-serif text-[18px] leading-[1.7] text-[#f3f6fb]/90">
+              The answer in front of you should be backed by a real page in a
+              real document, and you should be able to see that at a glance.
+              Good study tools don't do the thinking for you; they give your
+              curiosity somewhere trustworthy to go.
+            </p>
+          </div>
+        </div>
+
+        <ol className="border-t border-[#f3f6fb]/20">
+          {principles.map((p, i) => (
+            <li
+              key={p.title}
+              className="principle-item grid grid-cols-[2.5rem_1fr] gap-4 border-b border-[#f3f6fb]/20 py-6"
+            >
+              <span className="pt-1 font-mono text-[13px] text-[#c7d8f1]">{numerals[i]}.</span>
+              <div>
+                <h3 className="font-serif text-[21px] font-semibold">{p.title}</h3>
+                <p className="mt-2 text-[14.5px] leading-[1.7] text-[#f3f6fb]/80">{p.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

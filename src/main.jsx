@@ -3,8 +3,11 @@ import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { BrowserRouter } from "react-router-dom";
 import { store } from "./store";
+import { initTheme } from "./components/ThemeToggle";
 import "./index.css";
 import App from "./App.jsx";
+
+initTheme();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Loader2 } from "lucide-react";
-import { Alert, useToast } from "../../components";
+import { Alert, ConfirmDialog, useToast } from "../../components";
 import { WorkspaceHeader } from "../../components/layout/WorkspaceHeader";
 import {
   beginStudySession,
@@ -36,6 +36,8 @@ export default function StudyDeskPage() {
   const { threads, activeChat, sending, error: chatError } = useSelector((state) => state.chat);
 
   const [mobileTab, setMobileTab] = useState("cards");
+  const [deleteThreadId, setDeleteThreadId] = useState(null);
+  const [deletingThread, setDeletingThread] = useState(false);
 
   useEffect(() => {
     dispatch(loadStudyFileDetails(fileId));
@@ -84,6 +86,21 @@ export default function StudyDeskPage() {
     );
   }
 
+  async function handleConfirmDeleteThread() {
+    if (!deleteThreadId) return;
+    setDeletingThread(true);
+    const action = await dispatch(removeChatThread(deleteThreadId));
+    setDeletingThread(false);
+    setDeleteThreadId(null);
+    if (removeChatThread.fulfilled.match(action)) {
+      toast({
+        variant: "info",
+        title: "Doubt thread removed",
+        message: "The conversation was permanently deleted.",
+      });
+    }
+  }
+
   if (loadingFile || (!file && !error)) {
     return (
       <div className="min-h-svh bg-background text-foreground">
@@ -122,7 +139,11 @@ export default function StudyDeskPage() {
       <WorkspaceHeader />
       <SubjectBanner file={file} />
 
-      <main className="mx-auto max-w-[1440px] space-y-6 px-5 py-7 sm:px-10 lg:px-14">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto max-w-[1440px] space-y-6 px-5 py-7 focus:outline-none sm:px-10 lg:px-14"
+      >
         <StudyModeSelector
           hasActiveTopic={Boolean(activeTopic)}
           loadingCards={loadingCards}
@@ -162,12 +183,23 @@ export default function StudyDeskPage() {
               error={chatError}
               onSelectThread={(chatId) => dispatch(openChatThread(chatId))}
               onNewThread={() => dispatch(startNewChatThread({ fileId }))}
-              onDeleteThread={(chatId) => dispatch(removeChatThread(chatId))}
+              onDeleteThread={(chatId) => setDeleteThreadId(chatId)}
               onSendQuestion={handleSendQuestion}
             />
           </div>
         </div>
       </main>
+
+      <ConfirmDialog
+        open={Boolean(deleteThreadId)}
+        onClose={() => setDeleteThreadId(null)}
+        onConfirm={handleConfirmDeleteThread}
+        pending={deletingThread}
+        destructive
+        confirmLabel="Delete thread"
+        title="Delete doubt conversation?"
+        description="This permanently deletes the selected doubt thread and its responses."
+      />
     </div>
   );
 }

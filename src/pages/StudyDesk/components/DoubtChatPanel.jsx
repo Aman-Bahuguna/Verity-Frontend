@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Loader2, MessageSquarePlus, Send, Trash2 } from "lucide-react";
-import { Alert } from "../../../components";
+import { Alert, CopyButton } from "../../../components";
 import { CitationDrawer } from "./CitationDrawer";
 
 export function DoubtChatPanel({
@@ -87,7 +87,7 @@ export function DoubtChatPanel({
               type="button"
               onClick={() => onDeleteThread(activeChat._id)}
               aria-label="Delete current conversation"
-              className="rounded-full p-2 text-muted-foreground hover:bg-rose-50 hover:text-rose-800"
+              className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-rose-50 hover:text-rose-800 dark:hover:bg-rose-950/60 dark:hover:text-rose-300"
             >
               <Trash2 size={14} />
             </button>
@@ -103,7 +103,7 @@ export function DoubtChatPanel({
           className="font-medium text-primary underline decoration-primary/35 underline-offset-4"
         >
           {includeWebProofs
-            ? "File + Reliable Web (Stack Overflow · Papers)"
+            ? "File + Reliable Web (Journals · PubMed · Stack Exchange)"
             : "Strict Uploaded File Only"}
         </button>
       </div>
@@ -145,6 +145,11 @@ export function DoubtChatPanel({
                   }`}
                 >
                   <p className="whitespace-pre-wrap">{msg.text}</p>
+                  {!isUser && (
+                    <div className="mt-2 flex justify-end">
+                      <CopyButton value={msg.text} label="Copy reply" compact />
+                    </div>
+                  )}
                 </div>
 
                 {!isUser && (

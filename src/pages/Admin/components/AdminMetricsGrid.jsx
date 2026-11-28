@@ -43,7 +43,7 @@ export function AdminMetricsGrid({ overview }) {
               <span className="text-[10px] font-medium tracking-[0.14em]">{item.label}</span>
               <Icon size={15} className="text-primary" />
             </div>
-            <p className="mt-4 font-display text-3xl leading-none sm:text-4xl">{item.value}</p>
+            <p className="mt-4 font-display text-3xl leading-none tabular-nums sm:text-4xl">{item.value}</p>
             <p className="mt-2 text-xs text-muted-foreground">{item.sub}</p>
           </div>
         );

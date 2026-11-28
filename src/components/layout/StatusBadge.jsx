@@ -22,13 +22,15 @@ const STATUS_STYLES = {
   ready: {
     label: "Ready to Study",
     icon: CheckCircle2,
-    classes: "border-emerald-700/35 bg-emerald-50 text-emerald-900",
+    classes:
+      "border-emerald-700/35 bg-emerald-50 text-emerald-900 dark:border-emerald-400/35 dark:bg-emerald-950/55 dark:text-emerald-200",
     spin: false,
   },
   failed: {
     label: "Needs Retry",
     icon: FileWarning,
-    classes: "border-rose-700/35 bg-rose-50 text-rose-900",
+    classes:
+      "border-rose-700/35 bg-rose-50 text-rose-900 dark:border-rose-400/35 dark:bg-rose-950/55 dark:text-rose-200",
     spin: false,
   },
 };

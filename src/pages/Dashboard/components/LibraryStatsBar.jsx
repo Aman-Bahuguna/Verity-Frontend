@@ -55,7 +55,7 @@ export function LibraryStatsBar({ files }) {
               <span className="text-[10px] font-medium tracking-[0.14em]">{item.label}</span>
               <Icon size={15} className="text-primary" />
             </div>
-            <p className="mt-4 font-display text-4xl leading-none text-foreground sm:text-[42px]">
+            <p className="mt-4 font-display text-4xl leading-none tabular-nums text-foreground sm:text-[42px]">
               {item.value}
             </p>
             <p className="mt-2 text-xs text-muted-foreground">{item.sub}</p>
