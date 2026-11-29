@@ -34,7 +34,7 @@ export function CookieBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 8 }}
           transition={{ duration: 0.22 }}
-          className="no-print fixed bottom-5 left-5 z-[85] w-[calc(100%-2.5rem)] max-w-md rounded-sm border border-border bg-card/95 p-4 text-foreground shadow-[0_14px_38px_-14px_rgba(24,40,66,0.28)] backdrop-blur-md"
+          className="no-print fixed bottom-5 left-5 z-[85] w-[calc(100%-2.5rem)] max-w-md rounded-2xl border border-border bg-card/95 p-4 text-foreground shadow-[0_18px_42px_-16px_rgba(15,20,25,0.28)] backdrop-blur-xl"
         >
           <div className="flex items-start gap-3">
             <ShieldCheck size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />

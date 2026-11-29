@@ -1,47 +1,53 @@
-/* ═══════════════════════════════════════════════════════════
-   Verity Design System — Figma Redesign
-   Refined academic aesthetic with serif display + clean sans
-   ═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════
+   Verity Design System — Archival Vellum & Obsidian Observatory
+   Global theme tokens & typography shared across the entire application.
+   ═══════════════════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Libre+Caslon+Display&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ── Theme Tokens ─────────────────────────────────────────── */
+/* ── Theme Tokens: Archival Vellum & Cobalt Ink ─────────────── */
 :root {
-  --background: #f3f6fb;
-  --foreground: #1e2e49;
-  --card: #ffffff;
-  --card-foreground: #1e2e49;
-  --primary: #2d527f;
-  --primary-foreground: #f3f6fb;
-  --secondary: #e6edf7;
-  --secondary-foreground: #1e2e49;
-  --muted: #eaf0f7;
-  --muted-foreground: #5d6c82;
-  --accent: #c7d8f1;
-  --accent-foreground: #1e2e49;
-  --border: #d2dce9;
-  --ring: #42699d;
-  --radius: 0.25rem;
-  --terracotta: #344f78;
+  --background: #f2efe9;
+  --foreground: #0f1419;
+  --card: #fbf9f5;
+  --card-foreground: #0f1419;
+  --primary: #1e3a8a;
+  --primary-foreground: #fbf9f5;
+  --secondary: #e8e3da;
+  --secondary-foreground: #0f1419;
+  --muted: #e8e3da;
+  --muted-foreground: #5e6773;
+  --accent: #dde5f4;
+  --accent-foreground: #0f1419;
+  --border: rgba(15, 20, 25, 0.13);
+  --ring: #1e3a8a;
+  --radius: 0.75rem;
+  --terracotta: #d9480f;
+  --signal: #d9480f;
+  --emerald: #0f766e;
 }
+
+/* ── Dark Mode: Obsidian Observatory ────────────────────────── */
 .dark {
-  --background: #1a2c47;
-  --foreground: #f3f6fb;
-  --card: #253a58;
-  --card-foreground: #f3f6fb;
-  --primary: #c3d6f1;
-  --primary-foreground: #1a2c47;
-  --secondary: #253a58;
-  --secondary-foreground: #f3f6fb;
-  --muted: #253a58;
-  --muted-foreground: #bdcbe0;
-  --accent: #c3d6f1;
-  --accent-foreground: #1a2c47;
-  --border: #4e6480;
-  --ring: #c3d6f1;
+  --background: #090c12;
+  --foreground: #f3f1ec;
+  --card: #151c28;
+  --card-foreground: #f3f1ec;
+  --primary: #60a5fa;
+  --primary-foreground: #090c12;
+  --secondary: #10151f;
+  --secondary-foreground: #f3f1ec;
+  --muted: #10151f;
+  --muted-foreground: #8b96a8;
+  --accent: #1c283d;
+  --accent-foreground: #f3f1ec;
+  --border: rgba(243, 241, 236, 0.12);
+  --ring: #60a5fa;
+  --terracotta: #fb7144;
+  --signal: #fb7144;
+  --emerald: #2dd4bf;
 }
 
 @theme inline {
@@ -60,11 +66,13 @@
   --color-border: var(--border);
   --color-ring: var(--ring);
   --color-terracotta: var(--terracotta);
-  --font-sans: 'DM Sans', sans-serif;
-  --font-display: 'Libre Caslon Display', Georgia, serif;
-  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-plex: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-signal: var(--signal);
+  --color-emerald: var(--emerald);
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-plex: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius-sm: var(--radius);
 }
 
@@ -85,13 +93,19 @@
   button, a, input { -webkit-tap-highlight-color: transparent; }
   button:not(:disabled), a { cursor: pointer; }
   ::selection { background: var(--accent); color: var(--foreground); }
-  :focus-visible { outline: 2px solid var(--ring); outline-offset: 5px; }
-  dialog::backdrop { background: #152039cc; backdrop-filter: blur(7px); }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+  dialog::backdrop { background: rgba(9, 12, 18, 0.72); backdrop-filter: blur(8px); }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     body { transition: none; }
   }
 }
+
+/* ── 3D Flashcard Flip Helpers ─────────────────────────────── */
+.perspective-1000 { perspective: 1000px; }
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.rotate-y-180 { transform: rotateY(180deg); }
 
 /* ── Clean Academic Print Stylesheet ──────────────────────── */
 @media print {
@@ -100,7 +114,7 @@
     --foreground: #111827 !important;
     --card: #ffffff !important;
     --card-foreground: #111827 !important;
-    --primary: #1e2e49 !important;
+    --primary: #1e3a8a !important;
     --primary-foreground: #ffffff !important;
     --secondary: #f3f4f6 !important;
     --muted-foreground: #4b5563 !important;

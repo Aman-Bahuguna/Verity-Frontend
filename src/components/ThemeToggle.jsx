@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ThemeToggler } from "@animate-ui/react/primitives/effects/theme-toggler";
 import { Moon, Sun } from "lucide-react";
 
 const THEME_STORAGE_KEY = "verity-theme";
@@ -20,7 +22,7 @@ export function applyTheme(theme) {
   const isDark = theme === "dark";
   document.documentElement.classList.toggle("dark", isDark);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", isDark ? "#1a2c47" : "#2d527f");
+  if (meta) meta.setAttribute("content", isDark ? "#090c12" : "#1e3a8a");
 }
 
 export function initTheme() {
@@ -68,32 +70,59 @@ export function useTheme() {
   return { theme, isDark: theme === "dark", toggleTheme: toggleThemePreference };
 }
 
-export function ThemeToggle({ className = "" }) {
-  const { isDark, toggleTheme } = useTheme();
+export function ThemeToggle({ className = "", direction = "ltr" }) {
+  const { theme, isDark } = useTheme();
+  const reduce = useReducedMotion();
 
   return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      aria-pressed={isDark}
-      title={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className={`no-print relative inline-flex size-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-[background-color,border-color,transform] duration-200 hover:border-primary hover:bg-secondary active:scale-[0.96] ${className}`}
+    <ThemeToggler
+      theme={theme}
+      resolvedTheme={theme}
+      setTheme={setThemePreference}
+      direction={direction}
     >
-      <Sun
-        size={15}
-        aria-hidden="true"
-        className={`transition-[opacity,transform,filter] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
-          isDark ? "scale-25 opacity-0 blur-[4px]" : "scale-100 opacity-100 blur-0"
-        }`}
-      />
-      <Moon
-        size={15}
-        aria-hidden="true"
-        className={`absolute transition-[opacity,transform,filter] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
-          isDark ? "scale-100 opacity-100 blur-0" : "scale-25 opacity-0 blur-[4px]"
-        }`}
-      />
-    </button>
+      {({ resolved, toggleTheme }) => {
+        const nextTheme = resolved === "dark" ? "light" : "dark";
+        return (
+          <button
+            type="button"
+            onClick={() => toggleTheme(nextTheme)}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            aria-pressed={isDark}
+            title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+            className={`no-print relative inline-flex size-10 items-center justify-center overflow-hidden rounded-full border border-border bg-card text-foreground transition-[background-color,border-color,transform] duration-200 hover:border-primary hover:bg-secondary active:scale-[0.95] ${className}`}
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={resolved}
+                initial={
+                  reduce
+                    ? { opacity: 0 }
+                    : { opacity: 0, rotate: -90, scale: 0.65, filter: "blur(3px)" }
+                }
+                animate={
+                  reduce
+                    ? { opacity: 1 }
+                    : { opacity: 1, rotate: 0, scale: 1, filter: "blur(0px)" }
+                }
+                exit={
+                  reduce
+                    ? { opacity: 0 }
+                    : { opacity: 0, rotate: 90, scale: 0.65, filter: "blur(3px)" }
+                }
+                transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
+                className="inline-flex items-center justify-center"
+              >
+                {resolved === "dark" ? (
+                  <Moon size={15} aria-hidden="true" />
+                ) : (
+                  <Sun size={15} aria-hidden="true" />
+                )}
+              </motion.span>
+            </AnimatePresence>
+          </button>
+        );
+      }}
+    </ThemeToggler>
   );
 }

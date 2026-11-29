@@ -2,8 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Link, Navigate, Outlet, useLocation } from "react-router-dom"
 import { useSelector } from "react-redux"
 import { gsap } from "gsap"
-import { ArrowLeft, Asterisk, ArrowUpRight, BookOpen } from "lucide-react"
-import { ThemeToggle } from "../../components"
+import { ArrowLeft, ArrowUpRight, BookOpen } from "lucide-react"
+import { ThemeToggle, VerityBrandMark } from "../../components"
 
 export default function AuthLayout() {
   const { user, initialized } = useSelector((state) => state.auth)
@@ -163,10 +163,12 @@ export default function AuthLayout() {
         <Link
           to="/"
           aria-label="Verity home"
-          className="inline-flex items-center gap-2.5"
+          className="group inline-flex items-center gap-2.5"
         >
-          <Asterisk size={27} strokeWidth={1.35} />
-          <span className="font-display text-[34px] leading-none">verity.</span>
+          <VerityBrandMark className="size-8 transition-transform duration-200 group-hover:scale-105" />
+          <span className="font-display text-[28px] leading-none tracking-[-0.02em]">
+            Verity
+          </span>
         </Link>
         <div className="flex items-center gap-5 sm:gap-9">
           <Link

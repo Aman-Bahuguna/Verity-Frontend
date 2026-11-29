@@ -1,5 +1,79 @@
-/* ═══════════════════════════════════════════════════════════
-   Verity Landing — Figma Redesign
-   Minimal CSS: Tailwind handles all layout & typography.
-   This file only holds custom utility resets.
-   ═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════
+   Verity Landing — Architectural Monograph & Citation Observatory
+   Scoped under .verity-landing so Dashboard, Auth, and Chat stay untouched.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+.verity-landing {
+  /* Light: Archival Vellum & Cobalt Ink */
+  --v-bg: #f2efe9;
+  --v-surface: #e8e3da;
+  --v-elevated: #fbf9f5;
+  --v-ink: #0f1419;
+  --v-ink-soft: #3a424d;
+  --v-muted: #5e6773;
+  --v-cobalt: #1e3a8a;
+  --v-cobalt-fg: #fbf9f5;
+  --v-signal: #d9480f;
+  --v-emerald: #0f766e;
+  --v-border: rgba(15, 20, 25, 0.12);
+  --v-border-strong: rgba(15, 20, 25, 0.24);
+  --v-invert-bg: #0b0f17;
+  --v-invert-ink: #f4f1ea;
+  --v-invert-muted: #9aa5b5;
+
+  background-color: var(--v-bg);
+  color: var(--v-ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.dark .verity-landing {
+  /* Dark: Obsidian Observatory */
+  --v-bg: #090c12;
+  --v-surface: #10151f;
+  --v-elevated: #151c28;
+  --v-ink: #f3f1ec;
+  --v-ink-soft: #cfd5df;
+  --v-muted: #8b96a8;
+  --v-cobalt: #60a5fa;
+  --v-cobalt-fg: #090c12;
+  --v-signal: #fb7144;
+  --v-emerald: #2dd4bf;
+  --v-border: rgba(243, 241, 236, 0.11);
+  --v-border-strong: rgba(243, 241, 236, 0.22);
+  --v-invert-bg: #111722;
+  --v-invert-ink: #f3f1ec;
+  --v-invert-muted: #8b96a8;
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+}
+
+.font-jakarta {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.font-jetbrains {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Subtle architectural dot/coordinate grid */
+.verity-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--v-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--v-border) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Optical focus transition helper */
+.will-transform {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verity-landing * {
+    scroll-behavior: auto !important;
+  }
+}

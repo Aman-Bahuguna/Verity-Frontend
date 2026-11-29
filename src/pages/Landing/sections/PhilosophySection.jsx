@@ -1,9 +1,7 @@
-import Eyebrow from "../components/Eyebrow"
-
 const principles = [
   {
     title: "Cite, or abstain.",
-    text: "Every claim links to a page, slide, or published passage. When the evidence isn't there, Verity says so instead of guessing.",
+    text: "Every claim links to a page, slide, or published passage. When the evidence is not there, Verity says so instead of guessing.",
   },
   {
     title: "Your material stays yours.",
@@ -25,51 +23,68 @@ export default function PhilosophySection() {
   return (
     <section
       id="philosophy"
-      className="bg-terracotta px-6 py-24 font-plex text-[#f3f6fb] md:px-10 lg:py-28"
+      className="border-b border-border bg-secondary/40 px-6 py-20 font-plex text-foreground md:px-10 lg:py-24"
     >
-      <div className="mx-auto grid w-full max-w-[1280px] gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
+      <div className="mx-auto grid w-full max-w-7xl gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
         <div>
-          <Eyebrow className="text-[#f3f6fb]/80">
-            Our principles
-          </Eyebrow>
           <h2
             data-reveal="true"
-            className="mt-6 font-serif text-[clamp(2.1rem,4.2vw,3.4rem)] font-semibold leading-[1.1] tracking-[-0.01em]"
+            className="font-serif text-[clamp(2rem,4vw,3.1rem)] font-semibold leading-[1.12] tracking-[-0.015em]"
           >
             An answer is only as good as its{" "}
-            <span className="font-medium italic text-[#c7d8f1]">source.</span>
+            <span className="inline-block pb-1 font-medium italic leading-[1.1] text-primary">
+              source.
+            </span>
           </h2>
 
-          <div
+          <blockquote
             data-reveal="true"
-            className="relative mt-10 max-w-[520px] pl-6"
+            className="relative mt-8 max-w-[52ch] pl-7"
           >
-            <span
+            {/* Scroll-drawn archival margin bracket SVG */}
+            <svg
               aria-hidden="true"
-              className="abstract-rule absolute inset-y-0 left-0 w-[2px] origin-top bg-[#c7d8f1]/60"
-            />
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#c7d8f1]">
-              Abstract
-            </p>
-            <p className="mt-3 font-serif text-[18px] leading-[1.7] text-[#f3f6fb]/90">
+              viewBox="0 0 12 120"
+              preserveAspectRatio="none"
+              fill="none"
+              className="pointer-events-none absolute inset-y-0 left-0 h-full w-3 text-primary"
+            >
+              <path
+                d="M 10 2 L 2 2 L 2 118 L 10 118"
+                stroke="currentColor"
+                strokeOpacity="0.65"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeDasharray="140"
+                strokeDashoffset="0"
+                className="abstract-svg-rule"
+              />
+            </svg>
+
+            <p className="font-serif text-[18px] leading-[1.7] text-foreground/85">
               The answer in front of you should be backed by a real page in a
               real document, and you should be able to see that at a glance.
-              Good study tools don't do the thinking for you; they give your
+              Good study tools do not do the thinking for you; they give your
               curiosity somewhere trustworthy to go.
             </p>
-          </div>
+          </blockquote>
         </div>
 
-        <ol className="border-t border-[#f3f6fb]/20">
+        <ol className="border-t border-border">
           {principles.map((p, i) => (
             <li
               key={p.title}
-              className="principle-item grid grid-cols-[2.5rem_1fr] gap-4 border-b border-[#f3f6fb]/20 py-6"
+              className="principle-item grid grid-cols-[2.25rem_1fr] gap-4 border-b border-border py-5"
             >
-              <span className="pt-1 font-mono text-[13px] text-[#c7d8f1]">{numerals[i]}.</span>
+              <span className="pt-1 font-mono text-[13px] text-primary">{numerals[i]}.</span>
               <div>
-                <h3 className="font-serif text-[21px] font-semibold">{p.title}</h3>
-                <p className="mt-2 text-[14.5px] leading-[1.7] text-[#f3f6fb]/80">{p.text}</p>
+                <h3 className="font-serif text-[20px] font-semibold text-foreground">
+                  {p.title}
+                </h3>
+                <p className="mt-1.5 text-[14.5px] leading-[1.7] text-muted-foreground">
+                  {p.text}
+                </p>
               </div>
             </li>
           ))}

@@ -1,193 +1,126 @@
-import { ShieldCheck } from "lucide-react"
-import Action from "../components/Action"
-
-const disciplines = [
-  "Medicine",
-  "Economics",
-  "Law",
-  "History",
-  "Literature",
-  "Physics",
-  "Chemistry",
-  "Mathematics",
-  "Engineering",
-]
-
-const stats = [
-  { value: "85%+", label: "Target groundedness", count: 85, prefix: "", suffix: "%+" },
-  { value: "< 5 s", label: "Average response", count: 5, prefix: "< ", suffix: " s" },
-  { value: "4", label: "File formats supported", count: 4, prefix: "", suffix: "" },
-  { value: "p. N", label: "Page-level citations" },
-]
+import { Link } from "react-router-dom"
+import { useSelector } from "react-redux"
+import { Magnetic } from "@animate-ui/react/primitives/effects/magnetic"
+import { Button } from "@animate-ui/react/primitives/buttons/button"
+import { CountingNumber } from "@animate-ui/react/primitives/texts/counting-number"
+import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react"
+import HeroCanvas3D from "../components/HeroCanvas3D"
+import CitationAstrolabe from "../components/CitationAstrolabe"
 
 export default function HeroSection({ onStartAsking, navigate }) {
+  const user = useSelector((state) => state.auth?.user)
+
   return (
     <section
       id="home"
-      className="relative border-b border-border px-6 pb-14 pt-[120px] font-plex md:px-10 md:pt-[148px]"
+      className="relative overflow-hidden border-b border-[var(--v-border)] pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
     >
-      {/* faint ruled-paper texture */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:100%_36px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)]"
-      />
+      {/* Interactive 3D-projected Knowledge Constellation background */}
+      <HeroCanvas3D />
 
-      <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
-        <div>
-          <p className="hero-detail inline-flex items-center gap-2 rounded-sm border border-border bg-card px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
-            <span className="size-1.5 rounded-full bg-primary" />
-            For university &amp; college students
-          </p>
-
-          <h1 className="mt-7 font-serif text-[clamp(2.4rem,5.2vw,4.1rem)] font-semibold leading-[1.08] tracking-[-0.015em]">
-            <span className="block overflow-hidden pb-1">
-              <span className="hero-line block">Ask your course material.</span>
-            </span>
-            <span className="block overflow-hidden pb-1">
-              <span className="hero-line block">
-                Get answers you can{" "}
-                <span className="hero-cite relative inline-block font-medium italic text-primary">
-                  cite.
-                  <span className="hero-underline absolute inset-x-0 -bottom-0.5 h-[3px] origin-left bg-primary/30" />
-                </span>
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Asymmetric Hero Split */}
+        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+          {/* Left: Kinetic Editorial Typography */}
+          <div>
+            <h1 className="font-editorial text-[clamp(3.25rem,6.4vw,5.5rem)] leading-[0.95] tracking-[-0.028em] text-[var(--v-ink)]">
+              <span className="block overflow-hidden pb-1">
+                <span className="hero-wf-anchor block">Every claim,</span>
               </span>
-            </span>
-          </h1>
+              <span className="block overflow-hidden pb-1">
+                <span className="hero-wf-word block">traced to its</span>
+              </span>
+              <span className="block overflow-hidden pb-2">
+                <span className="hero-wf-light block">exact page.</span>
+              </span>
+            </h1>
 
-          <p className="hero-detail mt-6 max-w-[540px] text-[17px] leading-[1.7] text-muted-foreground">
-            Verity answers questions from your textbooks, lecture slides, and
-            peer-reviewed literature, and shows the exact page or passage
-            behind every claim. If the sources don't support an answer, it
-            says so.
-          </p>
-
-          <div className="hero-detail mt-9 flex flex-wrap items-center gap-3">
-            <Action onClick={onStartAsking}>Try a sample question</Action>
-            <Action variant="outline" onClick={() => navigate("how-it-works")}>
-              How it works
-            </Action>
-          </div>
-
-          <div className="hero-detail mt-10 border-t border-border pt-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
-              Disciplines covered
+            <p className="hero-detail mt-6 max-w-[46ch] text-[16px] leading-[1.68] text-[var(--v-muted)] sm:text-[17px]">
+              Upload your textbooks, lecture slides, or notes—or query 250M+
+              peer-reviewed papers. Verity pairs plain-language explanations with
+              the exact passage they came from, and abstains when evidence is
+              missing.
             </p>
-            <ul className="mt-3 flex flex-wrap gap-x-1 gap-y-1.5 text-[13.5px] text-foreground/85">
-              {disciplines.map((d, i) => (
-                <li key={d}>
-                  {d}
-                  {i < disciplines.length - 1 && (
-                    <span className="mx-1.5 text-muted-foreground/60">·</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
 
-        {/* Specimen: an answer formatted like an annotated study note */}
-        <figure className="hero-paper relative">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 translate-x-3 translate-y-3 rounded-sm border border-border bg-secondary"
-          />
-          <div className="relative rounded-sm border border-border bg-card shadow-[0_20px_50px_-30px_rgba(24,40,66,0.35)]">
-            <div className="flex items-center justify-between border-b border-border px-6 py-3 font-mono text-[11px] text-muted-foreground">
-              <span>Study note · Human Physiology</span>
-              <span>Ch. 9 · p. 114</span>
-            </div>
+            {/* Primary CTAs — clean single-row alignment */}
+            <div className="hero-detail mt-8 flex flex-wrap items-center gap-3">
+              <Magnetic strength={0.22} range={110}>
+                <Button
+                  type="button"
+                  onClick={onStartAsking}
+                  hoverScale={1.02}
+                  tapScale={0.97}
+                  className="inline-flex items-center gap-2.5 rounded-xl bg-[var(--v-cobalt)] px-6 py-3.5 text-[14px] font-semibold text-[var(--v-cobalt-fg)] shadow-[0_14px_30px_-14px_rgba(30,58,138,0.6)] transition-opacity hover:opacity-95"
+                >
+                  <Sparkles size={16} aria-hidden="true" />
+                  <span>Try a sample question</span>
+                </Button>
+              </Magnetic>
 
-            <div className="px-6 py-6 sm:px-8 sm:py-7">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted-foreground">
-                Question
-              </p>
-              <p className="mt-2 font-serif text-[21px] font-medium leading-snug">
-                How does the Frank–Starling law regulate cardiac output?
-              </p>
+              <Button asChild hoverScale={1.01} tapScale={0.98}>
+                <Link
+                  to={user ? "/dashboard" : "/sign-up"}
+                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--v-border-strong)] bg-[var(--v-elevated)]/90 px-5 py-3.5 text-[14px] font-semibold text-[var(--v-ink)] backdrop-blur-sm transition-colors hover:border-[var(--v-ink)]"
+                >
+                  <span>{user ? "Open study desk" : "Create free account"}</span>
+                  <ArrowUpRight size={15} />
+                </Link>
+              </Button>
 
-              <p className="mt-6 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted-foreground">
-                Answer
-              </p>
-              <p className="mt-2 font-serif text-[16.5px] leading-[1.7] text-foreground/90">
-                Stroke volume rises with venous return (preload). Greater
-                end-diastolic filling stretches ventricular fibres toward their
-                optimal sarcomere length, increasing contractile force
-                <sup className="hero-sup ml-0.5 inline-block font-mono text-[10px] text-primary">[1]</sup>
-                , so the heart matches its output to the blood it receives
-                <sup className="hero-sup ml-0.5 inline-block font-mono text-[10px] text-primary">[2]</sup>.
-              </p>
-
-              <div className="mt-6 border-t border-border pt-4">
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted-foreground">
-                  References
-                </p>
-                <ol className="mt-3 space-y-2.5 text-[13px] leading-snug">
-                  <li className="hero-ref flex items-start gap-3">
-                    <span className="font-mono text-[11px] text-primary">[1]</span>
-                    <span className="flex-1">
-                      <em className="font-serif not-italic">Human Physiology</em>, ch. 9,
-                      p. 114
-                    </span>
-                    <span className="shrink-0 rounded-sm border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-                      Your upload
-                    </span>
-                  </li>
-                  <li className="hero-ref flex items-start gap-3">
-                    <span className="font-mono text-[11px] text-primary">[2]</span>
-                    <span className="flex-1">
-                      PubMed / NIH — review of the Frank–Starling mechanism
-                    </span>
-                    <span className="shrink-0 rounded-sm border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-                      Peer-reviewed
-                    </span>
-                  </li>
-                </ol>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between border-t border-border bg-secondary/50 px-6 py-3 text-[12px]">
-              <span className="hero-verified flex items-center gap-2 text-primary">
-                <ShieldCheck size={14} />
-                Grounded · 2 sources verified
-              </span>
               <button
                 type="button"
-                onClick={onStartAsking}
-                className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+                onClick={() => navigate("pipeline")}
+                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-3 text-[13px] font-medium text-[var(--v-muted)] transition-colors hover:text-[var(--v-ink)]"
               >
-                Ask your own
+                <span>How it verifies</span>
+                <ArrowRight size={13} />
               </button>
             </div>
           </div>
-          <figcaption className="mt-8 font-mono text-[11px] text-muted-foreground">
-            Fig. 1 — Every answer carries numbered references to its sources.
-          </figcaption>
-        </figure>
-      </div>
 
-      <dl className="hero-detail relative mx-auto mt-16 grid w-full max-w-[1280px] grid-cols-2 border-y border-border md:grid-cols-4">
-        {stats.map((stat, i) => (
-          <div
-            key={stat.label}
-            className={`px-5 py-5 ${i % 2 ? "border-l border-border" : ""} ${
-              i > 0 ? "md:border-l md:border-border" : ""
-            } ${i > 1 ? "border-t border-border md:border-t-0" : ""}`}
-          >
-            <dt className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
-              {stat.label}
-            </dt>
-            <dd
-              aria-label={stat.value}
-              data-count={stat.count}
-              data-prefix={stat.prefix}
-              data-suffix={stat.suffix}
-              className="mt-2 font-serif text-[30px] font-semibold leading-none tabular-nums"
-            >
-              {stat.value}
-            </dd>
+          {/* Right: 3D Interactive Citation Astrolabe (No Card) */}
+          <div className="hero-stage">
+            <CitationAstrolabe />
           </div>
-        ))}
-      </dl>
+        </div>
+
+        {/* Architectural Metric Strip — clean hairline rules, no heavy box */}
+        <div className="hero-detail mt-14 grid grid-cols-1 divide-y divide-[var(--v-border)] border-t border-b border-[var(--v-border)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="flex items-baseline justify-between gap-4 py-5 sm:pr-6">
+            <div className="font-editorial text-[40px] leading-none tracking-[-0.02em] text-[var(--v-ink)] tabular-nums">
+              <CountingNumber number={250} fromNumber={190} inView />
+              <span className="text-[var(--v-cobalt)]">M+</span>
+            </div>
+            <p className="text-[13px] font-medium text-[var(--v-muted)] sm:mt-1.5">
+              Peer-reviewed papers &amp; indexes
+            </p>
+          </div>
+
+          <div className="flex items-baseline justify-between gap-4 py-5 sm:px-6">
+            <div className="font-editorial text-[40px] leading-none tracking-[-0.02em] text-[var(--v-ink)] tabular-nums">
+              <CountingNumber number={4} fromNumber={0} inView />
+              <span className="ml-2 font-jetbrains text-[12px] font-medium text-[var(--v-muted)]">
+                PDF · PPTX · DOCX · TXT
+              </span>
+            </div>
+            <p className="text-[13px] font-medium text-[var(--v-muted)] sm:mt-1.5">
+              Page-anchored Markdown
+            </p>
+          </div>
+
+          <div className="flex items-baseline justify-between gap-4 py-5 sm:pl-6">
+            <div className="font-editorial text-[40px] leading-none tracking-[-0.02em] text-[var(--v-ink)] tabular-nums">
+              <CountingNumber number={0} fromNumber={12} inView />
+              <span className="ml-2 font-jetbrains text-[11px] font-medium text-[var(--v-signal)]">
+                STRICT ABSTENTION
+              </span>
+            </div>
+            <p className="text-[13px] font-medium text-[var(--v-muted)] sm:mt-1.5">
+              Fabricated citations tolerated
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
   )
 }

@@ -1,372 +1,330 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
 import { Link } from "react-router-dom"
-import {
-  AnimatePresence,
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from "motion/react"
+import { useSelector } from "react-redux"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { ArrowUp, BookOpen } from "lucide-react"
-import Action from "../components/Action"
-import Eyebrow from "../components/Eyebrow"
+import { useGSAP } from "@gsap/react"
+import { motion, useReducedMotion } from "motion/react"
+import { Magnetic } from "@animate-ui/react/primitives/effects/magnetic"
+import { Button } from "@animate-ui/react/primitives/buttons/button"
+import { spring as motionSpring } from "@animate-ui/react/utils/motion"
+import { ArrowUp, ArrowUpRight, Sparkles } from "lucide-react"
 import { navigation } from "../constants"
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 const YEAR = new Date().getFullYear()
-const ease = [0.22, 1, 0.36, 1]
 
-const subjects = [
-  "Physiology",
-  "Macroeconomics",
-  "Contract Law",
-  "Thermodynamics",
-  "Organic Chemistry",
-  "Linear Algebra",
-  "Medieval History",
+const VERITY_LETTERS = ["V", "E", "R", "I", "T", "Y"]
+
+const TRUST_SOURCES = [
+  "OPENALEX · 250M+ WORKS",
+  "PUBMED / NIH",
+  "ARXIV PREPRINTS",
+  "STACK EXCHANGE",
+  "PAGE-ANCHORED .MD",
+  "STRICT ABSTENTION",
 ]
 
-const sources = [
-  "Your textbooks",
-  "PubMed / NIH",
-  "OpenAlex journals",
-  "arXiv preprints",
-  "Stack Exchange",
-  "Wikipedia references",
-  "Lecture slides",
-  "Course handouts",
-]
-
-// Floating citation chips. depth drives mouse parallax strength.
-const chips = [
-  { ref: "[1]", text: "Human Physiology · p. 114", top: "6%", left: "8%", depth: 1.2 },
-  { ref: "[2]", text: "PubMed · NIH review", top: "20%", left: "52%", depth: 0.6 },
-  { ref: "[3]", text: "Macroeconomics · ch. 6, p. 88", top: "40%", left: "18%", depth: 1.6 },
-  { ref: "[4]", text: "Law SE · stare decisis", top: "58%", left: "58%", depth: 0.9 },
-  { ref: "[5]", text: "Thermal Physics · p. 62", top: "76%", left: "6%", depth: 1.3 },
-  { ref: "[6]", text: "Lecture 3 · slide 14", top: "88%", left: "46%", depth: 0.7 },
-]
-
-function RotatingSubject() {
-  const [index, setIndex] = useState(0)
-
-  useEffect(() => {
-    const id = setInterval(() => setIndex((i) => (i + 1) % subjects.length), 2200)
-    return () => clearInterval(id)
-  }, [])
-
+function ObservatoryCrest() {
   return (
-    <span className="relative block h-[1.15em] overflow-hidden" aria-live="off">
-      <AnimatePresence initial={false}>
-        <motion.span
-          key={subjects[index]}
-          initial={{ y: "100%", opacity: 0 }}
-          animate={{ y: "0%", opacity: 1 }}
-          exit={{ y: "-100%", opacity: 0 }}
-          transition={{ duration: 0.55, ease }}
-          className="absolute inset-x-0 top-0 block whitespace-nowrap font-medium italic text-accent"
-        >
-          {subjects[index]}
-        </motion.span>
-      </AnimatePresence>
-    </span>
-  )
-}
-
-function Chip({ chip, mx, my }) {
-  const x = useTransform(mx, (v) => v * chip.depth * 46)
-  const y = useTransform(my, (v) => v * chip.depth * 34)
-  return (
-    <motion.div style={{ x, y, top: chip.top, left: chip.left }} className="absolute">
-      <div className="footer-chip flex items-center gap-2 whitespace-nowrap rounded-sm border border-border bg-card/80 px-3 py-2 font-mono text-[11.5px] shadow-[0_10px_30px_-18px_rgba(0,0,0,0.6)] backdrop-blur-sm">
-        <span className="text-accent">{chip.ref}</span>
-        <span className="text-foreground/85">{chip.text}</span>
-      </div>
-    </motion.div>
-  )
-}
-
-function CitationField() {
-  const rawX = useMotionValue(0)
-  const rawY = useMotionValue(0)
-  const mx = useSpring(rawX, { stiffness: 80, damping: 18 })
-  const my = useSpring(rawY, { stiffness: 80, damping: 18 })
-
-  return (
-    <div
-      className="relative hidden h-[360px] md:block"
+    <svg
       aria-hidden="true"
-      onMouseMove={(event) => {
-        const box = event.currentTarget.getBoundingClientRect()
-        rawX.set((event.clientX - box.left) / box.width - 0.5)
-        rawY.set((event.clientY - box.top) / box.height - 0.5)
-      }}
-      onMouseLeave={() => {
-        rawX.set(0)
-        rawY.set(0)
-      }}
+      viewBox="0 0 120 48"
+      fill="none"
+      className="mb-6 h-11 w-28 text-[var(--v-signal)]"
     >
-      {/* connecting lines, drawn by GSAP */}
-      <svg className="absolute inset-0 size-full" preserveAspectRatio="none" viewBox="0 0 100 100">
-        {[
-          "M14 10 L56 24",
-          "M56 24 L24 44",
-          "M24 44 L62 62",
-          "M62 62 L12 80",
-          "M12 80 L50 92",
-        ].map((d) => (
-          <path
-            key={d}
-            d={d}
-            className="footer-link"
-            fill="none"
-            stroke="currentColor"
-            strokeOpacity="0.25"
-            strokeWidth="0.25"
-            strokeDasharray="1 1.4"
-            vectorEffect="non-scaling-stroke"
-          />
-        ))}
-      </svg>
-      {chips.map((chip) => (
-        <Chip key={chip.ref} chip={chip} mx={mx} my={my} />
-      ))}
-    </div>
-  )
-}
-
-function Wordmark() {
-  const mouseX = useMotionValue(-999)
-  const mouseY = useMotionValue(-999)
-  const spotlight = useMotionTemplate`radial-gradient(260px circle at ${mouseX}px ${mouseY}px, black, transparent 70%)`
-
-  return (
-    <div
-      className="relative select-none"
-      onMouseMove={(event) => {
-        const box = event.currentTarget.getBoundingClientRect()
-        mouseX.set(event.clientX - box.left)
-        mouseY.set(event.clientY - box.top)
-      }}
-      onMouseLeave={() => {
-        mouseX.set(-999)
-        mouseY.set(-999)
-      }}
-      aria-hidden="true"
-    >
-      <svg viewBox="0 0 1000 230" className="block w-full">
-        <text
-          x="50%"
-          y="190"
-          textAnchor="middle"
-          className="footer-word font-serif"
-          fontSize="250"
-          fontWeight="600"
-          letterSpacing="-6"
-          fill="currentColor"
-          fillOpacity="0.06"
-          stroke="currentColor"
-          strokeOpacity="0.55"
-          strokeWidth="1.2"
-          strokeDasharray="1400"
-          strokeDashoffset="0"
-        >
-          Verity
-        </text>
-      </svg>
-      {/* cursor spotlight fills the letters in accent colour */}
-      <motion.svg
-        viewBox="0 0 1000 230"
-        className="pointer-events-none absolute inset-0 block w-full text-accent"
-        style={{ WebkitMaskImage: spotlight, maskImage: spotlight }}
-      >
-        <text
-          x="50%"
-          y="190"
-          textAnchor="middle"
-          className="font-serif"
-          fontSize="250"
-          fontWeight="600"
-          letterSpacing="-6"
-          fill="currentColor"
-        >
-          Verity
-        </text>
-      </motion.svg>
-    </div>
+      {/* Outer observatory arc */}
+      <path
+        d="M 8 38 C 28 8, 92 8, 112 38"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeDasharray="140"
+        strokeDashoffset="140"
+        className="footer-crest-arc"
+      />
+      {/* Inner citation trace */}
+      <path
+        d="M 24 38 C 40 20, 80 20, 96 38"
+        stroke="var(--v-cobalt)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeDasharray="100"
+        strokeDashoffset="100"
+        className="footer-crest-arc"
+      />
+      {/* Baseline rule */}
+      <line
+        x1="4"
+        y1="38"
+        x2="116"
+        y2="38"
+        stroke="currentColor"
+        strokeOpacity="0.35"
+        strokeWidth="1.2"
+        strokeDasharray="120"
+        strokeDashoffset="120"
+        className="footer-crest-arc"
+      />
+      {/* Center focal node */}
+      <circle
+        cx="60"
+        cy="17"
+        r="3.5"
+        fill="var(--v-signal)"
+        className="footer-crest-node"
+      />
+      <circle
+        cx="60"
+        cy="38"
+        r="2.5"
+        fill="var(--v-emerald)"
+        className="footer-crest-node"
+      />
+    </svg>
   )
 }
 
 export default function FooterSection({ onStartAsking, navigate }) {
-  const root = useRef(null)
-  const marquee = useRef(null)
+  const footerRef = useRef(null)
+  const spotlightRef = useRef(null)
+  const [hoveredLetter, setHoveredLetter] = useState(null)
+  const user = useSelector((state) => state.auth?.user)
+  const reduce = useReducedMotion()
 
-  useLayoutEffect(() => {
-    const context = gsap.context(() => {
-      const media = gsap.matchMedia()
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        // Endless source marquee; slows down on hover.
-        const loop = gsap.to(".footer-marquee-track", {
-          xPercent: -50,
-          duration: 38,
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // 1. Scrubbed Observatory Crest draw-in
+        gsap.to(".footer-crest-arc", {
+          strokeDashoffset: 0,
+          stagger: 0.08,
           ease: "none",
-          repeat: -1,
-        })
-        const band = marquee.current
-        const slow = () => gsap.to(loop, { timeScale: 0.2, duration: 0.6 })
-        const fast = () => gsap.to(loop, { timeScale: 1, duration: 0.6 })
-        band?.addEventListener("mouseenter", slow)
-        band?.addEventListener("mouseleave", fast)
-
-        // CTA intro
-        gsap.from(".footer-reveal", {
-          y: 28,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: root.current, start: "top 70%", once: true },
-        })
-
-        // Chips pop in, then drift forever
-        gsap.from(".footer-chip", {
-          scale: 0.6,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.09,
-          ease: "back.out(2)",
-          scrollTrigger: { trigger: root.current, start: "top 60%", once: true },
-        })
-        gsap.utils.toArray(".footer-chip").forEach((chip, i) => {
-          gsap.to(chip, {
-            y: i % 2 ? 8 : -8,
-            duration: 2.6 + i * 0.35,
-            ease: "sine.inOut",
-            yoyo: true,
-            repeat: -1,
-          })
-        })
-        gsap.from(".footer-link", {
-          strokeDashoffset: 40,
-          opacity: 0,
-          duration: 1.2,
-          stagger: 0.15,
-          ease: "power2.out",
-          scrollTrigger: { trigger: root.current, start: "top 60%", once: true },
-        })
-
-        // Wordmark outline draws itself as you reach the bottom
-        gsap.fromTo(
-          ".footer-word",
-          { strokeDashoffset: 1400, fillOpacity: 0 },
-          {
-            strokeDashoffset: 0,
-            fillOpacity: 0.06,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".footer-word",
-              start: "top bottom",
-              end: "bottom bottom",
-              scrub: 0.8,
-            },
+          scrollTrigger: {
+            trigger: footerRef.current,
+            start: "top 86%",
+            end: "top 42%",
+            scrub: 0.45,
           },
-        )
+        })
 
-        return () => {
-          band?.removeEventListener("mouseenter", slow)
-          band?.removeEventListener("mouseleave", fast)
-        }
+        gsap.from(".footer-crest-node", {
+          scale: 0,
+          opacity: 0,
+          duration: 0.45,
+          stagger: 0.1,
+          ease: "back.out(2.2)",
+          scrollTrigger: {
+            trigger: footerRef.current,
+            start: "top 72%",
+            once: true,
+          },
+        })
+
+        // 2. Waterfall Entry on closing headline lines
+        gsap.from(".footer-wf-line", {
+          y: 62,
+          duration: 0.55,
+          stagger: 0.1,
+          ease: "power4.out",
+          scrollTrigger: {
+            trigger: ".footer-cta-block",
+            start: "top 80%",
+            once: true,
+          },
+        })
+
+        // 3. Staggered directory columns
+        gsap.from(".footer-col", {
+          y: 22,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.09,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".footer-directory",
+            start: "top 86%",
+            once: true,
+          },
+        })
+
+        // 4. Monumental wordmark scrubbed parallax reveal
+        gsap.from(".footer-wordmark-letter", {
+          y: 48,
+          opacity: 0.12,
+          stagger: 0.05,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".footer-wordmark",
+            start: "top 95%",
+            end: "bottom bottom",
+            scrub: 0.5,
+          },
+        })
       })
-    }, root)
-    return () => context.revert()
-  }, [])
+
+      // Pointer-following spotlight using quickTo (high-FPS, zero layout thrash)
+      if (spotlightRef.current && !reduce) {
+        const xTo = gsap.quickTo(spotlightRef.current, "x", {
+          duration: 0.45,
+          ease: "power3.out",
+        })
+        const yTo = gsap.quickTo(spotlightRef.current, "y", {
+          duration: 0.45,
+          ease: "power3.out",
+        })
+
+        const el = footerRef.current
+        const onMove = (e) => {
+          const rect = el.getBoundingClientRect()
+          xTo(e.clientX - rect.left)
+          yTo(e.clientY - rect.top)
+        }
+        el.addEventListener("mousemove", onMove)
+        return () => el.removeEventListener("mousemove", onMove)
+      }
+    },
+    { scope: footerRef, dependencies: [reduce] },
+  )
 
   return (
     <footer
-      ref={root}
+      ref={footerRef}
       id="begin"
-      className="dark relative overflow-hidden bg-background font-plex text-foreground"
+      className="relative overflow-hidden bg-[var(--v-invert-bg)] text-[var(--v-invert-ink)]"
     >
-      {/* soft grid backdrop */}
+      {/* Subtle architectural coordinate grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(var(--foreground)_1px,transparent_1px),linear-gradient(90deg,var(--foreground)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
+        className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:64px_64px]"
       />
 
-      {/* Source marquee */}
-      <div ref={marquee} className="relative overflow-hidden border-y border-border py-4">
-        <div className="footer-marquee-track flex w-max">
-          {[0, 1].map((copy) => (
-            <ul
-              key={copy}
-              aria-hidden={copy === 1}
-              className="flex shrink-0 items-center font-mono text-[12px] uppercase tracking-[0.14em] text-muted-foreground"
+      {/* Pointer-tracking radial observatory spotlight */}
+      <div
+        ref={spotlightRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-64 -top-64 size-[512px] rounded-full opacity-35 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(96,165,250,0.32) 0%, rgba(251,113,68,0.14) 45%, transparent 72%)",
+        }}
+      />
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Source Provenance Telemetry Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 py-4 font-jetbrains text-[10.5px] tracking-[0.12em] text-white/55">
+          {TRUST_SOURCES.map((src) => (
+            <span
+              key={src}
+              className="inline-flex items-center gap-2 transition-colors hover:text-white"
             >
-              {sources.map((s) => (
-                <li key={s} className="flex items-center gap-8 pr-8">
-                  <span className="transition-colors hover:text-accent">{s}</span>
-                  <span className="text-accent">✦</span>
-                </li>
-              ))}
-            </ul>
+              <span className="size-1.5 rounded-full bg-[var(--v-emerald)]" />
+              {src}
+            </span>
           ))}
         </div>
-      </div>
 
-      <div className="relative mx-auto w-full max-w-[1280px] px-6 md:px-10">
-        {/* CTA + citation field */}
-        <div className="grid items-center gap-12 pb-10 pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:pt-24">
-          <div>
-            <Eyebrow className="footer-reveal text-accent">Get started</Eyebrow>
-            <h2 className="footer-reveal mt-6 font-serif text-[clamp(2.4rem,5vw,4.2rem)] font-semibold leading-[1.1] tracking-[-0.015em]">
-              Ask your
-              <RotatingSubject />
-              notes anything.
+        {/* Closing Kinetic CTA */}
+        <div className="footer-cta-block flex flex-col justify-between gap-10 py-16 sm:py-20 lg:flex-row lg:items-end">
+          <div className="max-w-[54ch]">
+            <ObservatoryCrest />
+
+            <span className="font-jetbrains text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--v-signal)]">
+              Ready to study with proof
+            </span>
+
+            <h2 className="mt-3 font-editorial text-[clamp(2.75rem,5.4vw,4.5rem)] leading-[0.98] tracking-[-0.025em] text-white">
+              <span className="block overflow-hidden pb-1">
+                <span className="footer-wf-line block">Bring a reading.</span>
+              </span>
+              <span className="block overflow-hidden pb-2">
+                <span className="footer-wf-line block text-white/85">
+                  Leave with citations.
+                </span>
+              </span>
             </h2>
-            <p className="footer-reveal mt-6 max-w-[460px] text-[16px] leading-[1.75] text-muted-foreground">
-              Every answer arrives with its sources attached. Bring a reading,
-              leave with citations. Free to start.
+
+            <p className="mt-5 max-w-[44ch] text-[15.5px] leading-[1.7] text-[var(--v-invert-muted)]">
+              Every answer arrives with its sources attached. Test a sample
+              question now or open your private study desk.
             </p>
-            <div className="footer-reveal mt-9 flex flex-wrap gap-3">
-              <Action variant="light" onClick={onStartAsking}>
-                Try a sample question
-              </Action>
-              <Link
-                to="/sign-up"
-                className="inline-flex items-center rounded-sm border border-foreground/30 px-5 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
-              >
-                Create free account
-              </Link>
-            </div>
           </div>
 
-          <CitationField />
+          <div className="flex flex-wrap items-center gap-3.5">
+            <Magnetic strength={0.22} range={110}>
+              <Button
+                type="button"
+                onClick={onStartAsking}
+                hoverScale={1.02}
+                tapScale={0.97}
+                className="inline-flex items-center gap-2.5 rounded-xl bg-[var(--v-signal)] px-6 py-3.5 text-[14px] font-semibold text-white shadow-[0_16px_36px_-14px_rgba(217,72,15,0.65)] transition-opacity hover:opacity-95"
+              >
+                <Sparkles size={15} aria-hidden="true" />
+                <span>Try a sample question</span>
+              </Button>
+            </Magnetic>
+
+            <Button asChild hoverScale={1.01} tapScale={0.98}>
+              <Link
+                to={user ? "/dashboard" : "/sign-up"}
+                className="group inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3.5 text-[14px] font-semibold text-white backdrop-blur-sm transition-colors hover:border-white/45 hover:bg-white/10"
+              >
+                <span>{user ? "Open study desk" : "Create account"}</span>
+                <ArrowUpRight
+                  size={15}
+                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </Link>
+            </Button>
+          </div>
         </div>
 
-        {/* Link columns */}
-        <div className="footer-reveal grid gap-10 border-t border-border pt-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
+        {/* Directory */}
+        <div className="footer-directory grid gap-10 border-t border-white/12 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
+          <div className="footer-col">
             <div className="flex items-center gap-3">
-              <span className="flex size-9 items-center justify-center rounded-sm border border-accent/50 text-accent">
-                <BookOpen size={18} strokeWidth={1.6} />
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 64 64"
+                fill="none"
+                className="size-8 shrink-0"
+              >
+                <rect width="64" height="64" rx="16" fill="#2d527f" />
+                <rect
+                  x="1"
+                  y="1"
+                  width="62"
+                  height="62"
+                  rx="15"
+                  stroke="#42699d"
+                  strokeWidth="1.5"
+                  strokeOpacity="0.6"
+                />
+                <g stroke="#f3f6fb" strokeWidth="5" strokeLinecap="round">
+                  <line x1="32" y1="13" x2="32" y2="51" />
+                  <line x1="48.5" y1="22.5" x2="15.5" y2="41.5" />
+                  <line x1="15.5" y1="22.5" x2="48.5" y2="41.5" />
+                </g>
+              </svg>
+              <span className="font-editorial text-[30px] leading-none tracking-[-0.02em] text-white">
+                Verity
               </span>
-              <span className="font-serif text-[22px] font-semibold">Verity</span>
             </div>
-            <p className="mt-4 max-w-[340px] text-[14px] leading-[1.7] text-muted-foreground">
-              A grounded study assistant for students. Answers from your course
-              material and peer-reviewed literature, always with citations.
+            <p className="mt-3 max-w-[36ch] text-[14px] leading-[1.7] text-[var(--v-invert-muted)]">
+              A grounded academic study desk for students. Answers from your
+              course material and peer-reviewed literature, always with
+              citations.
             </p>
           </div>
 
-          <nav aria-label="Footer sections">
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+          <nav aria-label="Footer sections" className="footer-col">
+            <p className="font-jetbrains text-[11px] font-semibold uppercase tracking-[0.14em] text-white/90">
               Explore
             </p>
-            <ul className="mt-4 space-y-2.5 text-[14px]">
+            <ul className="mt-4 space-y-2.5 text-[14px] text-[var(--v-invert-muted)]">
               {navigation.map((item) => (
                 <li key={item.id}>
                   <a
@@ -375,33 +333,34 @@ export default function FooterSection({ onStartAsking, navigate }) {
                       event.preventDefault()
                       navigate(item.id)
                     }}
-                    className="group inline-flex items-center gap-2 transition-colors hover:text-accent"
+                    className="group inline-flex items-center gap-1.5 transition-colors hover:text-white"
                   >
-                    <span className="h-px w-0 bg-accent transition-all duration-300 group-hover:w-4" />
-                    {item.label}
+                    <span className="h-px w-0 bg-[var(--v-signal)] transition-all duration-200 group-hover:w-3" />
+                    <span>{item.label}</span>
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+          <div className="footer-col">
+            <p className="font-jetbrains text-[11px] font-semibold uppercase tracking-[0.14em] text-white/90">
               Account
             </p>
-            <ul className="mt-4 space-y-2.5 text-[14px]">
+            <ul className="mt-4 space-y-2.5 text-[14px] text-[var(--v-invert-muted)]">
               {[
                 { to: "/sign-in", label: "Sign in" },
                 { to: "/sign-up", label: "Create account" },
                 { to: "/dashboard", label: "Study library" },
-              ].map((l) => (
-                <li key={l.to}>
+                { to: "/chat", label: "Academic chat" },
+              ].map((link) => (
+                <li key={link.to}>
                   <Link
-                    to={l.to}
-                    className="group inline-flex items-center gap-2 transition-colors hover:text-accent"
+                    to={link.to}
+                    className="group inline-flex items-center gap-1.5 transition-colors hover:text-white"
                   >
-                    <span className="h-px w-0 bg-accent transition-all duration-300 group-hover:w-4" />
-                    {l.label}
+                    <span className="h-px w-0 bg-blue-400 transition-all duration-200 group-hover:w-3" />
+                    <span>{link.label}</span>
                   </Link>
                 </li>
               ))}
@@ -409,29 +368,56 @@ export default function FooterSection({ onStartAsking, navigate }) {
           </div>
         </div>
 
-        {/* Giant self-drawing wordmark */}
-        <div className="mt-14">
-          <Wordmark />
+        {/* Colophon + Animated Back-to-Top */}
+        <div className="flex flex-col justify-between gap-4 border-t border-white/12 py-6 font-jetbrains text-[11.5px] text-white/55 sm:flex-row sm:items-center">
+          <span>© {YEAR} Verity · Grounded Academic Study</span>
+
+          <Button asChild hoverScale={1.03} tapScale={0.96}>
+            <button
+              type="button"
+              onClick={() => navigate("home")}
+              className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-white/80 transition-colors hover:border-white/35 hover:bg-white/10 hover:text-white"
+            >
+              <span>Back to top</span>
+              <ArrowUp
+                size={13}
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:-translate-y-0.5"
+              />
+            </button>
+          </Button>
         </div>
 
-        <div className="flex flex-col justify-between gap-4 border-t border-border py-6 font-mono text-[11px] text-muted-foreground sm:flex-row sm:items-center">
-          <span>© {YEAR} Verity. Made for curious minds.</span>
-          <motion.button
-            type="button"
-            onClick={() => navigate("home")}
-            initial="rest"
-            whileHover="hover"
-            className="flex items-center gap-2 transition-colors hover:text-accent"
-          >
-            Back to top
-            <motion.span
-              variants={{ rest: { y: 0 }, hover: { y: [0, -4, 0] } }}
-              transition={{ duration: 0.6, repeat: Infinity }}
-              className="inline-flex"
-            >
-              <ArrowUp size={13} />
-            </motion.span>
-          </motion.button>
+        {/* Monumental Interactive Wordmark */}
+        <div
+          aria-hidden="true"
+          className="footer-wordmark select-none overflow-hidden pt-2 pb-4"
+        >
+          <div className="flex items-end justify-between font-editorial text-[clamp(4.5rem,17vw,13.5rem)] leading-[0.82] tracking-[-0.04em] text-white/[0.08]">
+            {VERITY_LETTERS.map((letter, idx) => (
+              <span key={letter} className="footer-wordmark-letter inline-block">
+                <motion.span
+                  onMouseEnter={() => setHoveredLetter(idx)}
+                  onMouseLeave={() => setHoveredLetter(null)}
+                  animate={
+                    reduce
+                      ? undefined
+                      : {
+                          y: hoveredLetter === idx ? -10 : 0,
+                          color:
+                            hoveredLetter === idx
+                              ? "rgba(251, 113, 68, 0.72)"
+                              : "rgba(255, 255, 255, 0.08)",
+                        }
+                  }
+                  transition={motionSpring.highlight}
+                  className="inline-block cursor-default"
+                >
+                  {letter}
+                </motion.span>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

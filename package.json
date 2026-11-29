@@ -10,13 +10,15 @@
     "preview": "node scripts/run-tool.js vite preview"
   },
   "dependencies": {
+    "@animate-ui/react": "^2.4.6",
+    "@gsap/react": "^2.1.2",
     "@phosphor-icons/react": "^2.1.10",
     "@reduxjs/toolkit": "^2.12.0",
     "@tailwindcss/vite": "^4.3.3",
     "axios": "^1.20.0",
     "gsap": "^3.15.0",
     "lucide-react": "^1.49.0",
-    "motion": "^13.2.0",
+    "motion": "^14.14.0",
     "postcss": "^8.5.28",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

@@ -2,25 +2,55 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 import { useSelector } from "react-redux"
 import {
-  motion,
   AnimatePresence,
+  motion,
+  useMotionValueEvent,
   useScroll,
   useSpring,
-  useMotionValueEvent,
 } from "motion/react"
-import { ArrowRight, BookOpen, Menu, Search, X } from "lucide-react"
+import {
+  Highlight,
+  HighlightItem,
+} from "@animate-ui/react/primitives/effects/highlight"
+import { Button } from "@animate-ui/react/primitives/buttons/button"
+import { spring as motionSpring } from "@animate-ui/react/utils/motion"
+import { ArrowRight, Menu, Search, X } from "lucide-react"
 import { ThemeToggle, openCommandPalette } from "../../../components"
 import { navigation } from "../constants"
 
-const ease = [0.22, 1, 0.36, 1]
+const easeOut = [0.23, 1, 0.32, 1]
 
-const menuList = {
-  open: { transition: { staggerChildren: 0.05, delayChildren: 0.08 } },
-  closed: { transition: { staggerChildren: 0.03, staggerDirection: -1 } },
-}
-const menuItem = {
-  open: { opacity: 1, y: 0, transition: { duration: 0.3, ease } },
-  closed: { opacity: 0, y: -8, transition: { duration: 0.15 } },
+function VerityLogoMark() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 64 64"
+      fill="none"
+      className="size-8 shrink-0"
+    >
+      <rect width="64" height="64" rx="16" fill="#2d527f" />
+      <rect
+        x="1"
+        y="1"
+        width="62"
+        height="62"
+        rx="15"
+        stroke="#42699d"
+        strokeWidth="1.5"
+        strokeOpacity="0.6"
+      />
+      <g
+        stroke="#f3f6fb"
+        strokeWidth="5"
+        strokeLinecap="round"
+        className="origin-center transition-transform duration-300 group-hover:rotate-60"
+      >
+        <line x1="32" y1="13" x2="32" y2="51" />
+        <line x1="48.5" y1="22.5" x2="15.5" y2="41.5" />
+        <line x1="15.5" y1="22.5" x2="48.5" y2="41.5" />
+      </g>
+    </svg>
+  )
 }
 
 export default function Navbar({ active, navigate }) {
@@ -29,8 +59,12 @@ export default function Navbar({ active, navigate }) {
   const user = useSelector((state) => state.auth?.user)
 
   const { scrollY, scrollYProgress } = useScroll()
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 })
-  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24))
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 32,
+    mass: 0.25,
+  })
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 28))
 
   const handleNav = (id) => {
     setMenuOpen(false)
@@ -38,224 +72,219 @@ export default function Navbar({ active, navigate }) {
   }
 
   return (
-    <motion.header
-      initial={{ y: -16, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease }}
-      className={`site-nav fixed inset-x-0 top-0 z-40 border-b bg-background/90 font-plex backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${
-        scrolled
-          ? "border-border shadow-[0_6px_24px_-18px_rgba(24,40,66,0.45)]"
-          : "border-transparent"
-      }`}
-    >
-      {/* Utility strip — collapses smoothly once the reader starts scrolling */}
+    <header className="site-nav pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-3 sm:px-6 sm:pt-4">
       <motion.div
-        initial={false}
-        animate={{ height: scrolled ? 0 : 32, opacity: scrolled ? 0 : 1 }}
-        transition={{ duration: 0.3, ease }}
-        className="hidden overflow-hidden border-b border-border/70 bg-secondary/60 md:block"
+        initial={{ y: -14, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.45, ease: easeOut }}
+        className={`pointer-events-auto relative mx-auto max-w-6xl overflow-hidden rounded-xl border transition-[background-color,border-color,box-shadow] duration-300 ${scrolled
+          ? "border-[var(--v-border-strong)] bg-[var(--v-elevated)]/92 shadow-[0_18px_48px_-24px_rgba(15,20,25,0.28)] backdrop-blur-xl"
+          : "border-[var(--v-border)] bg-[var(--v-elevated)]/78 backdrop-blur-md"
+          }`}
       >
-        <div className="mx-auto flex h-8 max-w-[1280px] items-center justify-between px-6 font-mono text-[11px] text-muted-foreground md:px-10">
-          <span>Academic study space · Answers cited to page &amp; passage</span>
-          <span>PDF · DOCX · PPTX · TXT</span>
-        </div>
-      </motion.div>
-
-      <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-4 px-6 md:px-10">
-        <a
-          href="#home"
-          onClick={(event) => {
-            event.preventDefault()
-            handleNav("home")
-          }}
-          aria-label="Verity home"
-          className="group flex items-center gap-3"
-        >
-          <motion.span
-            whileHover={{ rotate: -6 }}
-            transition={{ type: "spring", stiffness: 300, damping: 18 }}
-            className="flex size-9 items-center justify-center rounded-sm border border-primary/40 text-primary"
+        <div className="flex h-[60px] items-center justify-between gap-3 px-4 sm:px-5">
+          {/* Brand */}
+          <a
+            href="#home"
+            onClick={(event) => {
+              event.preventDefault()
+              handleNav("home")
+            }}
+            aria-label="Verity home"
+            className="group flex items-center gap-2.5 text-[var(--v-ink)]"
           >
-            <BookOpen size={18} strokeWidth={1.6} />
-          </motion.span>
-          <span className="flex flex-col leading-none">
-            <span className="font-serif text-[22px] font-semibold tracking-[-0.01em]">
-              Verity
+            <span className="transition-transform duration-200 group-hover:scale-105">
+              <VerityLogoMark />
             </span>
-            <span className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted-foreground">
-              Grounded study
+            <span className="flex items-baseline gap-2">
+              <span className="font-editorial text-[24px] leading-none tracking-[-0.02em]">
+                Verity
+              </span>
+              <span className="hidden font-jetbrains text-[10px] uppercase tracking-[0.14em] text-[var(--v-muted)] sm:inline">
+                Obs.01
+              </span>
             </span>
-          </span>
-        </a>
+          </a>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
-          {navigation.map((item) => {
-            const isActive = active === item.id
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(event) => {
-                  event.preventDefault()
-                  handleNav(item.id)
-                }}
-                aria-current={isActive ? "location" : undefined}
-                className={`relative isolate rounded-sm px-3.5 py-2 text-[13.5px] transition-colors duration-200 ${
-                  isActive ? "text-primary" : "text-foreground/75 hover:text-foreground"
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="nav-active"
-                    transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                    className="absolute inset-0 -z-10 rounded-sm bg-secondary"
-                  />
-                )}
-                {item.label}
-              </a>
-            )
-          })}
-        </nav>
-
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={openCommandPalette}
-            aria-label="Quick search (Command+K)"
-            className="hidden items-center gap-2 rounded-sm border border-border bg-card px-3 py-2 text-xs text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground md:inline-flex"
+          {/* Desktop Navigation with Animate UI Highlight */}
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center lg:flex"
           >
-            <Search size={13} aria-hidden="true" />
-            <span>Search</span>
-            <kbd className="rounded-sm border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">
-              ⌘K
-            </kbd>
-          </button>
-
-          <ThemeToggle />
-
-          {user ? (
-            <Link
-              to="/dashboard"
-              className="group hidden items-center gap-2 rounded-sm bg-primary px-4 py-2.5 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-foreground sm:flex"
+            <Highlight
+              value={active || null}
+              hover
+              controlledItems
+              transition={motionSpring.highlight}
+              className="rounded-lg bg-[var(--v-surface)]"
             >
-              Open study desk
-              <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          ) : (
-            <>
-              <Link
-                to="/sign-in"
-                className="hidden px-2 py-2.5 text-[13px] font-medium text-foreground transition-colors hover:text-primary sm:block"
-              >
-                Sign in
-              </Link>
-              <Link
-                to="/sign-up"
-                className="group hidden items-center gap-2 rounded-sm bg-primary px-4 py-2.5 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-foreground sm:flex"
-              >
-                Create account
-                <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </>
-          )}
-          <button
-            type="button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-            className="inline-flex size-10 items-center justify-center rounded-sm border border-border bg-card lg:hidden"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={menuOpen ? "close" : "open"}
-                initial={{ rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: 90, opacity: 0 }}
-                transition={{ duration: 0.15 }}
-              >
-                {menuOpen ? <X size={20} /> : <Menu size={20} />}
-              </motion.span>
-            </AnimatePresence>
-          </button>
+              <div className="flex items-center gap-0.5">
+                {navigation.map((item) => {
+                  const isActive = active === item.id
+                  return (
+                    <HighlightItem key={item.id} value={item.id}>
+                      <a
+                        href={`#${item.id}`}
+                        onClick={(event) => {
+                          event.preventDefault()
+                          handleNav(item.id)
+                        }}
+                        aria-current={isActive ? "location" : undefined}
+                        className={`relative z-10 block rounded-lg px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${isActive
+                          ? "text-[var(--v-ink)]"
+                          : "text-[var(--v-muted)] hover:text-[var(--v-ink)]"
+                          }`}
+                      >
+                        {item.label}
+                      </a>
+                    </HighlightItem>
+                  )
+                })}
+              </div>
+            </Highlight>
+          </nav>
+
+          {/* Right Actions */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              aria-label="Quick search (Command+K)"
+              className="hidden items-center gap-2 rounded-lg border border-[var(--v-border)] bg-[var(--v-bg)]/70 px-2.5 py-1.5 text-xs text-[var(--v-muted)] transition-colors hover:border-[var(--v-border-strong)] hover:text-[var(--v-ink)] md:inline-flex"
+            >
+              <Search size={13} aria-hidden="true" />
+              <span className="font-medium">Search</span>
+              <kbd className="rounded border border-[var(--v-border)] bg-[var(--v-elevated)] px-1.5 py-0.5 font-jetbrains text-[10px]">
+                ⌘K
+              </kbd>
+            </button>
+
+            <ThemeToggle />
+
+            {user ? (
+              <Button asChild hoverScale={1.01} tapScale={0.97}>
+                <Link
+                  to="/dashboard"
+                  className="hidden items-center gap-2 rounded-lg bg-[var(--v-cobalt)] px-4 py-2 text-[13px] font-semibold text-[var(--v-cobalt-fg)] transition-opacity hover:opacity-92 sm:inline-flex"
+                >
+                  Open study desk
+                  <ArrowRight size={14} />
+                </Link>
+              </Button>
+            ) : (
+              <>
+                <Link
+                  to="/sign-in"
+                  className="hidden rounded-lg px-3 py-1.5 text-[13px] font-medium text-[var(--v-ink-soft)] transition-colors hover:text-[var(--v-ink)] sm:inline-flex"
+                >
+                  Sign in
+                </Link>
+                <Button asChild hoverScale={1.01} tapScale={0.97}>
+                  <Link
+                    to="/sign-up"
+                    className="hidden items-center gap-1.5 rounded-lg bg-[var(--v-ink)] px-4 py-2 text-[13px] font-semibold text-[var(--v-bg)] transition-opacity hover:opacity-90 sm:inline-flex"
+                  >
+                    Start free
+                    <ArrowRight size={14} />
+                  </Link>
+                </Button>
+              </>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+              className="inline-flex size-9 items-center justify-center rounded-lg border border-[var(--v-border)] bg-[var(--v-bg)]/80 text-[var(--v-ink)] lg:hidden"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={menuOpen ? "close" : "open"}
+                  initial={{ rotate: -60, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: 60, opacity: 0 }}
+                  transition={{ duration: 0.14 }}
+                >
+                  {menuOpen ? <X size={18} /> : <Menu size={18} />}
+                </motion.span>
+              </AnimatePresence>
+            </button>
+          </div>
         </div>
-      </div>
 
-      <motion.div
-        style={{ scaleX: progress }}
-        className="reading-progress absolute bottom-0 left-0 h-[2px] w-full origin-left bg-primary"
-      />
+        {/* Scroll progress hairline */}
+        <motion.div
+          style={{ scaleX: progress }}
+          className="reading-progress h-[2px] w-full origin-left bg-[var(--v-signal)]"
+        />
 
-      <AnimatePresence initial={false}>
-        {menuOpen && (
-          <motion.nav
-            id="mobile-navigation"
-            aria-label="Mobile navigation"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease }}
-            className="overflow-hidden border-t border-border bg-background lg:hidden"
-          >
-            <motion.div
-              variants={menuList}
-              initial="closed"
-              animate="open"
-              exit="closed"
-              className="flex flex-col px-6 py-6"
+        {/* Mobile Drawer */}
+        <AnimatePresence initial={false}>
+          {menuOpen && (
+            <motion.nav
+              id="mobile-navigation"
+              aria-label="Mobile navigation"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.28, ease: easeOut }}
+              className="overflow-hidden border-t border-[var(--v-border)] bg-[var(--v-elevated)] lg:hidden"
             >
-              <motion.button
-                variants={menuItem}
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false)
-                  openCommandPalette()
-                }}
-                className="mb-4 flex items-center justify-between rounded-sm border border-border bg-card px-4 py-3 text-xs text-muted-foreground"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Search size={14} className="text-primary" />
-                  Search sections, files &amp; inquiries…
-                </span>
-                <kbd className="font-mono text-[10px]">⌘K</kbd>
-              </motion.button>
-
-              {navigation.map((item) => (
-                <motion.a
-                  variants={menuItem}
-                  href={`#${item.id}`}
-                  key={item.id}
-                  onClick={(event) => {
-                    event.preventDefault()
-                    handleNav(item.id)
+              <div className="flex flex-col px-4 py-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false)
+                    openCommandPalette()
                   }}
-                  className="flex items-baseline gap-3 border-b border-border py-4 font-serif text-2xl"
+                  className="mb-3 flex items-center justify-between rounded-lg border border-[var(--v-border)] bg-[var(--v-bg)] px-3.5 py-2.5 text-xs text-[var(--v-muted)]"
                 >
-                  {item.label}
-                </motion.a>
-              ))}
+                  <span className="inline-flex items-center gap-2">
+                    <Search size={14} className="text-[var(--v-cobalt)]" />
+                    Search sections, files &amp; inquiries…
+                  </span>
+                  <kbd className="font-jetbrains text-[10px]">⌘K</kbd>
+                </button>
 
-              <motion.div variants={menuItem} className="mt-6 flex items-center gap-3">
-                <Link
-                  to={user ? "/chat" : "/sign-in"}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex-1 rounded-sm border border-primary/40 px-5 py-3 text-center text-sm font-medium transition-colors hover:bg-secondary"
-                >
-                  {user ? "Academic chat" : "Sign in"}
-                </Link>
-                <Link
-                  to={user ? "/dashboard" : "/sign-up"}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-sm bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-foreground"
-                >
-                  {user ? "Study library" : "Create account"}
-                  <ArrowRight size={15} />
-                </Link>
-              </motion.div>
-            </motion.div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
-    </motion.header>
+                {navigation.map((item) => (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      handleNav(item.id)
+                    }}
+                    className="flex items-center justify-between border-b border-[var(--v-border)] py-3.5 font-editorial text-2xl text-[var(--v-ink)]"
+                  >
+                    <span>{item.label}</span>
+                    <ArrowRight size={15} className="text-[var(--v-muted)]" />
+                  </a>
+                ))}
+
+                <div className="mt-4 flex items-center gap-2.5">
+                  <Link
+                    to={user ? "/chat" : "/sign-in"}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex-1 rounded-lg border border-[var(--v-border-strong)] px-4 py-2.5 text-center text-sm font-medium text-[var(--v-ink)]"
+                  >
+                    {user ? "Academic chat" : "Sign in"}
+                  </Link>
+                  <Link
+                    to={user ? "/dashboard" : "/sign-up"}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[var(--v-cobalt)] px-4 py-2.5 text-sm font-semibold text-[var(--v-cobalt-fg)]"
+                  >
+                    {user ? "Study library" : "Start free"}
+                    <ArrowRight size={14} />
+                  </Link>
+                </div>
+              </div>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    </header>
   )
 }

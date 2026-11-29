@@ -1,68 +1,248 @@
 import { gsap } from "gsap"
 import { ScrollToPlugin } from "gsap/ScrollToPlugin"
-import {
-  Upload,
-  Search,
-  ShieldCheck,
-} from "lucide-react"
 
 gsap.registerPlugin(ScrollToPlugin)
 
 export const navigation = [
-  { id: "features", label: "Why Verity" },
-  { id: "how-it-works", label: "Method" },
-  { id: "philosophy", label: "Principles" },
+  { id: "pipeline", label: "Pipeline" },
+  { id: "capabilities", label: "Observatory" },
+  { id: "manifesto", label: "Principles" },
   { id: "faq", label: "FAQ" },
 ]
 
-export const features = [
+export const studyModes = [
   {
-    title: "Answers with a paper trail.",
-    label: "Verified provenance & proofs",
-    text: "Every answer shows exactly where the information was picked from—citing peer-reviewed journals, PubMed, Stack Exchange, encyclopedic references, or the exact page of your uploaded textbook.",
+    id: "hybrid",
+    label: "Hybrid Study",
+    badge: "Course Notes + Literature",
+    question: "How does the Frank-Starling law regulate cardiac output?",
+    answerSegments: [
+      {
+        text: "Stroke volume rises proportionally with venous return (preload). Stretching ventricular fibres toward their optimal sarcomere length increases troponin C calcium sensitivity",
+        cite: 1,
+      },
+      {
+        text: ", creating an intrinsic beat-to-beat mechanism that matches right and left ventricular output",
+        cite: 2,
+      },
+    ],
+    refs: [
+      {
+        n: 1,
+        source: "Human Physiology.pdf · Ch. 9, p. 114",
+        kind: "Your upload",
+        reliability: "Exact page match",
+        excerpt:
+          "Within physiological limits, the heart pumps all the blood returned to it by the veins: increased end-diastolic volume stretches ventricular myofibrils, increasing troponin C calcium sensitivity and stroke volume.",
+      },
+      {
+        n: 2,
+        source: "PubMed / NIH · PMID 29410283",
+        kind: "Peer-reviewed",
+        reliability: "Primary journal",
+        excerpt:
+          "Length-dependent activation of cardiac myofilaments provides an intrinsic beat-to-beat mechanism matching right and left ventricular output to venous return.",
+      },
+    ],
   },
   {
-    title: "For every field of study.",
-    label: "All academic streams",
-    text: "Whether you study Medicine, Economics, Law, History, Literature, Physics, Chemistry, Mathematics, or Engineering—Verity routes your question to authoritative sources for your discipline.",
+    id: "uploaded",
+    label: "Syllabus Only",
+    badge: "Strict File Grounding",
+    question: "What does Chapter 4 say about Boltzmann entropy in isolated systems?",
+    answerSegments: [
+      {
+        text: "An isolated system evolves toward macrostates with the highest multiplicity W (S = k_B ln W), ensuring dS >= 0 across spontaneous processes",
+        cite: 1,
+      },
+      {
+        text: ". Questions outside your uploaded syllabus trigger an explicit abstention rather than a guess",
+        cite: 2,
+      },
+    ],
+    refs: [
+      {
+        n: 1,
+        source: "Thermal Physics.pptx · Slide 62",
+        kind: "Your upload",
+        reliability: "Page-anchored .md",
+        excerpt:
+          "By Boltzmann's relation S = k_B ln W, spontaneous processes transition toward macrostates of higher multiplicity W, ensuring dS >= 0 for any isolated system.",
+      },
+      {
+        n: 2,
+        source: "Verity Abstention Guard",
+        kind: "Verification rule",
+        reliability: "Zero hallucination",
+        excerpt:
+          "Strict Syllabus Only mode halts generation if vector retrieval from your uploaded documents returns no supporting passage above the confidence threshold.",
+      },
+    ],
   },
   {
-    title: "Grounded. Verified. Trustworthy.",
-    label: "Zero guesswork",
-    text: "If verified sources or your uploaded material don't support an answer, Verity says so openly. No hallucinations. No fabricated references.",
-  },
-  {
-    title: "Keep the inquiry going.",
-    label: "Conversational follow-ups",
-    text: "Ask follow-up doubts naturally. Verity retains context across turns while keeping every new claim anchored to verifiable evidence.",
-  },
-  {
-    title: "Your syllabus, turned into study cards.",
-    label: "Token-optimized .md indexing",
-    text: "Upload PDFs, PowerPoint slides, or Word notes from any course. Verity converts them to clean page-anchored Markdown, maps topics, and builds plain-language Q&A cards.",
-  },
-  {
-    title: "Built to grow with your curiosity.",
-    label: "Modular RAG architecture",
-    text: "Switch seamlessly between Reliable Academic Web proofs, Hybrid study mode, and strict Syllabus-Only mode inside one calm study desk.",
+    id: "web",
+    label: "Academic Web",
+    badge: "250M+ Scholarly Indexes",
+    question: "How do central bank interest rates reduce demand-pull inflation?",
+    answerSegments: [
+      {
+        text: "Raising policy interest rates increases the real cost of capital for households and firms, shifting aggregate demand leftward",
+        cite: 1,
+      },
+      {
+        text: " and reducing interest-sensitive investment within two to four quarters",
+        cite: 2,
+      },
+    ],
+    refs: [
+      {
+        n: 1,
+        source: "OpenAlex · Monetary Policy Review",
+        kind: "Peer-reviewed",
+        reliability: "DOI verified",
+        excerpt:
+          "Contractionary monetary policy shifts aggregate demand leftward by raising the real cost of capital, cooling overheated spending and anchoring inflation expectations.",
+      },
+      {
+        n: 2,
+        source: "Economics Stack Exchange · Curated",
+        kind: "Academic Q&A",
+        reliability: "Consensus proof",
+        excerpt:
+          "Empirical transmission studies confirm that a 100 bps policy rate increase reduces interest-sensitive investment and durable consumption within two to four quarters.",
+      },
+    ],
   },
 ]
 
-export const steps = [
+export const pipelineActs = [
   {
-    title: "Ask or bring your notes.",
-    text: "Start immediately in Academic Chat across any subject, or upload your own textbooks, slides, and handouts.",
-    icon: Upload,
+    num: "01",
+    tag: "Ingest & Anchor",
+    title: "Binary-verified upload to page-anchored Markdown.",
+    summary:
+      "Drop PDFs, PowerPoint decks, Word docs, or TXT notes up to 20 MB. Verity verifies file signatures, strips noise, converts every slide and page into clean .md chunks, and caches study cards in MongoDB.",
+    artifactTitle: "Thermal_Physics_Ch4.pdf -> .md",
+    artifactLines: [
+      "<!-- page: 62 | sha256: verified -->",
+      "## 4.2 Statistical Multiplicity & Entropy",
+      "By Boltzmann's relation S = k_B ln W, spontaneous",
+      "processes transition toward macrostates of higher W.",
+    ],
+    metricLabel: "Cache revisit cost",
+    metricValue: "0 daily AI queries",
   },
   {
-    title: "Search trusted scholarship.",
-    text: "Verity retrieves passages from peer-reviewed journals, PubMed, Stack Exchange communities, Wikipedia, and your uploaded pages.",
-    icon: Search,
+    num: "02",
+    tag: "Retrieve & Cross-Check",
+    title: "Parallel retrieval across your vault and 250M+ papers.",
+    summary:
+      "Your question is routed simultaneously to your private vector embeddings and authoritative scholarly indexes—OpenAlex, PubMed/NIH, arXiv, Stack Exchange, and Wikipedia—scored by provenance.",
+    artifactTitle: "Retrieval Fan-Out · 42ms",
+    artifactLines: [
+      "[VAULT]  Human_Physiology.md :: Ch.9 p.114 (0.94)",
+      "[PUBMED] NIH Length-Dependent Activation  (0.91)",
+      "[OPENALEX] Cardiovascular Mechanics DOI   (0.88)",
+      "[FILTER] Unverified web blogs: discarded",
+    ],
+    metricLabel: "Indexed scholarship",
+    metricValue: "250M+ peer-reviewed works",
   },
   {
-    title: "Verify every proof.",
-    text: "Read a clear, plain-language explanation paired with the exact quote, reliability badge, and source link it was picked from.",
-    icon: ShieldCheck,
+    num: "03",
+    tag: "Synthesize or Abstain",
+    title: "Every claim bound to a proof—or an honest refusal.",
+    summary:
+      "Claims are only emitted with inline [1] source anchors pointing to the exact quote. If neither your notes nor verified literature support an answer, Verity refuses to fabricate.",
+    artifactTitle: "Proof Verification Gate",
+    artifactLines: [
+      "Claim #1 -> Verified [Human Physiology, p. 114]",
+      "Claim #2 -> Verified [PubMed PMID 29410283]",
+      "Unsupported speculation -> Blocked (Abstain)",
+      "Status: Ready for student review",
+    ],
+    metricLabel: "Fabricated citations",
+    metricValue: "0 tolerated",
+  },
+]
+
+export const disciplines = [
+  {
+    name: "Medicine",
+    course: "Human Physiology · Ch. 9",
+    query: "How does preload affect sarcomere tension?",
+    source: "PubMed / NIH + Textbook p. 114",
+  },
+  {
+    name: "Economics",
+    course: "Macroeconomics · Ch. 6",
+    query: "How do policy rates cool demand-pull inflation?",
+    source: "OpenAlex Economics + Ch. 6, p. 88",
+  },
+  {
+    name: "Law",
+    course: "Constitutional Law · Unit 2",
+    query: "When does vertical stare decisis bind lower courts?",
+    source: "Law Stack Exchange + Unit 2, p. 31",
+  },
+  {
+    name: "Physics",
+    course: "Thermal Physics · Ch. 4",
+    query: "Why is dS >= 0 in isolated thermodynamic systems?",
+    source: "Physics SE + Slide 62",
+  },
+  {
+    name: "Chemistry",
+    course: "Organic Kinetics · Ch. 7",
+    query: "Why do SN2 reactions invert stereocenters?",
+    source: "OpenAlex Chem + Lecture Notes p. 41",
+  },
+  {
+    name: "Mathematics",
+    course: "Real Analysis · Ch. 3",
+    query: "When does uniform convergence preserve continuity?",
+    source: "arXiv / Math SE + Ch. 3, p. 54",
+  },
+  {
+    name: "Engineering",
+    course: "Control Systems · Ch. 5",
+    query: "How does phase margin predict closed-loop stability?",
+    source: "IEEE / OpenAlex + Lab Manual p. 19",
+  },
+  {
+    name: "History",
+    course: "Modern Europe · Unit 4",
+    query: "What triggered the 1848 continental revolutions?",
+    source: "Peer-reviewed Archive + Seminar p. 77",
+  },
+  {
+    name: "Literature",
+    course: "Comparative Poetics · Unit 1",
+    query: "How does free indirect discourse shift narrative authority?",
+    source: "JSTOR / OpenAlex + Reader p. 12",
+  },
+]
+
+export const manifestoPrinciples = [
+  {
+    num: "01",
+    title: "Cite, or abstain.",
+    text: "Every claim links to a page, slide, or published passage. When the evidence is not there, Verity says so instead of guessing.",
+  },
+  {
+    num: "02",
+    title: "Your material stays yours.",
+    text: "Uploaded files, study cards, and vector embeddings live behind HttpOnly encrypted sessions and compound ownership checks.",
+  },
+  {
+    num: "03",
+    title: "Plain language, rigorous sources.",
+    text: "Explanations are written to be understood immediately; the sources behind them are held to scholarly standards.",
+  },
+  {
+    num: "04",
+    title: "The thinking stays with you.",
+    text: "Verity points you to the evidence. Reading it, weighing it, and forming an argument remain your craft.",
   },
 ]
 
@@ -117,8 +297,6 @@ export const disciplineSamples = [
   },
 ]
 
-export const sampleAnswer = disciplineSamples[0].answer
-
 export const faqs = [
   {
     question: "Where does Verity source its academic answers?",
@@ -152,8 +330,8 @@ export function goTo(id) {
     document.getElementById(id)?.scrollIntoView()
   } else {
     gsap.to(window, {
-      duration: 1.3,
-      scrollTo: { y: `#${id}`, offsetY: id === "home" ? 0 : 68, autoKill: true },
+      duration: 1.15,
+      scrollTo: { y: `#${id}`, offsetY: id === "home" ? 0 : 88, autoKill: true },
       ease: "power3.inOut",
     })
   }

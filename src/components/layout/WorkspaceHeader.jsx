@@ -3,7 +3,6 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  Asterisk,
   BookMarked,
   LogOut,
   Menu,
@@ -13,7 +12,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { ThemeToggle, openCommandPalette } from "../index";
+import { ThemeToggle, VerityBrandMark, openCommandPalette } from "../index";
 import { signOutUser } from "../../store/slices/authSlice";
 import { resetLibrary } from "../../store/slices/librarySlice";
 import { clearStudyWorkspace } from "../../store/slices/studySlice";
@@ -46,13 +45,13 @@ export function WorkspaceHeader() {
         Skip to workspace content
       </a>
 
-      <header className="no-print sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-10 lg:px-14">
+      <header className="no-print sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-xl">
+        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-10 lg:px-14">
           <div className="flex items-center gap-8">
-            <Link to="/" className="inline-flex items-center gap-2" aria-label="Verity home">
-              <Asterisk size={26} strokeWidth={1.5} className="text-primary" />
-              <span className="font-display text-[32px] leading-none tracking-[-0.02em]">
-                verity<span className="text-primary">.</span>
+            <Link to="/" className="group inline-flex items-center gap-2.5" aria-label="Verity home">
+              <VerityBrandMark className="size-8 transition-transform duration-200 group-hover:scale-105" />
+              <span className="font-display text-[26px] leading-none tracking-[-0.02em] text-foreground">
+                Verity
               </span>
             </Link>
 
