@@ -119,11 +119,10 @@ export default function StudyDialog({ onClose }) {
                 key={s.id}
                 type="button"
                 onClick={() => selectDiscipline(s)}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  active
-                    ? "border-[var(--v-cobalt)] bg-[var(--v-cobalt)] text-[var(--v-cobalt-fg)]"
-                    : "border-[var(--v-border)] bg-[var(--v-bg)] text-[var(--v-muted)] hover:text-[var(--v-ink)]"
-                }`}
+                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${active
+                  ? "border-[var(--v-cobalt)] bg-[var(--v-cobalt)] text-[var(--v-cobalt-fg)]"
+                  : "border-[var(--v-border)] bg-[var(--v-bg)] text-[var(--v-muted)] hover:text-[var(--v-ink)]"
+                  }`}
               >
                 {s.stream}
               </button>
@@ -177,9 +176,8 @@ export default function StudyDialog({ onClose }) {
                       <span>Picked from: {matchedSample.citationLabel}</span>
                       <ChevronDown
                         size={13}
-                        className={`transition-transform duration-200 ${
-                          citation ? "rotate-180" : ""
-                        }`}
+                        className={`transition-transform duration-200 ${citation ? "rotate-180" : ""
+                          }`}
                       />
                     </button>
                   )}

@@ -1,11 +1,12 @@
 import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import {
+  ArrowUpRight,
   Award,
   Globe,
   GraduationCap,
   HeartPulse,
   MessagesSquare,
-  ShieldCheck,
 } from "lucide-react";
 
 const STREAMS = [
@@ -15,6 +16,14 @@ const STREAMS = [
   { id: "hum", label: "History, Law & Arts" },
   { id: "sci", label: "Physics, Chem & Math" },
   { id: "eng", label: "Engineering & Tech" },
+];
+
+const VERIFIED_CORPORA = [
+  { label: "OpenAlex", detail: "250M+ Journals", icon: GraduationCap },
+  { label: "PubMed / NIH", detail: "Biomedical", icon: HeartPulse },
+  { label: "arXiv", detail: "Preprints", icon: Award },
+  { label: "Stack Exchange", detail: "University Q&A", icon: MessagesSquare },
+  { label: "Wikipedia", detail: "Encyclopedia", icon: Globe },
 ];
 
 const SAMPLE_ACADEMIC_QUERIES = [
@@ -70,6 +79,7 @@ const SAMPLE_ACADEMIC_QUERIES = [
 
 export function EmptyChatHero({ onPickSample, disabled }) {
   const [activeStream, setActiveStream] = useState("all");
+  const prefersReducedMotion = useReducedMotion();
 
   const visibleSamples =
     activeStream === "all"
@@ -77,87 +87,113 @@ export function EmptyChatHero({ onPickSample, disabled }) {
       : SAMPLE_ACADEMIC_QUERIES.filter((q) => q.stream === activeStream);
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col items-center px-4 py-9 text-center sm:py-12">
-      <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-accent/45 px-3.5 py-1 text-[10px] font-medium tracking-[0.14em] uppercase text-primary">
-        <ShieldCheck size={12} />
-        For Every Academic Discipline · Proof-Backed Answers
-      </span>
+    <motion.section
+      aria-label="Academic inquiry starter"
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="mx-auto flex w-full max-w-4xl flex-col px-1 py-6 sm:py-10"
+    >
+      {/* Editorial Header */}
+      <div className="flex flex-col gap-3 border-b border-border pb-6">
+        <div className="flex items-center gap-2 text-[11px] font-medium tracking-wide text-primary">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+          <span>Proof-backed academic workspace</span>
+        </div>
 
-      <h1 className="mt-5 font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.06] text-foreground">
-        Every academic doubt,{" "}
-        <span className="italic text-primary">resolved with proof.</span>
-      </h1>
+        <h1 className="max-w-2xl pb-1 font-display text-[clamp(2.1rem,4vw,3.15rem)] leading-[1.12] tracking-tight text-foreground">
+          Every academic doubt,{" "}
+          <span className="italic text-primary">resolved with proof.</span>
+        </h1>
 
-      <p className="mt-3 max-w-2xl text-xs leading-6 text-muted-foreground sm:text-[13px]">
-        Built for students of Medicine, Sciences, Commerce, Humanities, Law, Mathematics, and
-        Engineering. Verity resolves questions from peer-reviewed journals and trusted academic
-        networks, showing the exact source and passage where every fact was picked from.
-      </p>
+        <p className="max-w-2xl text-[13px] leading-6 text-muted-foreground">
+          Ask across Medicine, Sciences, Economics, Law, Humanities, Mathematics, and Engineering.
+          Every claim is traced to the exact source and passage it was drawn from.
+        </p>
 
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-[10px] font-medium text-muted-foreground">
-        <span className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1">
-          <GraduationCap size={11} className="text-primary" />
-          250M+ Peer-Reviewed Journals (OpenAlex)
-        </span>
-        <span className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1">
-          <HeartPulse size={11} className="text-teal-700" />
-          PubMed / NIH Medical
-        </span>
-        <span className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1">
-          <MessagesSquare size={11} className="text-indigo-700" />
-          Stack Exchange University Network
-        </span>
-        <span className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1">
-          <Globe size={11} className="text-primary" />
-          Wikipedia Encyclopedia
-        </span>
-        <span className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1">
-          <Award size={11} className="text-rose-800" />
-          arXiv Preprints
-        </span>
+        {/* Compact Verified Corpora Ledger */}
+        <ul
+          aria-label="Indexed academic sources"
+          className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-[11px] text-muted-foreground"
+        >
+          {VERIFIED_CORPORA.map((source) => {
+            const Icon = source.icon;
+            return (
+              <li key={source.label} className="inline-flex items-center gap-1.5">
+                <Icon size={13} className="shrink-0 text-primary/85" aria-hidden="true" />
+                <span className="font-medium text-foreground/90">{source.label}</span>
+                <span className="text-muted-foreground/75">({source.detail})</span>
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
-      <div
-        role="tablist"
-        aria-label="Filter sample questions by field of study"
-        className="mt-7 flex flex-wrap justify-center gap-1.5"
-      >
-        {STREAMS.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            role="tab"
-            aria-selected={activeStream === s.id}
-            onClick={() => setActiveStream(s.id)}
-            className={`rounded-full border px-3 py-1 text-[11px] font-medium transition-colors ${
-              activeStream === s.id
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-card text-muted-foreground hover:text-foreground"
-            }`}
+      {/* Discipline Filter Tabs */}
+      <div className="mt-6 flex flex-col gap-4">
+        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+          <span className="text-xs font-medium text-muted-foreground">
+            Start with a discipline prompt
+          </span>
+
+          <div
+            role="tablist"
+            aria-label="Filter sample questions by field of study"
+            className="flex flex-wrap items-center gap-1 border-b border-border/70 pb-1 sm:border-b-0 sm:pb-0"
           >
-            {s.label}
-          </button>
-        ))}
-      </div>
+            {STREAMS.map((s) => {
+              const isActive = activeStream === s.id;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveStream(s.id)}
+                  className={`relative rounded-md px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
+                    isActive
+                      ? "bg-accent text-primary"
+                      : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+                  }`}
+                >
+                  {s.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-      <div className="mt-5 grid w-full gap-3 text-left sm:grid-cols-2">
-        {visibleSamples.map((item) => (
-          <button
-            key={item.question}
-            type="button"
-            disabled={disabled}
-            onClick={() => onPickSample(item.question)}
-            className="group rounded-sm border border-border bg-card p-4 text-left transition-colors hover:border-primary hover:bg-secondary/45 disabled:opacity-50"
-          >
-            <p className="text-[10px] font-medium tracking-[0.12em] uppercase text-primary">
-              {item.category}
-            </p>
-            <p className="mt-1.5 text-xs leading-5 text-foreground group-hover:text-primary">
-              {item.question}
-            </p>
-          </button>
-        ))}
+        {/* Sample Query Grid */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {visibleSamples.map((item, idx) => (
+            <motion.button
+              key={item.question}
+              type="button"
+              disabled={disabled}
+              onClick={() => onPickSample(item.question)}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, delay: prefersReducedMotion ? 0 : idx * 0.04 }}
+              className="group relative flex flex-col justify-between rounded-sm border border-border bg-card/75 p-4 text-left transition-all duration-150 hover:border-primary/60 hover:bg-card active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] font-medium tracking-wider uppercase text-primary">
+                  {item.category}
+                </span>
+                <ArrowUpRight
+                  size={14}
+                  aria-hidden="true"
+                  className="shrink-0 text-muted-foreground/60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+                />
+              </div>
+
+              <p className="mt-2.5 text-[13px] leading-relaxed text-foreground/90 transition-colors group-hover:text-foreground">
+                {item.question}
+              </p>
+            </motion.button>
+          ))}
+        </div>
       </div>
-    </div>
+    </motion.section>
   );
 }

@@ -170,9 +170,8 @@ function AbstentionDemo() {
               key={tab.id}
               type="button"
               onClick={() => setMode(tab.id)}
-              className={`relative flex-1 rounded-sm px-2.5 py-1.5 font-mono text-[11px] transition-colors ${
-                active ? "font-medium text-primary" : "text-muted-foreground hover:text-foreground"
-              }`}
+              className={`relative flex-1 rounded-sm px-2.5 py-1.5 font-mono text-[11px] transition-colors ${active ? "font-medium text-primary" : "text-muted-foreground hover:text-foreground"
+                }`}
             >
               {active && (
                 <motion.span
