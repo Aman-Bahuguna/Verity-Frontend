@@ -34,3 +34,13 @@ export async function deleteChatApi(chatId) {
   const { data } = await apiClient.delete(`/chats/${chatId}`);
   return data;
 }
+
+export async function transcribeChatAudioApi(audioBlob, filename = "recording.webm") {
+  const formData = new FormData();
+  formData.append("audio", audioBlob, filename);
+
+  const { data } = await apiClient.post("/chats/transcribe", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return data;
+}
