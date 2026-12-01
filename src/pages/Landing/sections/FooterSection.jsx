@@ -8,7 +8,7 @@ import { motion, useReducedMotion } from "motion/react"
 import { Magnetic } from "@animate-ui/react/primitives/effects/magnetic"
 import { Button } from "@animate-ui/react/primitives/buttons/button"
 import { spring as motionSpring } from "@animate-ui/react/utils/motion"
-import { ArrowUp, ArrowUpRight, Sparkles } from "lucide-react"
+import { ArrowUp, ArrowUpRight } from "lucide-react"
 import { navigation } from "../constants"
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
@@ -260,9 +260,8 @@ export default function FooterSection({ onStartAsking, navigate }) {
                 onClick={onStartAsking}
                 hoverScale={1.02}
                 tapScale={0.97}
-                className="inline-flex items-center gap-2.5 rounded-xl bg-[var(--v-signal)] px-6 py-3.5 text-[14px] font-semibold text-white shadow-[0_16px_36px_-14px_rgba(217,72,15,0.65)] transition-opacity hover:opacity-95"
+                className="inline-flex items-center rounded-xl bg-[var(--v-signal)] px-6 py-3.5 text-[14px] font-semibold text-white shadow-[0_16px_36px_-14px_rgba(217,72,15,0.65)] transition-opacity hover:opacity-95"
               >
-                <Sparkles size={15} aria-hidden="true" />
                 <span>Try a sample question</span>
               </Button>
             </Magnetic>

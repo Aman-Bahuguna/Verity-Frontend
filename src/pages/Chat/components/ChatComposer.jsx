@@ -1,13 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Loader2, Mic, Send, Square } from "lucide-react";
+import { ArrowUp, Check, Loader2, Mic, Square } from "lucide-react";
 import { useToast } from "../../../components";
+import { SourceScopeBar } from "./SourceScopeBar";
 import { VoicePromptWave } from "./VoicePromptWave";
 
 const BAR_COUNT = 24;
 const IDLE_BARS = Array.from({ length: BAR_COUNT }, () => 0.14);
 
-export function ChatComposer({ sending, sourceMode, onSend }) {
+export function ChatComposer({
+  sending,
+  sourceMode,
+  onChangeSourceMode,
+  readyFiles,
+  selectedFileId,
+  onChangeSelectedFileId,
+  onSend,
+  centered = false,
+}) {
   const { toast } = useToast();
   const [value, setValue] = useState("");
   const [voiceState, setVoiceState] = useState("idle"); // "idle" | "recording"
@@ -63,6 +73,13 @@ export function ChatComposer({ sending, sourceMode, onSend }) {
     };
   }, [cleanupAudioPipeline]);
 
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 168)}px`;
+  }, [value]);
+
   function submit() {
     const trimmed = value.trim();
     if (!trimmed || sending || voiceState !== "idle") return;
@@ -84,7 +101,6 @@ export function ChatComposer({ sending, sourceMode, onSend }) {
     }
 
     try {
-      // Optional mic stream for the live equalizer wave; also verifies mic permission
       if (navigator?.mediaDevices?.getUserMedia) {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         mediaStreamRef.current = stream;
@@ -223,9 +239,9 @@ export function ChatComposer({ sending, sourceMode, onSend }) {
   }
 
   const placeholderByMode = {
-    web: "Ask any question in Medicine, Science, Economics, Law, Humanities, Math, or Engineering…",
-    hybrid: "Ask across both your uploaded course notes and peer-reviewed academic web sources…",
-    files: "Ask strictly within your selected uploaded textbook or handout…",
+    web: "Ask an academic question…",
+    hybrid: "Ask across your notes and verified academic sources…",
+    files: "Ask strictly within your selected file…",
   };
 
   return (
@@ -234,7 +250,7 @@ export function ChatComposer({ sending, sourceMode, onSend }) {
         e.preventDefault();
         submit();
       }}
-      className="border-t border-border bg-card px-4 py-4 sm:px-7"
+      className={centered ? "w-full" : "no-print mx-auto w-full max-w-3xl px-4 pb-4 pt-2 sm:px-6"}
     >
       <VoicePromptWave
         voiceState={voiceState}
@@ -246,17 +262,17 @@ export function ChatComposer({ sending, sourceMode, onSend }) {
       />
 
       <div
-        className={`mx-auto flex max-w-4xl items-end gap-2.5 rounded-sm border bg-background px-4 py-2.5 transition-colors duration-300 ${
+        className={`flex flex-col rounded-2xl border bg-card transition-colors duration-200 ${
           voiceInjected
             ? "border-emerald ring-2 ring-emerald/20"
             : voiceState === "recording"
             ? "border-signal/70"
-            : "border-border focus-within:border-primary"
+            : "border-border shadow-xs focus-within:border-primary/60"
         }`}
       >
         <textarea
           ref={textareaRef}
-          rows={2}
+          rows={centered ? 3 : 1}
           value={value}
           disabled={sending || voiceState === "transcribing"}
           maxLength={1000}
@@ -269,80 +285,85 @@ export function ChatComposer({ sending, sourceMode, onSend }) {
           }}
           aria-label="Academic question prompt"
           placeholder={placeholderByMode[sourceMode] || placeholderByMode.web}
-          className="max-h-36 min-w-0 flex-1 resize-none bg-transparent py-1 text-[13px] leading-6 text-foreground outline-none placeholder:text-muted-foreground"
+          className="max-h-42 min-h-[44px] w-full resize-none bg-transparent px-4 pt-3.5 pb-2 text-sm leading-6 text-foreground outline-none placeholder:text-muted-foreground"
         />
 
-        <AnimatePresence>
-          {voiceInjected && (
-            <motion.span
-              initial={{ opacity: 0, scale: 0.9, y: 2 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              className="mb-1.5 hidden items-center gap-1 rounded-full bg-emerald/12 px-2.5 py-1 text-[10px] font-semibold text-emerald sm:inline-flex"
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 pb-2.5 pt-1">
+          <SourceScopeBar
+            sourceMode={sourceMode}
+            onChangeSourceMode={onChangeSourceMode}
+            readyFiles={readyFiles}
+            selectedFileId={selectedFileId}
+            onChangeSelectedFileId={onChangeSelectedFileId}
+          />
+
+          <div className="ml-auto flex items-center gap-1.5">
+            <AnimatePresence>
+              {voiceInjected && (
+                <motion.span
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  className="hidden items-center gap-1 rounded-full bg-emerald/12 px-2.5 py-1 text-[10px] font-semibold text-emerald sm:inline-flex"
+                >
+                  <Check size={11} />
+                  Added
+                </motion.span>
+              )}
+            </AnimatePresence>
+
+            <button
+              type="button"
+              disabled={sending || voiceState === "transcribing"}
+              onClick={voiceState === "recording" ? stopAndTranscribe : startRecording}
+              aria-label={
+                voiceState === "recording"
+                  ? "Stop recording and transcribe"
+                  : "Dictate question via speech-to-text"
+              }
+              title={
+                voiceState === "recording"
+                  ? "Stop & transcribe"
+                  : "Dictate question"
+              }
+              className={`inline-flex size-8 shrink-0 items-center justify-center rounded-full transition-colors active:scale-[0.96] disabled:opacity-45 ${
+                voiceState === "recording"
+                  ? "bg-signal text-white shadow-[0_0_12px_color-mix(in_srgb,var(--signal)_45%,transparent)]"
+                  : voiceState === "transcribing"
+                  ? "bg-primary/10 text-primary"
+                  : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+              }`}
             >
-              <Check size={11} />
-              Voice added
-            </motion.span>
-          )}
-        </AnimatePresence>
+              {voiceState === "transcribing" ? (
+                <Loader2 size={15} className="animate-spin" />
+              ) : voiceState === "recording" ? (
+                <Square size={12} className="fill-current" />
+              ) : (
+                <Mic size={15} />
+              )}
+            </button>
 
-        {/* Voice-to-Text Mic / Stop button */}
-        <motion.button
-          type="button"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.94 }}
-          disabled={sending || voiceState === "transcribing"}
-          onClick={voiceState === "recording" ? stopAndTranscribe : startRecording}
-          aria-label={
-            voiceState === "recording"
-              ? "Stop recording and transcribe"
-              : "Dictate question via speech-to-text"
-          }
-          title={
-            voiceState === "recording"
-              ? "Stop & transcribe"
-              : "Dictate question (Speech-to-Text)"
-          }
-          className={`relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors disabled:opacity-45 ${
-            voiceState === "recording"
-              ? "border-signal bg-signal text-white shadow-[0_0_14px_color-mix(in_srgb,var(--signal)_45%,transparent)]"
-              : voiceState === "transcribing"
-              ? "border-primary/40 bg-primary/10 text-primary"
-              : "border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground"
-          }`}
-        >
-          {voiceState === "transcribing" ? (
-            <Loader2 size={15} className="animate-spin" />
-          ) : voiceState === "recording" ? (
-            <Square size={13} className="fill-current" />
-          ) : (
-            <Mic size={15} />
-          )}
-        </motion.button>
-
-        <button
-          type="submit"
-          disabled={!value.trim() || sending || voiceState !== "idle"}
-          aria-label="Resolve academic query"
-          className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-foreground disabled:opacity-45"
-        >
-          {sending ? (
-            <>
-              <Loader2 size={14} className="animate-spin" />
-              Verifying…
-            </>
-          ) : (
-            <>
-              Ask with Proof
-              <Send size={13} />
-            </>
-          )}
-        </button>
+            <button
+              type="submit"
+              disabled={!value.trim() || sending || voiceState !== "idle"}
+              aria-label="Ask with proof"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-primary px-3.5 text-xs font-medium text-primary-foreground transition-all hover:opacity-90 active:scale-[0.97] disabled:opacity-35"
+            >
+              {sending ? (
+                <>
+                  <Loader2 size={13} className="animate-spin" />
+                  <span>Verifying</span>
+                </>
+              ) : (
+                <>
+                  <span>Ask</span>
+                  <ArrowUp size={13} />
+                </>
+              )}
+            </button>
+          </div>
+        </div>
       </div>
-      <p className="mx-auto mt-2 max-w-4xl text-center text-[10px] text-muted-foreground">
-        Every response cites the exact source URL or syllabus page where the information was picked
-        from. Press Enter to ask, Shift+Enter for a new line, or click the mic to dictate.
-      </p>
     </form>
   );
 }

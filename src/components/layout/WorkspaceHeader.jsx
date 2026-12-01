@@ -9,7 +9,6 @@ import {
   MessageSquareText,
   Search,
   ShieldCheck,
-  Sparkles,
   X,
 } from "lucide-react";
 import { ThemeToggle, VerityBrandMark, openCommandPalette } from "../index";
@@ -118,9 +117,8 @@ export function WorkspaceHeader() {
 
             <div
               title="Daily grounded AI query allowance"
-              className="hidden items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11px] tabular-nums text-muted-foreground lg:inline-flex"
+              className="hidden items-center rounded-full border border-border bg-card px-3.5 py-1.5 text-[11px] tabular-nums text-muted-foreground lg:inline-flex"
             >
-              <Sparkles size={13} className="text-primary" />
               <span>
                 Quota: <strong className="font-semibold text-foreground">{usedToday}</strong> /{" "}
                 {dailyLimit}

@@ -3,7 +3,7 @@ import { useSelector } from "react-redux"
 import { Magnetic } from "@animate-ui/react/primitives/effects/magnetic"
 import { Button } from "@animate-ui/react/primitives/buttons/button"
 import { CountingNumber } from "@animate-ui/react/primitives/texts/counting-number"
-import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import HeroCanvas3D from "../components/HeroCanvas3D"
 import CitationAstrolabe from "../components/CitationAstrolabe"
 
@@ -13,14 +13,14 @@ export default function HeroSection({ onStartAsking, navigate }) {
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-[var(--v-border)] pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
+      className="relative flex min-h-[100dvh] flex-col overflow-hidden border-b border-[var(--v-border)] pt-24 pb-8 sm:pt-28 sm:pb-10"
     >
       {/* Interactive 3D-projected Knowledge Constellation background */}
       <HeroCanvas3D />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Asymmetric Hero Split */}
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-4 sm:px-6">
+        {/* Asymmetric Hero Split — centered in available viewport space */}
+        <div className="my-auto grid items-center gap-10 py-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           {/* Left: Kinetic Editorial Typography */}
           <div>
             <h1 className="font-editorial text-[clamp(3.25rem,6.4vw,5.5rem)] leading-[0.95] tracking-[-0.028em] text-[var(--v-ink)]">
@@ -50,9 +50,8 @@ export default function HeroSection({ onStartAsking, navigate }) {
                   onClick={onStartAsking}
                   hoverScale={1.02}
                   tapScale={0.97}
-                  className="inline-flex items-center gap-2.5 rounded-xl bg-[var(--v-cobalt)] px-6 py-3.5 text-[14px] font-semibold text-[var(--v-cobalt-fg)] shadow-[0_14px_30px_-14px_rgba(30,58,138,0.6)] transition-opacity hover:opacity-95"
+                  className="inline-flex items-center rounded-xl bg-[var(--v-cobalt)] px-6 py-3.5 text-[14px] font-semibold text-[var(--v-cobalt-fg)] shadow-[0_14px_30px_-14px_rgba(30,58,138,0.6)] transition-opacity hover:opacity-95"
                 >
-                  <Sparkles size={16} aria-hidden="true" />
                   <span>Try a sample question</span>
                 </Button>
               </Magnetic>
@@ -84,38 +83,38 @@ export default function HeroSection({ onStartAsking, navigate }) {
           </div>
         </div>
 
-        {/* Architectural Metric Strip — clean hairline rules, no heavy box */}
-        <div className="hero-detail mt-14 grid grid-cols-1 divide-y divide-[var(--v-border)] border-t border-b border-[var(--v-border)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          <div className="flex items-baseline justify-between gap-4 py-5 sm:pr-6">
-            <div className="font-editorial text-[40px] leading-none tracking-[-0.02em] text-[var(--v-ink)] tabular-nums">
+        {/* Architectural Metric Strip — anchored to bottom of 100dvh hero */}
+        <div className="hero-detail mt-8 grid grid-cols-1 divide-y divide-[var(--v-border)] border-t border-[var(--v-border)] pt-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:pt-6">
+          <div className="flex items-baseline justify-between gap-4 py-3 sm:py-1 sm:pr-6">
+            <div className="font-editorial text-[38px] leading-none tracking-[-0.02em] text-[var(--v-ink)] tabular-nums">
               <CountingNumber number={250} fromNumber={190} inView />
               <span className="text-[var(--v-cobalt)]">M+</span>
             </div>
-            <p className="text-[13px] font-medium text-[var(--v-muted)] sm:mt-1.5">
+            <p className="text-[13px] font-medium text-[var(--v-muted)]">
               Peer-reviewed papers &amp; indexes
             </p>
           </div>
 
-          <div className="flex items-baseline justify-between gap-4 py-5 sm:px-6">
-            <div className="font-editorial text-[40px] leading-none tracking-[-0.02em] text-[var(--v-ink)] tabular-nums">
+          <div className="flex items-baseline justify-between gap-3 py-3 sm:px-6 sm:py-1">
+            <div className="flex items-baseline gap-2 font-editorial text-[38px] leading-none tracking-[-0.02em] text-[var(--v-ink)] tabular-nums">
               <CountingNumber number={4} fromNumber={0} inView />
-              <span className="ml-2 font-jetbrains text-[12px] font-medium text-[var(--v-muted)]">
+              <span className="whitespace-nowrap font-jetbrains text-[11px] font-medium text-[var(--v-muted)]">
                 PDF · PPTX · DOCX · TXT
               </span>
             </div>
-            <p className="text-[13px] font-medium text-[var(--v-muted)] sm:mt-1.5">
+            <p className="text-right text-[13px] font-medium text-[var(--v-muted)]">
               Page-anchored Markdown
             </p>
           </div>
 
-          <div className="flex items-baseline justify-between gap-4 py-5 sm:pl-6">
-            <div className="font-editorial text-[40px] leading-none tracking-[-0.02em] text-[var(--v-ink)] tabular-nums">
+          <div className="flex items-baseline justify-between gap-4 py-3 sm:py-1 sm:pl-6">
+            <div className="flex items-baseline gap-2 font-editorial text-[38px] leading-none tracking-[-0.02em] text-[var(--v-ink)] tabular-nums">
               <CountingNumber number={0} fromNumber={12} inView />
-              <span className="ml-2 font-jetbrains text-[11px] font-medium text-[var(--v-signal)]">
+              <span className="whitespace-nowrap font-jetbrains text-[11px] font-medium text-[var(--v-signal)]">
                 STRICT ABSTENTION
               </span>
             </div>
-            <p className="text-[13px] font-medium text-[var(--v-muted)] sm:mt-1.5">
+            <p className="text-right text-[13px] font-medium text-[var(--v-muted)]">
               Fabricated citations tolerated
             </p>
           </div>

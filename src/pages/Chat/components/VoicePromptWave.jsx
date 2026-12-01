@@ -31,7 +31,7 @@ export function VoicePromptWave({
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           className="overflow-hidden"
         >
-          <div className="mx-auto mb-2.5 flex max-w-4xl items-center justify-between gap-3 rounded-sm border border-border bg-background/95 px-3.5 py-2.5 shadow-xs backdrop-blur-xs">
+          <div className="mb-2.5 flex w-full items-center justify-between gap-3 rounded-xl border border-border bg-card px-3.5 py-2.5 shadow-xs">
             {/* Left: Studio REC indicator with live sonar rings */}
             <div className="flex shrink-0 items-center gap-2.5">
               {isRecording ? (

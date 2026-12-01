@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Loader2, PanelLeft } from "lucide-react";
+import { Loader2, PanelLeft, Plus } from "lucide-react";
 import { Alert, ConfirmDialog, useToast } from "../../components";
 import { WorkspaceHeader } from "../../components/layout/WorkspaceHeader";
 import { loadLibraryFiles } from "../../store/slices/librarySlice";
@@ -12,7 +12,6 @@ import {
   resetActiveChat,
 } from "../../store/slices/chatSlice";
 import { ChatSidebar } from "./components/ChatSidebar";
-import { SourceScopeBar } from "./components/SourceScopeBar";
 import { EmptyChatHero } from "./components/EmptyChatHero";
 import { ChatMessageItem } from "./components/ChatMessageItem";
 import { ChatComposer } from "./components/ChatComposer";
@@ -33,17 +32,20 @@ export default function ChatPage() {
   const [deletingThread, setDeletingThread] = useState(false);
 
   useEffect(() => {
-    document.title = "Academic Query Assistant · Verity";
+    document.title = "Academic Chat · Verity";
     dispatch(loadLibraryFiles());
     dispatch(loadFileChats({ scope: "all" }));
     dispatch(resetActiveChat());
   }, [dispatch]);
 
   const messages = activeChat?.messages || [];
+  const isEmpty = messages.length === 0 && !sending;
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages.length, sending]);
+    if (!isEmpty) {
+      bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [isEmpty, messages.length, sending]);
 
   function handleSelectThread(chatId) {
     setSidebarOpen(false);
@@ -81,7 +83,7 @@ export default function ChatPage() {
       toast({
         variant: "warning",
         title: "Choose a course file",
-        message: "Select an uploaded document above, or switch to Reliable Web Proofs.",
+        message: "Select an uploaded document in the prompt bar, or switch to Academic web.",
       });
       return;
     }
@@ -101,7 +103,7 @@ export default function ChatPage() {
       <WorkspaceHeader />
 
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
-        <div className="no-print hidden w-[290px] shrink-0 lg:block">
+        <div className="no-print hidden w-[256px] shrink-0 lg:block">
           <ChatSidebar
             threads={threads}
             activeChatId={activeChat?._id}
@@ -113,7 +115,7 @@ export default function ChatPage() {
 
         {sidebarOpen && (
           <div className="no-print fixed inset-0 z-40 flex lg:hidden">
-            <div className="w-[290px] max-w-[85vw]">
+            <div className="w-[272px] max-w-[85vw] bg-background">
               <ChatSidebar
                 threads={threads}
                 activeChatId={activeChat?._id}
@@ -136,52 +138,78 @@ export default function ChatPage() {
           tabIndex={-1}
           className="flex min-w-0 flex-1 flex-col focus:outline-none"
         >
-          <div className="no-print flex items-center gap-2 border-b border-border bg-card px-4 py-2 lg:hidden">
+          <div className="no-print flex items-center justify-between border-b border-border/70 px-4 py-2 lg:hidden">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-sm border border-border px-3 py-1.5 text-xs font-medium"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground"
             >
               <PanelLeft size={14} />
-              History ({threads.length})
+              History{threads.length > 0 ? ` (${threads.length})` : ""}
             </button>
+
+            {!isEmpty && (
+              <button
+                type="button"
+                onClick={handleNewInquiry}
+                className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground"
+              >
+                <Plus size={13} />
+                New
+              </button>
+            )}
           </div>
 
-          <SourceScopeBar
-            sourceMode={sourceMode}
-            onChangeSourceMode={setSourceMode}
-            readyFiles={readyFiles}
-            selectedFileId={selectedFileId}
-            onChangeSelectedFileId={setSelectedFileId}
-          />
-
-          <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8">
-            <div className="mx-auto max-w-4xl space-y-6">
-              {messages.length === 0 ? (
-                <EmptyChatHero onPickSample={handleSendQuestion} disabled={sending} />
-              ) : (
-                messages.map((msg, idx) => (
-                  <ChatMessageItem key={msg._id || idx} message={msg} />
-                ))
-              )}
-
-              {sending && (
-                <div className="flex items-center gap-2.5 rounded-sm border border-border bg-card px-4 py-3 text-xs text-muted-foreground">
-                  <Loader2 size={15} className="animate-spin text-primary" />
-                  Searching peer-reviewed journals, PubMed, Stack Exchange, and encyclopedic references for verified proofs…
-                </div>
-              )}
-
-              {error && <Alert variant="error">{error}</Alert>}
-              <div ref={bottomRef} />
+          {isEmpty ? (
+            <div className="flex-1 overflow-y-auto px-4 py-8 sm:px-8">
+              <div className="flex min-h-full flex-col justify-center">
+                <EmptyChatHero
+                  sending={sending}
+                  sourceMode={sourceMode}
+                  onChangeSourceMode={setSourceMode}
+                  readyFiles={readyFiles}
+                  selectedFileId={selectedFileId}
+                  onChangeSelectedFileId={setSelectedFileId}
+                  onSend={handleSendQuestion}
+                />
+                {error && (
+                  <div className="mx-auto mt-4 w-full max-w-2xl">
+                    <Alert variant="error">{error}</Alert>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+          ) : (
+            <>
+              <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8">
+                <div className="mx-auto max-w-3xl space-y-8">
+                  {messages.map((msg, idx) => (
+                    <ChatMessageItem key={msg._id || idx} message={msg} />
+                  ))}
 
-          <ChatComposer
-            sending={sending}
-            sourceMode={sourceMode}
-            onSend={handleSendQuestion}
-          />
+                  {sending && (
+                    <div className="flex items-center gap-2.5 py-2 text-xs text-muted-foreground">
+                      <Loader2 size={14} className="animate-spin text-primary" />
+                      <span>Searching verified sources and tracing citations…</span>
+                    </div>
+                  )}
+
+                  {error && <Alert variant="error">{error}</Alert>}
+                  <div ref={bottomRef} />
+                </div>
+              </div>
+
+              <ChatComposer
+                sending={sending}
+                sourceMode={sourceMode}
+                onChangeSourceMode={setSourceMode}
+                readyFiles={readyFiles}
+                selectedFileId={selectedFileId}
+                onChangeSelectedFileId={setSelectedFileId}
+                onSend={handleSendQuestion}
+              />
+            </>
+          )}
         </main>
       </div>
 

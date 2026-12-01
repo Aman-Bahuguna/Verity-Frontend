@@ -85,19 +85,18 @@ export function ProofSourceCard({ citation, index, defaultExpanded = false }) {
     (citation.page ? `Syllabus Page ${citation.page}` : "Verified Reference");
 
   return (
-    <article className="rounded-sm border border-border bg-card p-3.5 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary/45">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground">
+    <article className="rounded-xl border border-border/80 bg-card/80 p-3 transition-colors duration-150 hover:border-primary/40 hover:bg-card">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-1.5">
+          <span className="inline-flex size-4.5 shrink-0 items-center justify-center rounded-full bg-secondary font-mono text-[10px] font-medium text-foreground">
             {badgeNumber}
           </span>
           <span
-            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-medium ${meta.pillClasses}`}
+            className={`inline-flex truncate items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium ${meta.pillClasses}`}
           >
-            <Icon size={11} />
-            {citation.sourceLabel || meta.label}
+            <Icon size={10} className="shrink-0" />
+            <span className="truncate">{citation.sourceLabel || meta.label}</span>
           </span>
-          <span className="text-[10px] font-medium text-muted-foreground">{reliability}</span>
         </div>
 
         {safeHref && (
@@ -105,51 +104,53 @@ export function ProofSourceCard({ citation, index, defaultExpanded = false }) {
             href={safeHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
+            aria-label={`Open source: ${displayTitle}`}
+            className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-medium text-muted-foreground transition-colors hover:text-primary"
           >
-            Verify Source Proof
+            <span>Source</span>
             <ArrowUpRight size={12} />
           </a>
         )}
       </div>
 
-      <h4 className="mt-2 text-xs font-semibold leading-5 text-foreground">{displayTitle}</h4>
+      <h4 className="mt-1.5 line-clamp-2 text-xs font-medium leading-snug text-foreground">
+        {displayTitle}
+      </h4>
 
-      {(citation.author || citation.publishedYear || safeHref) && (
-        <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
-          {[
-            citation.author,
-            citation.publishedYear,
-            safeHref ? new URL(safeHref).hostname.replace(/^www\./, "") : null,
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-      )}
+      <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
+        {[
+          reliability,
+          citation.author,
+          citation.publishedYear,
+          safeHref ? new URL(safeHref).hostname.replace(/^www\./, "") : null,
+        ]
+          .filter(Boolean)
+          .join(" · ")}
+      </p>
 
       {citation.quote && (
-        <div className="mt-2.5">
+        <div className="mt-2">
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
             aria-expanded={expanded}
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-primary"
+            className="inline-flex items-center gap-1 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
           >
             <BookOpen size={11} />
-            {expanded ? "Hide picked passage" : "Show exact passage picked from source"}
+            {expanded ? "Hide passage" : "Read cited passage"}
             <ChevronDown
-              size={12}
+              size={11}
               className={`transition-transform ${expanded ? "rotate-180" : ""}`}
             />
           </button>
 
           {expanded && (
-            <blockquote className="mt-2 rounded-sm border-l-2 border-primary bg-background p-3 text-[11px] leading-5 text-muted-foreground">
+            <blockquote className="mt-2 rounded-lg border-l-2 border-primary bg-background p-2.5 text-[11px] leading-5 text-muted-foreground">
               <p className="whitespace-pre-wrap">{citation.quote}</p>
-              <div className="mt-2 flex justify-end">
+              <div className="mt-1.5 flex justify-end">
                 <CopyButton
                   value={`"${citation.quote}" — ${displayTitle}${safeHref ? ` (${safeHref})` : ""}`}
-                  label="Copy citation"
+                  label="Copy quote"
                   compact
                 />
               </div>
