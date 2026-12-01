@@ -108,14 +108,14 @@ export default function AdminPage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto max-w-[1440px] space-y-8 px-5 py-9 focus:outline-none sm:px-10 lg:px-14"
+        className="mx-auto max-w-[1440px] space-y-6 px-4 py-6 focus:outline-none sm:space-y-8 sm:px-10 sm:py-9 lg:px-14"
       >
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5 sm:pb-6">
           <div>
             <p className="text-[10px] font-medium tracking-[0.16em] uppercase text-primary">
               SERVER-VERIFIED GOVERNANCE
             </p>
-            <h1 className="mt-2 font-display text-4xl sm:text-5xl">Admin Monitoring Console</h1>
+            <h1 className="mt-2 font-display text-3xl sm:text-5xl">Admin Monitoring Console</h1>
           </div>
 
           <button

@@ -44,13 +44,13 @@ export function Dialog({
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
-      className={`fixed inset-0 m-auto max-h-[90svh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-sm border border-border bg-background p-0 text-foreground ${className}`}
+      className={`fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-lg overflow-y-auto rounded-sm border border-border bg-background p-0 text-foreground sm:w-[calc(100%-2rem)] ${className}`}
     >
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.22 }}
-        className="p-6 sm:p-9"
+        className="p-5 sm:p-9"
       >
         <div className="flex items-start justify-between gap-5">
           <h2

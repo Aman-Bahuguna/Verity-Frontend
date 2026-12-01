@@ -45,11 +45,11 @@ export function WorkspaceHeader() {
       </a>
 
       <header className="no-print sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-10 lg:px-14">
-          <div className="flex items-center gap-8">
-            <Link to="/" className="group inline-flex items-center gap-2.5" aria-label="Verity home">
-              <VerityBrandMark className="size-8 transition-transform duration-200 group-hover:scale-105" />
-              <span className="font-display text-[26px] leading-none tracking-[-0.02em] text-foreground">
+        <div className="mx-auto flex h-[60px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-[72px] sm:gap-4 sm:px-10 lg:px-14">
+          <div className="flex items-center gap-6 lg:gap-8">
+            <Link to="/" className="group inline-flex items-center gap-2" aria-label="Verity home">
+              <VerityBrandMark className="size-7 transition-transform duration-200 group-hover:scale-105 sm:size-8" />
+              <span className="font-display text-[24px] leading-none tracking-[-0.02em] text-foreground sm:text-[26px]">
                 Verity
               </span>
             </Link>

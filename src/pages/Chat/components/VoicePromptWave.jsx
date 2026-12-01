@@ -31,9 +31,9 @@ export function VoicePromptWave({
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           className="overflow-hidden"
         >
-          <div className="mb-2.5 flex w-full items-center justify-between gap-3 rounded-xl border border-border bg-card px-3.5 py-2.5 shadow-xs">
+          <div className="mb-2.5 flex w-full items-center justify-between gap-2 rounded-xl border border-border bg-card px-2.5 py-2 shadow-xs sm:gap-3 sm:px-3.5 sm:py-2.5">
             {/* Left: Studio REC indicator with live sonar rings */}
-            <div className="flex shrink-0 items-center gap-2.5">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
               {isRecording ? (
                 <div className="relative flex h-7 w-7 items-center justify-center">
                   {!reduceMotion && (
@@ -65,11 +65,11 @@ export function VoicePromptWave({
               )}
 
               <div className="leading-tight">
-                <p className="text-[11px] font-semibold tracking-wide text-foreground">
+                <p className="hidden text-[11px] font-semibold tracking-wide text-foreground sm:block">
                   {isRecording ? "Listening to prompt…" : "Transcribing via ML…"}
                 </p>
-                <p className="font-mono text-[10px] text-muted-foreground">
-                  {isRecording ? `REC ${formatDuration(elapsedSec)}` : "Converting speech to text"}
+                <p className="font-mono text-[10.5px] font-medium text-foreground sm:text-[10px] sm:font-normal sm:text-muted-foreground">
+                  {isRecording ? `REC ${formatDuration(elapsedSec)}` : "Transcribing…"}
                 </p>
               </div>
             </div>
@@ -77,12 +77,13 @@ export function VoicePromptWave({
             {/* Center: Live mirrored acoustic equalizer */}
             <div
               aria-hidden="true"
-              className="flex h-9 min-w-0 flex-1 items-center justify-center gap-[3px] px-2"
+              className="flex h-8 min-w-0 flex-1 items-center justify-center gap-[3px] overflow-hidden px-1 sm:h-9 sm:px-2"
             >
               {isRecording ? (
                 levels.map((lvl, idx) => {
                   const pct = reduceMotion ? 32 : Math.max(14, Math.min(100, Math.round(lvl * 100)));
                   const isHot = lvl > 0.55;
+                  const hideOnMobile = idx < 5 || idx >= levels.length - 5;
                   return (
                     <motion.span
                       key={idx}
@@ -93,7 +94,9 @@ export function VoicePromptWave({
                           ? "linear-gradient(180deg, var(--signal) 0%, var(--primary) 100%)"
                           : "linear-gradient(180deg, var(--primary) 0%, color-mix(in srgb, var(--primary) 45%, transparent) 100%)",
                       }}
-                      className="w-[3px] rounded-full opacity-90"
+                      className={`w-[3px] shrink-0 rounded-full opacity-90 ${
+                        hideOnMobile ? "hidden sm:block" : "block"
+                      }`}
                     />
                   );
                 })
@@ -116,7 +119,7 @@ export function VoicePromptWave({
                       }}
                     />
                   ))}
-                  <span className="ml-2 inline-flex items-center gap-1 text-[11px] font-medium text-primary">
+                  <span className="ml-1.5 hidden items-center gap-1 text-[11px] font-medium text-primary sm:inline-flex">
                     <Sparkles size={12} />
                     Refining transcript
                   </span>
@@ -139,10 +142,11 @@ export function VoicePromptWave({
                   type="button"
                   onClick={onStopAndTranscribe}
                   aria-label="Stop and transcribe voice prompt"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-signal px-3 py-1.5 text-[11px] font-semibold text-white shadow-xs transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                  className="inline-flex items-center gap-1 rounded-full bg-signal px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-xs transition-transform hover:scale-[1.02] active:scale-[0.98] sm:gap-1.5 sm:px-3"
                 >
                   <Check size={13} />
-                  Add Prompt
+                  <span className="sm:hidden">Done</span>
+                  <span className="hidden sm:inline">Add Prompt</span>
                 </button>
               </div>
             )}

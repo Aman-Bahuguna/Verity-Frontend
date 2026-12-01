@@ -14,11 +14,11 @@ export function FileCard({ file, onRetry, onRequestDelete }) {
   const savedPct = file.tokenStats?.savedPercent || 0;
 
   return (
-    <article className="flex flex-col justify-between rounded-sm border border-border bg-card p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/55 hover:shadow-[0_12px_30px_-16px_rgba(24,40,66,0.22)]">
-      <div>
+    <article className="flex flex-col justify-between rounded-sm border border-border bg-card p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/55 hover:shadow-[0_12px_30px_-16px_rgba(24,40,66,0.22)] sm:p-6">
+      <div className="min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <StatusBadge status={file.status} />
-          <div className="flex items-center gap-2 text-[10px] tracking-[0.1em] uppercase text-muted-foreground">
+          <div className="flex items-center gap-1.5 text-[10px] tracking-[0.1em] uppercase text-muted-foreground sm:gap-2">
             <span>{file.fileType}</span>
             <span>·</span>
             <span>{file.pageCount || 1} {file.pageCount === 1 ? "page" : "pages"}</span>
@@ -27,7 +27,7 @@ export function FileCard({ file, onRetry, onRequestDelete }) {
           </div>
         </div>
 
-        <h3 className="mt-5 font-display text-3xl leading-snug text-foreground">
+        <h3 className="mt-4 font-display text-2xl leading-snug break-words text-foreground sm:mt-5 sm:text-3xl">
           {file.subject || file.originalName}
         </h3>
 

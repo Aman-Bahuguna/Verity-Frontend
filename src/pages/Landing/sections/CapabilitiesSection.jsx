@@ -38,39 +38,39 @@ function InteractiveStudyCard() {
               ? { duration: 0 }
               : { type: "spring", stiffness: 260, damping: 24 }
           }
-          className="relative min-h-[156px] w-full preserve-3d"
+          className="relative grid min-h-[164px] w-full preserve-3d [grid-template-areas:'card']"
         >
           {/* Front */}
-          <div className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-xl border border-[var(--v-border-strong)] bg-[var(--v-bg)] p-4">
-            <div className="flex items-center justify-between font-jetbrains text-[10.5px] text-[var(--v-muted)]">
+          <div className="backface-hidden flex flex-col justify-between gap-3 rounded-xl border border-[var(--v-border-strong)] bg-[var(--v-bg)] p-4 [grid-area:card]">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-jetbrains text-[10px] text-[var(--v-muted)] sm:text-[10.5px]">
               <span>CARD 04 · THERMAL_PHYSICS.MD</span>
               <span className="inline-flex items-center gap-1.5 text-[var(--v-cobalt)]">
                 <RotateCw size={12} />
                 Flip card
               </span>
             </div>
-            <p className="font-editorial text-[21px] leading-snug text-[var(--v-ink)]">
+            <p className="font-editorial text-[20px] leading-snug text-[var(--v-ink)] sm:text-[21px]">
               Why does Boltzmann entropy increase in an isolated system?
             </p>
-            <span className="font-jetbrains text-[10.5px] text-[var(--v-muted)]">
+            <span className="font-jetbrains text-[10px] text-[var(--v-muted)] sm:text-[10.5px]">
               Cached in MongoDB · 0 quota used on revisit
             </span>
           </div>
 
           {/* Back */}
-          <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between rounded-xl border border-[var(--v-cobalt)]/45 bg-[var(--v-surface)] p-4">
-            <div className="flex items-center justify-between font-jetbrains text-[10.5px] text-[var(--v-cobalt)]">
+          <div className="backface-hidden rotate-y-180 flex flex-col justify-between gap-3 rounded-xl border border-[var(--v-cobalt)]/45 bg-[var(--v-surface)] p-4 [grid-area:card]">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-jetbrains text-[10px] text-[var(--v-cobalt)] sm:text-[10.5px]">
               <span>VERIFIED ANSWER · SLIDE 62</span>
               <span className="inline-flex items-center gap-1.5">
                 <RotateCw size={12} />
                 Question
               </span>
             </div>
-            <p className="text-[14px] leading-relaxed text-[var(--v-ink)]">
+            <p className="text-[13.5px] leading-relaxed text-[var(--v-ink)] sm:text-[14px]">
               Spontaneous processes evolve toward macrostates with higher
               microstate multiplicity W (S = k_B ln W), ensuring dS &gt;= 0.
             </p>
-            <span className="font-jetbrains text-[10.5px] text-[var(--v-emerald)]">
+            <span className="font-jetbrains text-[10px] text-[var(--v-emerald)] sm:text-[10.5px]">
               Provenance: Thermal Physics · Ch. 4, p. 62
             </span>
           </div>
@@ -115,16 +115,16 @@ export default function CapabilitiesSection() {
     <section
       ref={sectionRef}
       id="capabilities"
-      className="border-b border-[var(--v-border)] bg-[var(--v-bg)] py-20 sm:py-24"
+      className="scroll-mt-20 border-b border-[var(--v-border)] bg-[var(--v-bg)] py-14 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Heading */}
-        <div className="flex flex-col justify-between gap-6 pb-12 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-4 pb-8 sm:gap-6 sm:pb-12 lg:flex-row lg:items-end">
           <div>
             <span className="font-jetbrains text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--v-signal)]">
               The Observatory Architecture
             </span>
-            <h2 className="mt-3 font-editorial text-[clamp(2.35rem,4.4vw,3.6rem)] leading-[1.04] tracking-[-0.02em] text-[var(--v-ink)]">
+            <h2 className="mt-2.5 font-editorial text-[clamp(2.15rem,4.4vw,3.6rem)] leading-[1.04] tracking-[-0.02em] text-[var(--v-ink)] sm:mt-3">
               Built for serious coursework,
               <br className="hidden sm:inline" /> not casual guesswork.
             </h2>
@@ -138,17 +138,17 @@ export default function CapabilitiesSection() {
         {/* Asymmetric 12-Column Bento */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           {/* Cell 1 (7-col): Study Cards + Markdown Indexing */}
-          <div className="bento-cell flex flex-col justify-between rounded-2xl border border-[var(--v-border-strong)] bg-[var(--v-elevated)] p-6 sm:p-7 lg:col-span-7">
+          <div className="bento-cell flex flex-col justify-between rounded-2xl border border-[var(--v-border-strong)] bg-[var(--v-elevated)] p-5 sm:p-7 lg:col-span-7">
             <div>
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-jetbrains text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--v-cobalt)]">
                   Token-Optimized .MD Indexing
                 </span>
-                <span className="rounded-full border border-[var(--v-border)] bg-[var(--v-surface)] px-2.5 py-0.5 font-jetbrains text-[10.5px] text-[var(--v-muted)]">
+                <span className="rounded-full border border-[var(--v-border)] bg-[var(--v-surface)] px-2.5 py-0.5 font-jetbrains text-[10px] text-[var(--v-muted)] sm:text-[10.5px]">
                   PDF · PPTX · DOCX · TXT
                 </span>
               </div>
-              <h3 className="mt-3 font-editorial text-[28px] leading-[1.12] text-[var(--v-ink)]">
+              <h3 className="mt-3 font-editorial text-[25px] leading-[1.12] text-[var(--v-ink)] sm:text-[28px]">
                 Your syllabus, distilled into instant study cards.
               </h3>
               <p className="mt-2.5 max-w-[54ch] text-[14.5px] leading-[1.68] text-[var(--v-muted)]">

@@ -54,26 +54,29 @@ export default function AuthLayout() {
       return
     }
     setTransitioning(true)
+    const isDesktop = window.innerWidth >= 1024
     const timeline = gsap.timeline({ onComplete: finish })
-    timeline.fromTo(
-      words,
-      { yPercent: 112, rotation: 2 },
-      {
-        yPercent: 0,
-        rotation: 0,
-        duration: 0.75,
-        stagger: 0.055,
-        ease: "power3.out",
-      },
-      0,
-    )
-    if (digit)
+    if (isDesktop) {
       timeline.fromTo(
-        digit,
-        { yPercent: isSignIn ? 110 : -110 },
-        { yPercent: 0, duration: 0.8, ease: "power3.inOut" },
+        words,
+        { yPercent: 112, rotation: 2 },
+        {
+          yPercent: 0,
+          rotation: 0,
+          duration: 0.75,
+          stagger: 0.055,
+          ease: "power3.out",
+        },
         0,
       )
+      if (digit)
+        timeline.fromTo(
+          digit,
+          { yPercent: isSignIn ? 110 : -110 },
+          { yPercent: 0, duration: 0.8, ease: "power3.inOut" },
+          0,
+        )
+    }
     timeline
       .fromTo(
         headings,
@@ -81,11 +84,11 @@ export default function AuthLayout() {
         {
           autoAlpha: 1,
           y: 0,
-          duration: 0.6,
-          stagger: 0.08,
+          duration: isDesktop ? 0.6 : 0.42,
+          stagger: 0.06,
           ease: "power2.out",
         },
-        0.18,
+        isDesktop ? 0.18 : 0.02,
       )
       .fromTo(
         fields,
@@ -93,17 +96,17 @@ export default function AuthLayout() {
         {
           autoAlpha: 1,
           y: 0,
-          duration: 0.55,
-          stagger: 0.08,
+          duration: isDesktop ? 0.55 : 0.38,
+          stagger: 0.06,
           ease: "power2.out",
         },
-        0.3,
+        isDesktop ? 0.3 : 0.1,
       )
       .fromTo(
         lines,
         { scaleX: 0, transformOrigin: "left" },
-        { scaleX: 1, duration: 0.65, stagger: 0.07, ease: "power2.inOut" },
-        0.38,
+        { scaleX: 1, duration: isDesktop ? 0.65 : 0.45, stagger: 0.05, ease: "power2.inOut" },
+        isDesktop ? 0.38 : 0.16,
       )
       .fromTo(
         support,
@@ -111,13 +114,13 @@ export default function AuthLayout() {
         {
           autoAlpha: 1,
           y: 0,
-          duration: 0.5,
+          duration: isDesktop ? 0.5 : 0.36,
           stagger: 0.04,
           ease: "power2.out",
         },
-        0.7,
+        isDesktop ? 0.7 : 0.28,
       )
-    if (ink) {
+    if (ink && isDesktop) {
       const length = typeof ink.getTotalLength === "function" ? ink.getTotalLength() : 340
       timeline.fromTo(
         ink,
@@ -151,7 +154,7 @@ export default function AuthLayout() {
   return (
     <div
       ref={root}
-      className="flex min-h-svh flex-col overflow-x-clip bg-background px-6 text-foreground sm:px-12 xl:px-16"
+      className="flex min-h-svh flex-col overflow-x-clip bg-background px-4 text-foreground sm:px-12 xl:px-16"
     >
       <a
         href="#account-form"
@@ -159,18 +162,18 @@ export default function AuthLayout() {
       >
         Skip to account form
       </a>
-      <header className="mx-auto flex w-full max-w-[1360px] items-center justify-between gap-4 border-b border-border py-6 lg:py-8">
+      <header className="mx-auto flex w-full max-w-[1360px] items-center justify-between gap-3 border-b border-border py-4 sm:gap-4 sm:py-6 lg:py-8">
         <Link
           to="/"
           aria-label="Verity home"
-          className="group inline-flex items-center gap-2.5"
+          className="group inline-flex items-center gap-2"
         >
-          <VerityBrandMark className="size-8 transition-transform duration-200 group-hover:scale-105" />
-          <span className="font-display text-[28px] leading-none tracking-[-0.02em]">
+          <VerityBrandMark className="size-7 transition-transform duration-200 group-hover:scale-105 sm:size-8" />
+          <span className="font-display text-[25px] leading-none tracking-[-0.02em] sm:text-[28px]">
             Verity
           </span>
         </Link>
-        <div className="flex items-center gap-5 sm:gap-9">
+        <div className="flex items-center gap-3.5 sm:gap-9">
           <Link
             to="/"
             className="group hidden items-center gap-2 text-[11px] text-muted-foreground transition-colors hover:text-primary md:flex"
@@ -183,7 +186,7 @@ export default function AuthLayout() {
           </Link>
           <nav
             aria-label="Account pages"
-            className="flex gap-5 text-[11px] sm:gap-6"
+            className="flex gap-4 text-[11px] sm:gap-6"
           >
             {[
               { path: "/sign-up", label: "Sign up" },
@@ -220,7 +223,7 @@ export default function AuthLayout() {
         </div>
       </header>
 
-      <main className="mx-auto grid w-full max-w-[1200px] flex-1 gap-12 py-10 sm:py-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:py-14 xl:gap-28">
+      <main className="mx-auto grid w-full max-w-[1200px] flex-1 gap-8 py-7 sm:gap-12 sm:py-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:py-14 xl:gap-28">
         <aside
           aria-label="The Verity notebook"
           className="relative hidden flex-col justify-between lg:flex"

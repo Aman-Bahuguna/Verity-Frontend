@@ -115,7 +115,7 @@ export default function Landing() {
     <AnimateUIProvider tempo={1}>
       <div
         ref={root}
-        className="verity-landing min-h-svh antialiased selection:bg-[var(--v-cobalt)] selection:text-[var(--v-cobalt-fg)]"
+        className="verity-landing min-h-svh overflow-x-clip antialiased selection:bg-[var(--v-cobalt)] selection:text-[var(--v-cobalt-fg)]"
       >
         <a
           href="#main-content"

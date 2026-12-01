@@ -28,7 +28,7 @@ export function ToastProvider({ children }) {
       {children}
       <section
         aria-label="Notifications"
-        className="pointer-events-none fixed bottom-5 right-5 z-[100] flex w-[calc(100%-2.5rem)] max-w-sm flex-col gap-3"
+        className="pointer-events-none fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[100] flex max-w-sm flex-col gap-3 sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[calc(100%-2.5rem)]"
       >
         <AnimatePresence initial={false}>
           {items.map((item) => (

@@ -34,17 +34,17 @@ export function DoubtChatPanel({
 
   const starterPrompts = activeTopic
     ? [
-        `Explain the main idea of ${activeTopic.name} in simple words.`,
-        `What are the key terms on pages ${activeTopic.startPage}–${activeTopic.endPage}?`,
-      ]
+      `Explain the main idea of ${activeTopic.name} in simple words.`,
+      `What are the key terms on pages ${activeTopic.startPage}–${activeTopic.endPage}?`,
+    ]
     : [`What is the main purpose of ${file.subject || "this material"}?`];
 
   return (
     <section
       aria-label="Grounded doubt chat"
-      className="flex h-[620px] flex-col rounded-sm border border-border bg-card"
+      className="flex h-[min(540px,72dvh)] flex-col rounded-sm border border-border bg-card lg:h-[620px]"
     >
-      <div className="flex items-center justify-between gap-2 border-b border-border px-5 py-4">
+      <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3.5 sm:px-5 sm:py-4">
         <div className="min-w-0 flex-1">
           <p className="text-[10px] font-medium tracking-[0.14em] uppercase text-muted-foreground">
             GROUNDED DOUBT DESK
@@ -57,7 +57,7 @@ export function DoubtChatPanel({
                 onChange={(e) => {
                   if (e.target.value) onSelectThread(e.target.value);
                 }}
-                className="max-w-[220px] truncate rounded-sm border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground focus:border-primary focus:outline-none"
+                className="max-w-[180px] truncate rounded-sm border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground focus:border-primary focus:outline-none sm:max-w-[220px]"
               >
                 {!activeChat && <option value="">Select conversation…</option>}
                 {threads.map((t) => (
@@ -95,20 +95,20 @@ export function DoubtChatPanel({
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-b border-border bg-background/60 px-5 py-2 text-[11px]">
+      <div className="flex flex-wrap items-center justify-between gap-1 border-b border-border bg-background/60 px-4 py-2 text-[11px] sm:px-5">
         <span className="text-muted-foreground">Evidence scope:</span>
         <button
           type="button"
           onClick={() => setIncludeWebProofs((v) => !v)}
-          className="font-medium text-primary underline decoration-primary/35 underline-offset-4"
+          className="text-left font-medium text-primary underline decoration-primary/35 underline-offset-4"
         >
           {includeWebProofs
-            ? "File + Reliable Web (Journals · PubMed · Stack Exchange)"
+            ? "File + Reliable Web (Journals · PubMed · SE)"
             : "Strict Uploaded File Only"}
         </button>
       </div>
 
-      <div className="flex-1 space-y-4 overflow-y-auto p-5">
+      <div className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-5">
         {messages.length === 0 ? (
           <div className="space-y-4 py-4">
             <p className="text-xs leading-6 text-muted-foreground">
@@ -138,11 +138,10 @@ export function DoubtChatPanel({
                 className={`flex flex-col ${isUser ? "items-end" : "items-start"}`}
               >
                 <div
-                  className={`max-w-[90%] rounded-sm px-4 py-3 text-xs leading-6 ${
-                    isUser
+                  className={`max-w-[90%] rounded-sm px-4 py-3 text-xs leading-6 ${isUser
                       ? "bg-primary text-primary-foreground"
                       : "border-l-2 border-primary bg-secondary/70 text-foreground"
-                  }`}
+                    }`}
                 >
                   <p className="whitespace-pre-wrap">{msg.text}</p>
                   {!isUser && (

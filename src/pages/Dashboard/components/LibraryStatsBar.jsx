@@ -50,15 +50,19 @@ export function LibraryStatsBar({ files }) {
       {stats.map((item) => {
         const Icon = item.icon;
         return (
-          <div key={item.label} className="flex flex-col justify-between bg-card p-5 sm:p-6">
-            <div className="flex items-center justify-between gap-2 text-muted-foreground">
-              <span className="text-[10px] font-medium tracking-[0.14em]">{item.label}</span>
-              <Icon size={15} className="text-primary" />
+          <div key={item.label} className="flex flex-col justify-between bg-card p-4 sm:p-6">
+            <div className="flex items-start justify-between gap-1.5 text-muted-foreground sm:items-center sm:gap-2">
+              <span className="text-[9.5px] font-medium tracking-[0.1em] leading-tight sm:text-[10px] sm:tracking-[0.14em]">
+                {item.label}
+              </span>
+              <Icon size={14} className="shrink-0 text-primary sm:size-[15px]" />
             </div>
-            <p className="mt-4 font-display text-4xl leading-none tabular-nums text-foreground sm:text-[42px]">
+            <p className="mt-3 font-display text-3xl leading-none tabular-nums text-foreground sm:mt-4 sm:text-[42px]">
               {item.value}
             </p>
-            <p className="mt-2 text-xs text-muted-foreground">{item.sub}</p>
+            <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground sm:mt-2 sm:text-xs">
+              {item.sub}
+            </p>
           </div>
         );
       })}

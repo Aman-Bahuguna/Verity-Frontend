@@ -91,21 +91,21 @@ export default function DashboardPage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto max-w-[1440px] space-y-9 px-5 py-9 focus:outline-none sm:px-10 lg:px-14"
+        className="mx-auto max-w-[1440px] space-y-6 px-4 py-6 focus:outline-none sm:space-y-9 sm:px-10 sm:py-9 lg:px-14"
       >
-        <section className="flex flex-col justify-between gap-4 border-b border-border pb-7 md:flex-row md:items-end">
+        <section className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:pb-7 md:flex-row md:items-end">
           <div>
             <p className="text-[10px] font-medium tracking-[0.16em] uppercase text-muted-foreground">
               THE VERITY STUDY LIBRARY
             </p>
-            <h1 className="mt-3 font-display text-[clamp(2.4rem,4vw,3.6rem)] leading-[1.05]">
+            <h1 className="mt-2 font-display text-[clamp(2.15rem,4vw,3.6rem)] leading-[1.05] sm:mt-3">
               Welcome, {user?.name?.split(" ")[0] || "Scholar"}.
             </h1>
           </div>
-          <div className="flex flex-col items-start gap-3 md:items-end">
+          <div className="flex flex-col items-stretch gap-3 sm:items-start md:items-end">
             <Link
               to="/chat"
-              className="group inline-flex items-center gap-2.5 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-foreground"
+              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-5 py-3 text-xs font-medium text-primary-foreground transition-colors hover:bg-foreground sm:py-2.5"
             >
               <MessageSquareText size={14} />
               Open Academic Proof Chat

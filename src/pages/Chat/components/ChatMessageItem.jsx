@@ -24,7 +24,7 @@ function FormattedAcademicText({ text }) {
         const trimmed = seg.trim();
         if (!trimmed) return null;
         return (
-          <p key={idx} className="whitespace-pre-wrap">
+          <p key={idx} className="whitespace-pre-wrap break-words">
             {trimmed}
           </p>
         );
@@ -39,8 +39,8 @@ export function ChatMessageItem({ message }) {
   if (isUser) {
     return (
       <div className="flex justify-end">
-        <div className="max-w-xl rounded-2xl border border-border/70 bg-secondary px-4 py-2.5 text-sm leading-relaxed text-foreground">
-          <p className="whitespace-pre-wrap">{message.text}</p>
+        <div className="max-w-[88%] rounded-2xl border border-border/70 bg-secondary px-4 py-2.5 text-sm leading-relaxed text-foreground sm:max-w-xl">
+          <p className="whitespace-pre-wrap break-words">{message.text}</p>
         </div>
       </div>
     );

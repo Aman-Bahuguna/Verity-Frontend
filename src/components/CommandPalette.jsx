@@ -213,20 +213,20 @@ export function CommandPalette() {
 
     entries.push(
       {
-        id: "sec-features",
+        id: "sec-pipeline",
         group: "Verity Overview",
-        title: "Why Verity",
-        subtitle: "Verified provenance, multi-stream support, zero guesswork",
+        title: "Verification Pipeline",
+        subtitle: "Three-stage retrieval, cross-check, and citation gate",
         icon: Compass,
-        action: () => jumpToSection("features"),
+        action: () => jumpToSection("pipeline"),
       },
       {
-        id: "sec-how",
+        id: "sec-capabilities",
         group: "Verity Overview",
-        title: "How It Works",
-        subtitle: "Three steps from syllabus upload to cited proofs",
+        title: "Observatory Architecture",
+        subtitle: "Verified provenance, 9 academic streams, zero guesswork",
         icon: Compass,
-        action: () => jumpToSection("how-it-works"),
+        action: () => jumpToSection("capabilities"),
       },
       {
         id: "sec-faq",
@@ -274,7 +274,7 @@ export function CommandPalette() {
       onClick={(e) => {
         if (e.target === e.currentTarget) closePalette();
       }}
-      className="no-print fixed inset-0 m-auto mt-[10svh] max-h-[76svh] w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-sm border border-border bg-card p-0 text-foreground shadow-2xl"
+      className="no-print fixed inset-0 m-auto mt-[4dvh] max-h-[86dvh] w-[calc(100%-1.5rem)] max-w-xl overflow-hidden rounded-sm border border-border bg-card p-0 text-foreground shadow-2xl sm:mt-[10svh] sm:max-h-[76svh] sm:w-[calc(100%-2rem)]"
     >
       <div className="flex items-center gap-3 border-b border-border px-4 py-3.5">
         <Search size={16} className="shrink-0 text-primary" aria-hidden="true" />
@@ -367,7 +367,7 @@ export function CommandPalette() {
         )}
       </div>
 
-      <div className="flex items-center justify-between border-t border-border bg-background/70 px-4 py-2 text-[10px] text-muted-foreground">
+      <div className="hidden items-center justify-between border-t border-border bg-background/70 px-4 py-2 text-[10px] text-muted-foreground sm:flex">
         <span>Use ↑↓ to navigate · Enter to open</span>
         <span>Shortcut: ⌘K / Ctrl+K</span>
       </div>

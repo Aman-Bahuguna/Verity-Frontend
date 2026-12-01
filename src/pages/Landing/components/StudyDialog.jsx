@@ -72,13 +72,13 @@ export default function StudyDialog({ onClose }) {
       onClick={(event) => {
         if (event.target === dialog.current) onClose()
       }}
-      className="verity-landing fixed inset-0 m-auto max-h-[90svh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl border border-[var(--v-border-strong)] bg-[var(--v-elevated)] p-0 text-[var(--v-ink)] shadow-2xl"
+      className="verity-landing fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-2xl overflow-y-auto rounded-2xl border border-[var(--v-border-strong)] bg-[var(--v-elevated)] p-0 text-[var(--v-ink)] shadow-2xl sm:w-[calc(100%-2rem)]"
     >
       <motion.div
         initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={motionSpring.dialog}
-        className="p-6 sm:p-8"
+        className="p-4 sm:p-8"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -156,11 +156,11 @@ export default function StudyDialog({ onClose }) {
                 transition={{ duration: 0.22 }}
                 className="mt-5"
               >
-                <p className="ml-6 rounded-xl border border-[var(--v-border)] bg-[var(--v-surface)] px-4 py-3 text-[13px] font-medium text-[var(--v-ink)]">
+                <p className="ml-2 rounded-xl border border-[var(--v-border)] bg-[var(--v-surface)] px-3.5 py-2.5 text-[13px] font-medium text-[var(--v-ink)] sm:ml-6 sm:px-4 sm:py-3">
                   {asked}
                 </p>
 
-                <div className="mt-3 border-l-2 border-[var(--v-cobalt)] py-1.5 pl-4">
+                <div className="mt-3 border-l-2 border-[var(--v-cobalt)] py-1.5 pl-3.5 sm:pl-4">
                   <p className="text-[13.5px] leading-[1.7] text-[var(--v-ink-soft)]">
                     {answer}
                   </p>
@@ -170,24 +170,24 @@ export default function StudyDialog({ onClose }) {
                       type="button"
                       onClick={() => setCitation((c) => !c)}
                       aria-expanded={citation}
-                      className="mt-3 inline-flex items-center gap-2 font-jetbrains text-[11.5px] font-medium text-[var(--v-cobalt)] underline underline-offset-4"
+                      className="mt-3 inline-flex flex-wrap items-center gap-1.5 text-left font-jetbrains text-[11px] font-medium text-[var(--v-cobalt)] underline underline-offset-4 sm:gap-2 sm:text-[11.5px]"
                     >
-                      <BookOpen size={13} />
+                      <BookOpen size={13} className="shrink-0" />
                       <span>Picked from: {matchedSample.citationLabel}</span>
                       <ChevronDown
                         size={13}
-                        className={`transition-transform duration-200 ${citation ? "rotate-180" : ""
+                        className={`shrink-0 transition-transform duration-200 ${citation ? "rotate-180" : ""
                           }`}
                       />
                     </button>
                   )}
 
                   {citation && matchedSample && (
-                    <div className="mt-3 rounded-xl border border-[var(--v-border)] bg-[var(--v-bg)] p-4">
+                    <div className="mt-3 rounded-xl border border-[var(--v-border)] bg-[var(--v-bg)] p-3.5 sm:p-4">
                       <span className="font-jetbrains text-[10px] uppercase tracking-[0.12em] text-[var(--v-emerald)]">
                         Exact Source Excerpt
                       </span>
-                      <p className="mt-1.5 font-editorial text-[19px] leading-relaxed text-[var(--v-ink)]">
+                      <p className="mt-1.5 font-editorial text-[18px] leading-relaxed text-[var(--v-ink)] sm:text-[19px]">
                         “{matchedSample.excerpt}”
                       </p>
                     </div>
@@ -224,7 +224,7 @@ export default function StudyDialog({ onClose }) {
         </form>
 
         {/* Bottom CTA */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--v-border)] pt-5">
+        <div className="mt-6 flex flex-col items-stretch justify-between gap-3 border-t border-[var(--v-border)] pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
           <p className="text-xs text-[var(--v-muted)]">
             Ready to ask real questions across any subject with live source
             proofs?
@@ -232,7 +232,7 @@ export default function StudyDialog({ onClose }) {
           <Link
             to={user ? "/chat" : "/sign-up"}
             onClick={onClose}
-            className="inline-flex items-center gap-2 rounded-xl bg-[var(--v-ink)] px-5 py-2.5 text-xs font-semibold text-[var(--v-bg)] transition-opacity hover:opacity-90"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--v-ink)] px-5 py-3 text-xs font-semibold text-[var(--v-bg)] transition-opacity hover:opacity-90 sm:w-auto sm:py-2.5"
           >
             <span>
               {user ? "Open Live Academic Chat" : "Start Free with Live Proofs"}

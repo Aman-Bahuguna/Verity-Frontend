@@ -43,57 +43,65 @@ export default function CitationAstrolabe() {
     () => {
       if (reduce || !containerRef.current || !stackRef.current) return
 
-      const rotX = gsap.quickTo(stackRef.current, "rotationX", {
-        duration: 0.55,
-        ease: "power3.out",
-      })
-      const rotY = gsap.quickTo(stackRef.current, "rotationY", {
-        duration: 0.55,
-        ease: "power3.out",
+      const mm = gsap.matchMedia()
+      mm.add("(hover: hover) and (pointer: fine)", () => {
+        gsap.set(stackRef.current, { rotationX: 16, rotationY: -14 })
+        const rotX = gsap.quickTo(stackRef.current, "rotationX", {
+          duration: 0.55,
+          ease: "power3.out",
+        })
+        const rotY = gsap.quickTo(stackRef.current, "rotationY", {
+          duration: 0.55,
+          ease: "power3.out",
+        })
+
+        const el = containerRef.current
+        const onMove = (e) => {
+          const rect = el.getBoundingClientRect()
+          const nx = (e.clientX - rect.left) / rect.width - 0.5
+          const ny = (e.clientY - rect.top) / rect.height - 0.5
+          rotY(-14 + nx * 18)
+          rotX(16 - ny * 14)
+        }
+        const onLeave = () => {
+          rotY(-14)
+          rotX(16)
+        }
+
+        el.addEventListener("mousemove", onMove)
+        el.addEventListener("mouseleave", onLeave)
+        return () => {
+          el.removeEventListener("mousemove", onMove)
+          el.removeEventListener("mouseleave", onLeave)
+        }
       })
 
-      const el = containerRef.current
-      const onMove = (e) => {
-        const rect = el.getBoundingClientRect()
-        const nx = (e.clientX - rect.left) / rect.width - 0.5
-        const ny = (e.clientY - rect.top) / rect.height - 0.5
-        rotY(-14 + nx * 18)
-        rotX(16 - ny * 14)
-      }
-      const onLeave = () => {
-        rotY(-14)
-        rotX(16)
-      }
-
-      el.addEventListener("mousemove", onMove)
-      el.addEventListener("mouseleave", onLeave)
-      return () => {
-        el.removeEventListener("mousemove", onMove)
-        el.removeEventListener("mouseleave", onLeave)
-      }
+      mm.add("(hover: none), (pointer: coarse)", () => {
+        gsap.set(stackRef.current, { rotationX: 8, rotationY: -6 })
+      })
     },
     { scope: containerRef, dependencies: [reduce] },
   )
 
   const layerOffset = (idx) => {
-    const baseZ = (idx - 1) * 48
+    const baseZ = (idx - 1) * 38
     const isFocused = focusedLayer === idx
     const isEnabled = mode.activeLayers.includes(idx)
     return {
-      z: isFocused ? baseZ + 22 : baseZ,
-      y: (1 - idx) * 26 + (isFocused ? -8 : 0),
+      z: isFocused ? baseZ + 20 : baseZ,
+      y: (1 - idx) * 22 + (isFocused ? -6 : 0),
       opacity: isEnabled ? 1 : 0.28,
-      scale: isFocused ? 1.03 : 0.98,
+      scale: isFocused ? 1.02 : 0.96,
     }
   }
 
   return (
     <div
       ref={containerRef}
-      className="relative flex flex-col items-center justify-center py-4"
+      className="relative flex w-full flex-col items-center justify-center py-2 sm:py-4"
     >
       {/* Scope Switcher */}
-      <div className="relative z-20 mb-8 inline-flex items-center gap-1 rounded-full border border-[var(--v-border-strong)] bg-[var(--v-elevated)]/90 p-1 backdrop-blur-md">
+      <div className="relative z-20 mb-5 inline-flex max-w-full flex-wrap items-center justify-center gap-1 rounded-full border border-[var(--v-border-strong)] bg-[var(--v-elevated)]/90 p-1 backdrop-blur-md sm:mb-8">
         {MODES.map((m) => {
           const active = modeId === m.id
           return (
@@ -101,7 +109,7 @@ export default function CitationAstrolabe() {
               key={m.id}
               type="button"
               onClick={() => setModeId(m.id)}
-              className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+              className={`relative rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:px-3.5 ${
                 active
                   ? "text-[var(--v-bg)]"
                   : "text-[var(--v-muted)] hover:text-[var(--v-ink)]"
@@ -122,39 +130,44 @@ export default function CitationAstrolabe() {
 
       {/* 3D Isometric Document Stack */}
       <div
-        className="relative flex h-[320px] w-full max-w-[410px] items-center justify-center sm:h-[340px]"
+        className="relative flex h-[276px] w-full max-w-[410px] items-center justify-center sm:h-[340px]"
         style={{ perspective: "1200px" }}
       >
         <div
           ref={stackRef}
-          className="relative flex h-[224px] w-[308px] items-center justify-center sm:w-[344px]"
+          className="relative flex h-[212px] w-[min(288px,82vw)] items-center justify-center sm:h-[224px] sm:w-[344px]"
           style={{
             transformStyle: "preserve-3d",
-            transform: "rotateX(16deg) rotateY(-14deg)",
+            transform: "rotateX(8deg) rotateY(-6deg)",
           }}
         >
           {/* Layer 0 (Back): Uploaded Course PDF */}
           <motion.button
             type="button"
             onClick={() => setFocusedLayer(0)}
-            onMouseEnter={() => setFocusedLayer(0)}
+            onPointerEnter={(e) => {
+              if (e.pointerType === "mouse") setFocusedLayer(0)
+            }}
             animate={reduce ? undefined : layerOffset(0)}
             transition={motionSpring.dialog}
-            style={{ transformStyle: "preserve-3d" }}
-            className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-[var(--v-border-strong)] bg-[var(--v-elevated)]/95 p-5 text-left shadow-[0_24px_50px_-24px_rgba(15,20,25,0.28)] backdrop-blur-md"
+            style={{
+              transformStyle: "preserve-3d",
+              zIndex: focusedLayer === 0 ? 30 : 10,
+            }}
+            className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-[var(--v-border-strong)] bg-[var(--v-elevated)]/95 p-4 text-left shadow-[0_24px_50px_-24px_rgba(15,20,25,0.28)] backdrop-blur-md sm:p-5"
           >
-            <div className="flex items-center justify-between text-[11px] text-[var(--v-muted)]">
+            <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--v-muted)]">
               <span className="truncate font-medium text-[var(--v-ink)]">
                 Cardiovascular_Physiology.pdf
               </span>
               <span className="shrink-0 font-jetbrains text-[10.5px]">p. 114</span>
             </div>
 
-            <p className="border-l-2 border-[var(--v-signal)] pl-3 text-[12.5px] leading-relaxed text-[var(--v-ink)]/90">
+            <p className="border-l-2 border-[var(--v-signal)] pl-3 text-[12px] leading-relaxed text-[var(--v-ink)]/90 sm:text-[12.5px]">
               “Stroke volume rises in direct proportion to end-diastolic ventricular filling volume.”
             </p>
 
-            <div className="flex items-center justify-between border-t border-[var(--v-border)] pt-2.5 text-[11px] text-[var(--v-muted)]">
+            <div className="flex items-center justify-between border-t border-[var(--v-border)] pt-2 text-[11px] text-[var(--v-muted)] sm:pt-2.5">
               <span>Lecture 07 · Guyton Ch. 9</span>
               <span className="font-jetbrains text-[10.5px] font-semibold text-[var(--v-signal)]">
                 [1]
@@ -166,24 +179,29 @@ export default function CitationAstrolabe() {
           <motion.button
             type="button"
             onClick={() => setFocusedLayer(1)}
-            onMouseEnter={() => setFocusedLayer(1)}
+            onPointerEnter={(e) => {
+              if (e.pointerType === "mouse") setFocusedLayer(1)
+            }}
             animate={reduce ? undefined : layerOffset(1)}
             transition={motionSpring.dialog}
-            style={{ transformStyle: "preserve-3d" }}
-            className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-[var(--v-border-strong)] bg-[var(--v-surface)]/95 p-5 text-left shadow-[0_24px_50px_-24px_rgba(15,20,25,0.28)] backdrop-blur-md"
+            style={{
+              transformStyle: "preserve-3d",
+              zIndex: focusedLayer === 1 ? 30 : 20,
+            }}
+            className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-[var(--v-border-strong)] bg-[var(--v-surface)]/95 p-4 text-left shadow-[0_24px_50px_-24px_rgba(15,20,25,0.28)] backdrop-blur-md sm:p-5"
           >
-            <div className="flex items-center justify-between text-[11px] text-[var(--v-muted)]">
-              <span className="font-medium text-[var(--v-ink)]">Circulation Research</span>
-              <span className="font-jetbrains text-[10.5px]">Vol. 35 · 1974</span>
+            <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--v-muted)]">
+              <span className="truncate font-medium text-[var(--v-ink)]">Circulation Research</span>
+              <span className="shrink-0 font-jetbrains text-[10.5px]">Vol. 35 · 1974</span>
             </div>
 
-            <p className="border-l-2 border-[var(--v-cobalt)] pl-3 text-[12.5px] leading-relaxed text-[var(--v-ink)]/90">
+            <p className="border-l-2 border-[var(--v-cobalt)] pl-3 text-[12px] leading-relaxed text-[var(--v-ink)]/90 sm:text-[12.5px]">
               “Sarcomere stretch from 1.8 to 2.2 μm increases troponin C affinity for Ca²⁺.”
             </p>
 
-            <div className="flex items-center justify-between border-t border-[var(--v-border)] pt-2.5 text-[11px] text-[var(--v-muted)]">
-              <span className="font-jetbrains text-[10px]">doi:10.1161/01.res.35</span>
-              <span className="font-jetbrains text-[10.5px] font-semibold text-[var(--v-cobalt)]">
+            <div className="flex items-center justify-between border-t border-[var(--v-border)] pt-2 text-[11px] text-[var(--v-muted)] sm:pt-2.5">
+              <span className="truncate font-jetbrains text-[10px]">doi:10.1161/01.res.35</span>
+              <span className="shrink-0 font-jetbrains text-[10.5px] font-semibold text-[var(--v-cobalt)]">
                 [2]
               </span>
             </div>
@@ -193,23 +211,28 @@ export default function CitationAstrolabe() {
           <motion.button
             type="button"
             onClick={() => setFocusedLayer(2)}
-            onMouseEnter={() => setFocusedLayer(2)}
+            onPointerEnter={(e) => {
+              if (e.pointerType === "mouse") setFocusedLayer(2)
+            }}
             animate={reduce ? undefined : layerOffset(2)}
             transition={motionSpring.dialog}
-            style={{ transformStyle: "preserve-3d" }}
-            className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-white/14 bg-[var(--v-invert-bg)] p-5 text-left text-white shadow-[0_32px_64px_-22px_rgba(15,20,25,0.55)]"
+            style={{
+              transformStyle: "preserve-3d",
+              zIndex: focusedLayer === 2 ? 30 : 25,
+            }}
+            className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-white/14 bg-[var(--v-invert-bg)] p-4 text-left text-white shadow-[0_32px_64px_-22px_rgba(15,20,25,0.55)] sm:p-5"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-white/90">
+              <span className="truncate text-xs font-medium text-white/90">
                 Frank–Starling law
               </span>
-              <span className="text-[11px] text-white/50">
+              <span className="shrink-0 text-[11px] text-white/50">
                 {mode.scopeLabel}
               </span>
             </div>
 
             {modeId === "hybrid" && (
-              <p className="text-[13px] leading-[1.6] text-white/90">
+              <p className="text-[12px] leading-[1.55] text-white/90 sm:text-[13px] sm:leading-[1.6]">
                 Higher venous return stretches ventricular fibers before systole{" "}
                 <span className="font-jetbrains text-[11px] text-[var(--v-signal)]">[1]</span>,
                 raising myofilament Ca²⁺ sensitivity and stroke volume{" "}
@@ -218,7 +241,7 @@ export default function CitationAstrolabe() {
             )}
 
             {modeId === "syllabus" && (
-              <p className="text-[13px] leading-[1.6] text-white/90">
+              <p className="text-[12px] leading-[1.55] text-white/90 sm:text-[13px] sm:leading-[1.6]">
                 Greater end-diastolic filling volume stretches the ventricular wall,
                 causing the heart to eject a proportionally larger stroke volume{" "}
                 <span className="font-jetbrains text-[11px] text-[var(--v-signal)]">[1]</span>.
@@ -226,14 +249,14 @@ export default function CitationAstrolabe() {
             )}
 
             {modeId === "web" && (
-              <p className="text-[13px] leading-[1.6] text-white/90">
+              <p className="text-[12px] leading-[1.55] text-white/90 sm:text-[13px] sm:leading-[1.6]">
                 Stretching cardiac sarcomeres toward 2.2 μm increases troponin C
                 affinity for Ca²⁺, strengthening contractile force{" "}
                 <span className="font-jetbrains text-[11px] text-blue-400">[2]</span>.
               </p>
             )}
 
-            <div className="truncate border-t border-white/10 pt-2.5 font-jetbrains text-[10.5px] text-white/55">
+            <div className="truncate border-t border-white/10 pt-2 font-jetbrains text-[10px] text-white/55 sm:pt-2.5 sm:text-[10.5px]">
               {mode.footnote}
             </div>
           </motion.button>
@@ -241,7 +264,7 @@ export default function CitationAstrolabe() {
       </div>
 
       {/* Layer Switcher */}
-      <div className="mt-4 flex items-center gap-5 text-xs text-[var(--v-muted)]">
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs text-[var(--v-muted)] sm:mt-4 sm:gap-5">
         {[
           { idx: 0, label: "Course notes" },
           { idx: 1, label: "Journal paper" },
@@ -251,9 +274,9 @@ export default function CitationAstrolabe() {
             key={item.idx}
             type="button"
             onClick={() => setFocusedLayer(item.idx)}
-            className={`transition-colors ${
+            className={`rounded-full px-2.5 py-1 transition-colors ${
               focusedLayer === item.idx
-                ? "font-medium text-[var(--v-ink)] underline underline-offset-4"
+                ? "bg-[var(--v-surface)] font-medium text-[var(--v-ink)] sm:bg-transparent sm:underline sm:underline-offset-4"
                 : "hover:text-[var(--v-ink)]"
             }`}
           >

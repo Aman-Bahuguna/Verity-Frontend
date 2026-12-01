@@ -250,7 +250,11 @@ export function ChatComposer({
         e.preventDefault();
         submit();
       }}
-      className={centered ? "w-full" : "no-print mx-auto w-full max-w-3xl px-4 pb-4 pt-2 sm:px-6"}
+      className={
+        centered
+          ? "w-full"
+          : "no-print mx-auto w-full max-w-3xl px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 sm:px-6 sm:pb-4"
+      }
     >
       <VoicePromptWave
         voiceState={voiceState}
@@ -288,7 +292,7 @@ export function ChatComposer({
           className="max-h-42 min-h-[44px] w-full resize-none bg-transparent px-4 pt-3.5 pb-2 text-sm leading-6 text-foreground outline-none placeholder:text-muted-foreground"
         />
 
-        <div className="flex flex-wrap items-center justify-between gap-2 px-3 pb-2.5 pt-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 pb-2.5 pt-1 sm:px-3">
           <SourceScopeBar
             sourceMode={sourceMode}
             onChangeSourceMode={onChangeSourceMode}

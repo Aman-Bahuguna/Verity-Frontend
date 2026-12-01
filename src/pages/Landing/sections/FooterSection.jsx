@@ -194,7 +194,7 @@ export default function FooterSection({ onStartAsking, navigate }) {
     <footer
       ref={footerRef}
       id="begin"
-      className="relative overflow-hidden bg-[var(--v-invert-bg)] text-[var(--v-invert-ink)]"
+      className="relative scroll-mt-20 overflow-hidden bg-[var(--v-invert-bg)] text-[var(--v-invert-ink)]"
     >
       {/* Subtle architectural coordinate grid */}
       <div
@@ -215,20 +215,20 @@ export default function FooterSection({ onStartAsking, navigate }) {
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         {/* Source Provenance Telemetry Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 py-4 font-jetbrains text-[10.5px] tracking-[0.12em] text-white/55">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-white/10 py-4 font-jetbrains text-[10px] tracking-[0.11em] text-white/55 sm:justify-between sm:text-[10.5px] sm:tracking-[0.12em]">
           {TRUST_SOURCES.map((src) => (
             <span
               key={src}
               className="inline-flex items-center gap-2 transition-colors hover:text-white"
             >
-              <span className="size-1.5 rounded-full bg-[var(--v-emerald)]" />
+              <span className="size-1.5 shrink-0 rounded-full bg-[var(--v-emerald)]" />
               {src}
             </span>
           ))}
         </div>
 
         {/* Closing Kinetic CTA */}
-        <div className="footer-cta-block flex flex-col justify-between gap-10 py-16 sm:py-20 lg:flex-row lg:items-end">
+        <div className="footer-cta-block flex flex-col justify-between gap-8 py-12 sm:gap-10 sm:py-20 lg:flex-row lg:items-end">
           <div className="max-w-[54ch]">
             <ObservatoryCrest />
 
@@ -236,7 +236,7 @@ export default function FooterSection({ onStartAsking, navigate }) {
               Ready to study with proof
             </span>
 
-            <h2 className="mt-3 font-editorial text-[clamp(2.75rem,5.4vw,4.5rem)] leading-[0.98] tracking-[-0.025em] text-white">
+            <h2 className="mt-3 font-editorial text-[clamp(2.35rem,5.4vw,4.5rem)] leading-[0.98] tracking-[-0.025em] text-white">
               <span className="block overflow-hidden pb-1">
                 <span className="footer-wf-line block">Bring a reading.</span>
               </span>
@@ -247,29 +247,38 @@ export default function FooterSection({ onStartAsking, navigate }) {
               </span>
             </h2>
 
-            <p className="mt-5 max-w-[44ch] text-[15.5px] leading-[1.7] text-[var(--v-invert-muted)]">
+            <p className="mt-4 max-w-[44ch] text-[14.5px] leading-[1.7] text-[var(--v-invert-muted)] sm:mt-5 sm:text-[15.5px]">
               Every answer arrives with its sources attached. Test a sample
               question now or open your private study desk.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3.5">
-            <Magnetic strength={0.22} range={110}>
-              <Button
-                type="button"
-                onClick={onStartAsking}
-                hoverScale={1.02}
-                tapScale={0.97}
-                className="inline-flex items-center rounded-xl bg-[var(--v-signal)] px-6 py-3.5 text-[14px] font-semibold text-white shadow-[0_16px_36px_-14px_rgba(217,72,15,0.65)] transition-opacity hover:opacity-95"
-              >
-                <span>Try a sample question</span>
-              </Button>
-            </Magnetic>
+          <div className="flex flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+            <div className="hidden sm:block">
+              <Magnetic strength={0.22} range={110}>
+                <Button
+                  type="button"
+                  onClick={onStartAsking}
+                  hoverScale={1.02}
+                  tapScale={0.97}
+                  className="inline-flex items-center justify-center rounded-xl bg-[var(--v-signal)] px-6 py-3.5 text-[14px] font-semibold text-white shadow-[0_16px_36px_-14px_rgba(217,72,15,0.65)] transition-opacity hover:opacity-95"
+                >
+                  <span>Try a sample question</span>
+                </Button>
+              </Magnetic>
+            </div>
+            <button
+              type="button"
+              onClick={onStartAsking}
+              className="inline-flex w-full items-center justify-center rounded-xl bg-[var(--v-signal)] px-5 py-3.5 text-[14px] font-semibold text-white shadow-[0_16px_36px_-14px_rgba(217,72,15,0.65)] transition-transform active:scale-[0.98] sm:hidden"
+            >
+              <span>Try a sample question</span>
+            </button>
 
             <Button asChild hoverScale={1.01} tapScale={0.98}>
               <Link
                 to={user ? "/dashboard" : "/sign-up"}
-                className="group inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3.5 text-[14px] font-semibold text-white backdrop-blur-sm transition-colors hover:border-white/45 hover:bg-white/10"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3.5 text-[14px] font-semibold text-white backdrop-blur-sm transition-colors hover:border-white/45 hover:bg-white/10 sm:w-auto"
               >
                 <span>{user ? "Open study desk" : "Create account"}</span>
                 <ArrowUpRight
@@ -368,7 +377,7 @@ export default function FooterSection({ onStartAsking, navigate }) {
         </div>
 
         {/* Colophon + Animated Back-to-Top */}
-        <div className="flex flex-col justify-between gap-4 border-t border-white/12 py-6 font-jetbrains text-[11.5px] text-white/55 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/12 py-6 font-jetbrains text-[11.5px] text-white/55 sm:flex-row sm:items-center">
           <span>© {YEAR} Verity · Grounded Academic Study</span>
 
           <Button asChild hoverScale={1.03} tapScale={0.96}>
@@ -392,7 +401,7 @@ export default function FooterSection({ onStartAsking, navigate }) {
           aria-hidden="true"
           className="footer-wordmark select-none overflow-hidden pt-2 pb-4"
         >
-          <div className="flex items-end justify-between font-editorial text-[clamp(4.5rem,17vw,13.5rem)] leading-[0.82] tracking-[-0.04em] text-white/[0.08]">
+          <div className="flex items-end justify-between font-editorial text-[clamp(3.2rem,17vw,13.5rem)] leading-[0.82] tracking-[-0.04em] text-white/[0.08]">
             {VERITY_LETTERS.map((letter, idx) => (
               <span key={letter} className="footer-wordmark-letter inline-block">
                 <motion.span

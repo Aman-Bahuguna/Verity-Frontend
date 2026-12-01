@@ -74,9 +74,9 @@ export function ChatSidebar({
                     type="button"
                     onClick={() => onDeleteThread(t._id)}
                     aria-label={`Delete ${t.title}`}
-                    className="shrink-0 rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:text-rose-600 group-hover:opacity-100 focus:opacity-100 dark:hover:text-rose-400"
+                    className="shrink-0 rounded-md p-1.5 text-muted-foreground opacity-75 transition-opacity hover:text-rose-600 focus:opacity-100 lg:p-1 lg:opacity-0 lg:group-hover:opacity-100 dark:hover:text-rose-400"
                   >
-                    <Trash2 size={12} />
+                    <Trash2 size={13} />
                   </button>
                 </li>
               );

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { AnimatePresence, motion } from "motion/react";
 import { Loader2, PanelLeft, Plus } from "lucide-react";
 import { Alert, ConfirmDialog, useToast } from "../../components";
 import { WorkspaceHeader } from "../../components/layout/WorkspaceHeader";
@@ -99,7 +100,7 @@ export default function ChatPage() {
   }
 
   return (
-    <div className="flex h-svh flex-col bg-background text-foreground">
+    <div className="flex h-[100dvh] flex-col bg-background text-foreground">
       <WorkspaceHeader />
 
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
@@ -113,25 +114,37 @@ export default function ChatPage() {
           />
         </div>
 
-        {sidebarOpen && (
-          <div className="no-print fixed inset-0 z-40 flex lg:hidden">
-            <div className="w-[272px] max-w-[85vw] bg-background">
-              <ChatSidebar
-                threads={threads}
-                activeChatId={activeChat?._id}
-                onNewInquiry={handleNewInquiry}
-                onSelectThread={handleSelectThread}
-                onDeleteThread={(id) => setDeleteThreadId(id)}
+        <AnimatePresence initial={false}>
+          {sidebarOpen && (
+            <div className="no-print fixed inset-0 z-40 flex lg:hidden">
+              <motion.div
+                initial={{ x: "-100%" }}
+                animate={{ x: 0 }}
+                exit={{ x: "-100%" }}
+                transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+                className="relative z-10 h-full w-[280px] max-w-[85vw] bg-background shadow-2xl"
+              >
+                <ChatSidebar
+                  threads={threads}
+                  activeChatId={activeChat?._id}
+                  onNewInquiry={handleNewInquiry}
+                  onSelectThread={handleSelectThread}
+                  onDeleteThread={(id) => setDeleteThreadId(id)}
+                />
+              </motion.div>
+              <motion.button
+                type="button"
+                aria-label="Close history drawer"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                onClick={() => setSidebarOpen(false)}
+                className="flex-1 bg-foreground/35 backdrop-blur-xs"
               />
             </div>
-            <button
-              type="button"
-              aria-label="Close history drawer"
-              onClick={() => setSidebarOpen(false)}
-              className="flex-1 bg-foreground/30 backdrop-blur-xs"
-            />
-          </div>
-        )}
+          )}
+        </AnimatePresence>
 
         <main
           id="main-content"

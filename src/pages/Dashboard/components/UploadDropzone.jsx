@@ -44,17 +44,17 @@ export function UploadDropzone({ uploading, onUploadFile }) {
         const dropped = e.dataTransfer.files?.[0];
         processFile(dropped);
       }}
-      className={`rounded-sm border border-dashed p-6 transition-colors sm:p-8 ${
+      className={`rounded-sm border border-dashed p-5 transition-colors sm:p-8 ${
         dragging ? "border-primary bg-accent/35" : "border-border bg-card"
       }`}
     >
-      <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+      <div className="flex flex-col justify-between gap-5 sm:gap-6 lg:flex-row lg:items-center">
         <div className="max-w-xl">
-          <p className="inline-flex items-center gap-2 text-[10px] font-medium tracking-[0.16em] uppercase text-primary">
-            <Sparkles size={12} />
+          <p className="inline-flex items-center gap-2 text-[10px] font-medium tracking-[0.14em] uppercase text-primary sm:tracking-[0.16em]">
+            <Sparkles size={12} className="shrink-0" />
             Token-Optimized Ingestion Pipeline
           </p>
-          <h2 className="mt-2 font-display text-3xl leading-tight sm:text-4xl">
+          <h2 className="mt-2 font-display text-2xl leading-tight sm:text-4xl">
             Add lecture notes, textbooks, or slides.
           </h2>
           <p className="mt-2 text-xs leading-6 text-muted-foreground">
@@ -64,7 +64,7 @@ export function UploadDropzone({ uploading, onUploadFile }) {
           </p>
         </div>
 
-        <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-stretch gap-2.5 sm:flex-row sm:items-center sm:gap-3">
           <input
             ref={inputRef}
             type="file"
@@ -77,7 +77,7 @@ export function UploadDropzone({ uploading, onUploadFile }) {
             type="button"
             disabled={uploading}
             onClick={() => inputRef.current?.click()}
-            className="inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-foreground disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-primary px-6 py-3.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-foreground disabled:opacity-60 sm:w-auto sm:gap-3"
           >
             {uploading ? (
               <>

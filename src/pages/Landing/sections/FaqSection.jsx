@@ -12,17 +12,17 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="border-b border-[var(--v-border)] bg-[var(--v-bg)] py-20 sm:py-24"
+      className="scroll-mt-20 border-b border-[var(--v-border)] bg-[var(--v-bg)] py-14 sm:py-24"
     >
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <span className="font-jetbrains text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--v-cobalt)]">
             Questions &amp; Grounding Rules
           </span>
-          <h2 className="mt-3 font-editorial text-[clamp(2.35rem,4.3vw,3.5rem)] leading-[1.06] tracking-[-0.02em] text-[var(--v-ink)]">
+          <h2 className="mt-2.5 font-editorial text-[clamp(2.15rem,4.3vw,3.5rem)] leading-[1.06] tracking-[-0.02em] text-[var(--v-ink)] sm:mt-3">
             Clear rules for grounded study.
           </h2>
-          <p className="mt-4 max-w-[36ch] text-[15px] leading-[1.7] text-[var(--v-muted)]">
+          <p className="mt-3 max-w-[36ch] text-[14.5px] leading-[1.7] text-[var(--v-muted)] sm:mt-4 sm:text-[15px]">
             How Verity handles citations, uploaded coursework, privacy, and
             strict academic grounding.
           </p>
@@ -41,10 +41,10 @@ export default function FaqSection() {
                   onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${idx}`}
-                  className="group flex w-full items-start justify-between gap-6 py-6 text-left"
+                  className="group flex w-full items-start justify-between gap-4 py-5 text-left sm:gap-6 sm:py-6"
                 >
                   <span
-                    className={`font-editorial text-[23px] leading-snug transition-colors sm:text-[25px] ${
+                    className={`font-editorial text-[21px] leading-snug transition-colors sm:text-[25px] ${
                       isOpen
                         ? "text-[var(--v-cobalt)]"
                         : "text-[var(--v-ink)] group-hover:text-[var(--v-cobalt)]"
@@ -92,7 +92,7 @@ export default function FaqSection() {
                       transition={{ duration: 0.35, ease: disclosureEase }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-[62ch] pb-6 pr-8 text-[15px] leading-[1.74] text-[var(--v-muted)]">
+                      <p className="max-w-[62ch] pb-5 pr-2 text-[14.5px] leading-[1.72] text-[var(--v-muted)] sm:pb-6 sm:pr-8 sm:text-[15px]">
                         {item.answer}
                       </p>
                     </motion.div>

@@ -5,18 +5,21 @@ const MODES = [
   {
     id: "web",
     label: "Academic web",
+    shortLabel: "Web",
     hint: "Peer-reviewed journals, PubMed, arXiv, Stack Exchange, and Wikipedia",
     icon: Globe,
   },
   {
     id: "hybrid",
     label: "Web + notes",
+    shortLabel: "Hybrid",
     hint: "Combines your uploaded coursework with verified web sources",
     icon: Layers,
   },
   {
     id: "files",
     label: "My file",
+    shortLabel: "My file",
     hint: "Restricted strictly to pages of your selected document",
     icon: BookOpen,
   },
@@ -32,9 +35,9 @@ export function SourceScopeBar({
   const needsFilePicker = sourceMode === "hybrid" || sourceMode === "files";
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
       <div
-        className="inline-flex items-center rounded-full border border-border bg-background p-0.5"
+        className="inline-flex max-w-full items-center rounded-full border border-border bg-background p-0.5"
         role="radiogroup"
         aria-label="Evidence source scope"
       >
@@ -49,27 +52,28 @@ export function SourceScopeBar({
               aria-checked={active}
               title={m.hint}
               onClick={() => onChangeSourceMode(m.id)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
+              className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-medium whitespace-nowrap transition-colors sm:gap-1.5 sm:px-2.5 ${
                 active
                   ? "bg-card text-foreground shadow-2xs ring-1 ring-border"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <Icon size={12} className={active ? "text-primary" : ""} aria-hidden="true" />
-              <span>{m.label}</span>
+              <Icon size={12} className={`shrink-0 ${active ? "text-primary" : ""}`} aria-hidden="true" />
+              <span className="sm:hidden">{m.shortLabel}</span>
+              <span className="hidden sm:inline">{m.label}</span>
             </button>
           );
         })}
       </div>
 
       {needsFilePicker && (
-        <div className="flex items-center">
+        <div className="flex min-w-0 items-center">
           {readyFiles.length === 0 ? (
             <Link
               to="/dashboard"
-              className="rounded-full border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-primary transition-colors hover:bg-secondary"
+              className="rounded-full border border-border bg-background px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-primary transition-colors hover:bg-secondary"
             >
-              Upload file in Library
+              Upload file
             </Link>
           ) : (
             <select
@@ -77,7 +81,7 @@ export function SourceScopeBar({
               aria-label="Select coursework file"
               value={selectedFileId || ""}
               onChange={(e) => onChangeSelectedFileId(e.target.value || null)}
-              className="max-w-[190px] truncate rounded-full border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 focus:border-primary focus:outline-none"
+              className="max-w-[148px] truncate rounded-full border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:border-primary/40 focus:border-primary focus:outline-none sm:max-w-[190px] sm:text-[11px]"
             >
               <option value="">Choose file…</option>
               {readyFiles.map((f) => (

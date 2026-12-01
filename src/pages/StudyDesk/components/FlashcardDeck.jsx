@@ -69,18 +69,18 @@ export function FlashcardDeck({
   return (
     <section
       aria-label="Study cards"
-      className="flex flex-col justify-between rounded-sm border border-border bg-card p-6 sm:p-8"
+      className="flex flex-col justify-between rounded-sm border border-border bg-card p-5 sm:p-8"
     >
       <div>
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
-          <div>
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-border pb-4">
+          <div className="min-w-0">
             <p className="text-[10px] font-medium tracking-[0.14em] tabular-nums uppercase text-muted-foreground">
               ACTIVE TOPIC · CARD {index + 1} OF {cards.length}
             </p>
-            <h3 className="mt-1 text-sm font-medium text-primary">{activeTopic.name}</h3>
+            <h3 className="mt-1 text-sm font-medium break-words text-primary">{activeTopic.name}</h3>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <CopyButton
               value={`Q: ${card.question}\n\nA: ${card.answer} (Source: p. ${card.sourcePage})`}
               label="Copy card"
@@ -92,16 +92,16 @@ export function FlashcardDeck({
           </div>
         </div>
 
-        <div className="mt-6">
+        <div className="mt-5 sm:mt-6">
           <p className="text-[10px] font-medium tracking-[0.14em] uppercase text-muted-foreground">
             QUESTION
           </p>
-          <h4 className="mt-2 font-display text-3xl leading-snug text-foreground sm:text-[34px]">
+          <h4 className="mt-2 font-display text-2xl leading-snug text-foreground sm:text-[34px]">
             {card.question}
           </h4>
         </div>
 
-        <div className="mt-6 border-l-2 border-primary bg-background/75 p-5">
+        <div className="mt-5 border-l-2 border-primary bg-background/75 p-4 sm:mt-6 sm:p-5">
           <p className="text-[10px] font-medium tracking-[0.14em] uppercase text-primary">
             PLAIN-LANGUAGE EXPLANATION
           </p>
@@ -125,14 +125,14 @@ export function FlashcardDeck({
         </div>
       </div>
 
-      <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
-        <div className="flex items-center gap-2">
+      <div className="mt-6 flex flex-col items-stretch justify-between gap-3 border-t border-border pt-5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
           <button
             type="button"
             disabled={index === 0}
             onClick={() => setIndex((i) => Math.max(0, i - 1))}
             aria-label="Previous card"
-            className="inline-flex items-center gap-1 rounded-full border border-border px-3.5 py-2 text-xs transition-colors hover:bg-secondary disabled:opacity-40"
+            className="inline-flex items-center justify-center gap-1 rounded-full border border-border px-3.5 py-2.5 text-xs transition-colors hover:bg-secondary disabled:opacity-40 sm:py-2"
           >
             <ChevronLeft size={14} />
             Prev
@@ -142,7 +142,7 @@ export function FlashcardDeck({
             disabled={index >= cards.length - 1}
             onClick={() => setIndex((i) => Math.min(cards.length - 1, i + 1))}
             aria-label="Next card"
-            className="inline-flex items-center gap-1 rounded-full border border-border px-3.5 py-2 text-xs transition-colors hover:bg-secondary disabled:opacity-40"
+            className="inline-flex items-center justify-center gap-1 rounded-full border border-border px-3.5 py-2.5 text-xs transition-colors hover:bg-secondary disabled:opacity-40 sm:py-2"
           >
             Next
             <ChevronRight size={14} />
@@ -152,7 +152,7 @@ export function FlashcardDeck({
         <button
           type="button"
           onClick={() => onToggleLearned(card._id, !card.learned)}
-          className={`no-print inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] ${
+          className={`no-print inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] sm:w-auto ${
             card.learned
               ? "border border-emerald-700/40 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 dark:border-emerald-400/40 dark:bg-emerald-950/55 dark:text-emerald-200 dark:hover:bg-emerald-900/60"
               : "bg-primary text-primary-foreground hover:bg-foreground"

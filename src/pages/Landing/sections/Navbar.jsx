@@ -72,17 +72,17 @@ export default function Navbar({ active, navigate }) {
   }
 
   return (
-    <header className="site-nav pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-3 sm:px-6 sm:pt-4">
+    <header className="site-nav pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-2.5 sm:px-6 sm:pt-4">
       <motion.div
         initial={{ y: -14, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.45, ease: easeOut }}
-        className={`pointer-events-auto relative mx-auto max-w-6xl overflow-hidden rounded-xl border transition-[background-color,border-color,box-shadow] duration-300 ${scrolled
-          ? "border-[var(--v-border-strong)] bg-[var(--v-elevated)]/92 shadow-[0_18px_48px_-24px_rgba(15,20,25,0.28)] backdrop-blur-xl"
-          : "border-[var(--v-border)] bg-[var(--v-elevated)]/78 backdrop-blur-md"
+        className={`pointer-events-auto relative mx-auto max-w-6xl overflow-hidden rounded-xl border transition-[background-color,border-color,box-shadow] duration-300 ${scrolled || menuOpen
+          ? "border-[var(--v-border-strong)] bg-[var(--v-elevated)]/95 shadow-[0_18px_48px_-24px_rgba(15,20,25,0.28)] backdrop-blur-xl"
+          : "border-[var(--v-border)] bg-[var(--v-elevated)]/82 backdrop-blur-md"
           }`}
       >
-        <div className="flex h-[60px] items-center justify-between gap-3 px-4 sm:px-5">
+        <div className="flex h-[56px] items-center justify-between gap-2.5 px-3.5 sm:h-[60px] sm:gap-3 sm:px-5">
           {/* Brand */}
           <a
             href="#home"
@@ -232,20 +232,20 @@ export default function Navbar({ active, navigate }) {
               transition={{ duration: 0.28, ease: easeOut }}
               className="overflow-hidden border-t border-[var(--v-border)] bg-[var(--v-elevated)] lg:hidden"
             >
-              <div className="flex flex-col px-4 py-4">
+              <div className="flex max-h-[calc(100dvh-5rem)] flex-col overflow-y-auto px-4 py-4">
                 <button
                   type="button"
                   onClick={() => {
                     setMenuOpen(false)
                     openCommandPalette()
                   }}
-                  className="mb-3 flex items-center justify-between rounded-lg border border-[var(--v-border)] bg-[var(--v-bg)] px-3.5 py-2.5 text-xs text-[var(--v-muted)]"
+                  className="mb-3 flex items-center justify-between gap-2 rounded-lg border border-[var(--v-border)] bg-[var(--v-bg)] px-3.5 py-2.5 text-left text-xs text-[var(--v-muted)]"
                 >
-                  <span className="inline-flex items-center gap-2">
-                    <Search size={14} className="text-[var(--v-cobalt)]" />
-                    Search sections, files &amp; inquiries…
+                  <span className="inline-flex min-w-0 items-center gap-2">
+                    <Search size={14} className="shrink-0 text-[var(--v-cobalt)]" />
+                    <span className="truncate">Search sections, files &amp; inquiries…</span>
                   </span>
-                  <kbd className="font-jetbrains text-[10px]">⌘K</kbd>
+                  <kbd className="hidden shrink-0 font-jetbrains text-[10px] sm:inline">⌘K</kbd>
                 </button>
 
                 {navigation.map((item) => (
@@ -256,28 +256,28 @@ export default function Navbar({ active, navigate }) {
                       event.preventDefault()
                       handleNav(item.id)
                     }}
-                    className="flex items-center justify-between border-b border-[var(--v-border)] py-3.5 font-editorial text-2xl text-[var(--v-ink)]"
+                    className="flex items-center justify-between border-b border-[var(--v-border)] py-3 font-editorial text-[22px] text-[var(--v-ink)] active:opacity-75 sm:py-3.5 sm:text-2xl"
                   >
                     <span>{item.label}</span>
                     <ArrowRight size={15} className="text-[var(--v-muted)]" />
                   </a>
                 ))}
 
-                <div className="mt-4 flex items-center gap-2.5">
+                <div className="mt-4 grid grid-cols-2 gap-2.5">
                   <Link
                     to={user ? "/chat" : "/sign-in"}
                     onClick={() => setMenuOpen(false)}
-                    className="flex-1 rounded-lg border border-[var(--v-border-strong)] px-4 py-2.5 text-center text-sm font-medium text-[var(--v-ink)]"
+                    className="rounded-lg border border-[var(--v-border-strong)] px-3 py-2.5 text-center text-sm font-medium text-[var(--v-ink)]"
                   >
                     {user ? "Academic chat" : "Sign in"}
                   </Link>
                   <Link
                     to={user ? "/dashboard" : "/sign-up"}
                     onClick={() => setMenuOpen(false)}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[var(--v-cobalt)] px-4 py-2.5 text-sm font-semibold text-[var(--v-cobalt-fg)]"
+                    className="flex items-center justify-center gap-1.5 rounded-lg bg-[var(--v-cobalt)] px-3 py-2.5 text-sm font-semibold text-[var(--v-cobalt-fg)]"
                   >
-                    {user ? "Study library" : "Start free"}
-                    <ArrowRight size={14} />
+                    <span>{user ? "Study library" : "Start free"}</span>
+                    <ArrowRight size={14} className="shrink-0" />
                   </Link>
                 </div>
               </div>

@@ -142,7 +142,7 @@ export default function StudyDeskPage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto max-w-[1440px] space-y-6 px-5 py-7 focus:outline-none sm:px-10 lg:px-14"
+        className="mx-auto max-w-[1440px] space-y-5 px-4 py-5 focus:outline-none sm:space-y-6 sm:px-10 sm:py-7 lg:px-14"
       >
         <StudyModeSelector
           hasActiveTopic={Boolean(activeTopic)}
